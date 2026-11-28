@@ -1,0 +1,553 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>美術テスト対策ドリル</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column; tabs switch between 答えとまとめ and ドリル. Hue strip under the title echoes the 色相環. */
+:root{
+  --font-display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --font-body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --bg:#f3f5fa; --surface:#ffffff; --fg:#1a2238; --muted:#566180; --line:#d6ddec;
+  --accent:#2c4aa6; --accent-fg:#ffffff; --hl:#e3eaff;
+  --good:#17754d; --good-bg:#e2f4ea; --bad:#b3303a; --bad-bg:#fbe6e8;
+  --chip-bg-l:93%; --chip-fg-l:28%;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10162a; --surface:#182040; --fg:#e8ecf8; --muted:#9aa5c4; --line:#2a3560;
+    --accent:#8aa6ff; --accent-fg:#10162a; --hl:#26345f;
+    --good:#5fd39c; --good-bg:#12382b; --bad:#ff8f98; --bad-bg:#3d1b1f;
+    --chip-bg-l:24%; --chip-fg-l:84%;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10162a; --surface:#182040; --fg:#e8ecf8; --muted:#9aa5c4; --line:#2a3560;
+  --accent:#8aa6ff; --accent-fg:#10162a; --hl:#26345f;
+  --good:#5fd39c; --good-bg:#12382b; --bad:#ff8f98; --bad-bg:#3d1b1f;
+  --chip-bg-l:24%; --chip-fg-l:84%;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--font-body); font-size:16px; line-height:1.7;
+  padding-block:20px 56px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.35;margin:0;text-wrap:balance}
+p{margin:0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+h1{font-size:28px;font-weight:900;margin-top:2px}
+.hue-strip{height:6px;border-radius:99px;margin:12px 0 16px;
+  background:linear-gradient(90deg,hsl(0 70% 55%),hsl(60 70% 52%),hsl(120 60% 45%),hsl(180 65% 45%),hsl(240 65% 60%),hsl(300 60% 55%),hsl(350 70% 55%))}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--line);border-radius:12px}
+.tabs button{font:700 15px var(--font-body);border:0;border-radius:9px;padding:10px 8px;background:transparent;color:var(--muted);cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+main{margin-top:20px}
+.lead{color:var(--muted);font-size:14px;margin-bottom:16px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+button:focus-visible,input:focus-visible,.wd:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* 答えとまとめ */
+.sec-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.sec-no{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:hsl(var(--h) 52% 40%);color:#fff;font:900 17px var(--font-display)}
+.sec-head h3{font-size:18px}
+.ref{font-size:12px;color:var(--muted)}
+.sec h4{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:14px 0 6px}
+.ans,.points{list-style:none;margin:0;padding:0}
+.ans{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.ans li{display:flex;gap:8px;align-items:baseline;padding:7px 10px;border-radius:9px;background:hsl(var(--h) 60% var(--chip-bg-l));color:hsl(var(--h) 55% var(--chip-fg-l));min-width:0}
+.ans .n{font-weight:700;flex:none;font-size:13px}
+.ans .v{font-weight:700;overflow-wrap:anywhere}
+.points li{position:relative;padding-left:1.1em;margin:4px 0;font-size:15px}
+.points li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:6px;border-radius:50%;background:hsl(var(--h) 52% 45%)}
+.note{margin-top:8px;font-size:13px;color:var(--muted);padding:8px 10px;border-radius:9px;border:1px dashed var(--line)}
+.figure{margin-top:14px}
+.figure svg{display:block;width:100%;height:auto;max-width:100%}
+.figure.wheelfig svg{max-width:260px;margin:0 auto}
+.figure figcaption,.figcap{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+.wd{stroke:var(--surface);stroke-width:2;cursor:pointer;transition:opacity .15s}
+.wd.dim{opacity:.3}
+.wd.sel{stroke:var(--fg);stroke-width:3}
+.wc{fill:var(--surface)}
+svg text{fill:var(--fg);font-family:var(--font-body)}
+.pn{fill:var(--surface);stroke:var(--fg);stroke-width:1.5}
+.pn.hl{fill:var(--hl)}
+.tbl-wrap{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--hl);font-family:var(--font-display)}
+
+/* ドリル */
+h2{font-size:21px}
+.sub{color:var(--muted);font-size:14px;margin:2px 0 4px}
+.lab{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{font:500 14px var(--font-body);padding:8px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:inline-flex;gap:6px;align-items:baseline;min-height:40px}
+.pick small{font-size:11px;opacity:.75}
+.pick[aria-pressed="true"]{background:hsl(var(--h,225) 52% 40%);border-color:transparent;color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.link{background:none;border:0;color:var(--accent);font:700 14px var(--font-body);cursor:pointer;padding:6px 0;text-decoration:underline}
+.pool{font-size:14px;color:var(--muted)}
+.miss{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:15px}
+.miss input{width:20px;height:20px;accent-color:var(--accent)}
+.btn{font:700 16px var(--font-body);background:var(--accent);color:var(--accent-fg);border:0;border-radius:11px;padding:12px 22px;cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{width:100%;margin-top:20px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.progress{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar{height:100%;background:var(--accent);transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 10px}
+.sec-chip{display:inline-flex;gap:6px;align-items:center;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;background:hsl(var(--h) 60% var(--chip-bg-l));color:hsl(var(--h) 55% var(--chip-fg-l))}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.qtext{font:700 18px/1.65 var(--font-display);margin:6px 0 14px;text-wrap:pretty}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;min-height:48px}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice .mk{font-family:var(--font-display);font-weight:900;color:var(--accent);flex:none;width:1.4em}
+.choice:disabled{cursor:default}
+.choice.right{border-color:var(--good);background:var(--good-bg)}
+.choice.wrongpick{border-color:var(--bad);background:var(--bad-bg)}
+.typed{display:flex;gap:8px;flex-wrap:wrap}
+.typed input{flex:1 1 200px;min-width:0;font:500 17px var(--font-body);padding:11px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+.typed input:disabled{opacity:.8}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--good-bg);color:var(--good)}
+.fb.ng{background:var(--bad-bg);color:var(--bad)}
+.fb strong{font-family:var(--font-display);font-size:17px;display:block;margin-bottom:2px}
+.fb .ex{color:var(--fg);margin-top:4px}
+.next{margin-top:14px;display:flex;justify-content:flex-end}
+.score{font:900 44px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.score small{font-size:20px;font-weight:700;color:var(--muted)}
+.review{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.review li{padding:10px 12px;border-radius:10px;background:var(--bad-bg);font-size:14px}
+.review b{color:var(--fg)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.foot{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion: reduce){.bar,.wd{transition:none}}
+</style>
+
+<div class="wrap" lang="ja">
+  <header>
+    <p class="eyebrow">1年・中間テスト対策</p>
+    <h1>美術テスト対策ドリル</h1>
+    <div class="hue-strip" aria-hidden="true"></div>
+    <div class="tabs" role="tablist" aria-label="表示の切りかえ">
+      <button type="button" role="tab" id="tab-summary" aria-controls="view-summary" aria-selected="true" data-v="summary">答えとまとめ</button>
+      <button type="button" role="tab" id="tab-drill" aria-controls="view-drill" aria-selected="false" data-v="drill">ドリル</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-summary" role="tabpanel" aria-labelledby="tab-summary">
+      <p class="lead">プリントの空欄の答えと、テストに出やすいポイントです。答えは印刷された文章から読み取ったものなので、最後にクラスルームの解答で確認しよう。</p>
+      <div id="summary-list" class="stack"></div>
+    </section>
+
+    <section id="view-drill" role="tabpanel" aria-labelledby="tab-drill" hidden>
+      <div id="setup" class="card">
+        <h2>ドリルをはじめる</h2>
+        <p class="sub">範囲と答え方をえらんで、スタート。</p>
+        <h3 class="lab">範囲</h3>
+        <div id="pick-sec" class="picks"></div>
+        <div class="row"><button type="button" class="link" id="sel-all">全部えらぶ</button><span id="poolcount" class="pool"></span></div>
+        <h3 class="lab">答え方</h3>
+        <div class="picks">
+          <button type="button" class="pick" style="--h:225" data-mode="choice" aria-pressed="true">えらぶ(4択)</button>
+          <button type="button" class="pick" style="--h:225" data-mode="type" aria-pressed="false">書く(入力)</button>
+        </div>
+        <p class="hint">「書く」でも、長い答えの問題は選択式になります。</p>
+        <label class="miss" id="miss-row" hidden><input type="checkbox" id="only-miss"> にがて問題だけ(<span id="miss-n"></span>問)</label>
+        <button type="button" class="btn big" id="start">スタート</button>
+      </div>
+      <div id="play" class="card" hidden></div>
+    </section>
+  </main>
+  <p class="foot">問題はプリントの内容から作成しています</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+
+var SECTIONS=[
+  {id:1,name:"画材の置き方",ref:"教P62・資P38",h:205},
+  {id:2,name:"筆の種類",ref:"教P62・資P38",h:35},
+  {id:3,name:"さまざまな技法",ref:"教P62・資P39",h:160},
+  {id:4,name:"色について",ref:"教P71・資P3,4",h:270},
+  {id:5,name:"色の整理",ref:"教P72・資P3,4",h:330},
+  {id:6,name:"屏風について",ref:"教P24〜29",h:12},
+  {id:7,name:"遠近法について",ref:"資P17・P110",h:95}
+];
+
+var ANSWERS={
+  1:[["筆洗","右"]],
+  2:[["①","平筆"],["②","彩色筆"],["③","面相筆"],["④","平筆"],["⑤","丸筆"],["⑥","面相筆"]],
+  3:[["①","かすれ(ドライブラシ)"],["②","点描"],["③","にじみ"],["④","ぼかし"]],
+  4:[["①","原色"],["②","シアン"],["③","マゼンタ"],["④","イエロー"],["⑤","黒"]],
+  5:[["①","色相"],["②","明度"],["③","彩度"],["④","色相環"],["⑤","補色"],["⑥","無彩色(灰色)"]],
+  6:[["①","俵屋宗達"],["②","狩野永徳"],["③","扇"],["④","一双"],["⑤","六曲一双"],["⑥","一(第一扇)"]],
+  7:[["①","線"],["②","(文中に見当たらない)"],["③","空気"],["④","一点透視図法"],["⑤","二点透視図法"],["⑥","三点透視図法"]]
+};
+
+var NOTES={
+  2:"図の筆(①②③)は写真から判断しました。①は幅の広い平筆、②は彩色筆、③は先の細い面相筆です。資P38で見くらべて確認しよう。",
+  4:"②〜④の三原色は順番を問わない答えです。",
+  7:"②はプリントの文章に出てきません。番号のとびか、別の答えを入れる欄かもしれないので、クラスルームの解答で確認しよう。"
+};
+
+var POINTS={
+  1:["右利きなら筆洗は右側に置く(左利きなら反対側)。"],
+  2:["平筆は、広い面をムラなく塗るときに使う。","丸筆は、色塗りや筆あとを生かし、細い線も太い線も自在に描ける。","面相筆は、細部の色塗りや、細く均等な線を書くときに使う。","筆の名前と用途をセットで覚える。"],
+  3:["かすれ(ドライブラシ)は、乾いた筆に水分の少ない絵の具をつけて描く。","点描は、筆の穂先でいろいろな色の点を置いて描く。","にじみは、先に水や絵の具を塗っておき、乾く前に別の色をのせる。","ぼかしは、塗った絵の具を水を含ませた筆でなぞって薄める。グラデーションになる。"],
+  4:["原色は、混色で色を作るために必要な最小限の色。ほかの原色から作ることはできない。","色料(絵の具やインク)の三原色は、シアン・マゼンタ・イエロー。","色料は混ぜる色が増えるほど、鮮やかさも明るさも下がり、黒に近づく。"],
+  5:["色の三要素(三属性)は、色相・明度・彩度。","色相は、赤み・青みなどの色み。","明度は、明るさの度合い。白がもっとも高く、黒がもっとも低い。","彩度は、色の鮮やかさの度合い。","色みの似ている順に並べた環が色相環。","色相環でむかい合う二色の関係が補色。混ぜると無彩色(灰色)に近づく。"],
+  6:["屏風は、もともと部屋の仕切りや風よけ、背後をかくすための道具。","風神雷神図屏風は、俵屋宗達の二曲一双。のちに尾形光琳など、さまざまな画家に模写された。","唐獅子図屏風(右隻)は、安土桃山時代の狩野永徳の作品。江戸時代にひ孫の狩野常信が左隻を制作し、六曲一双になった。","折れ曲がった一つの面が扇。向かって右から左へ、第一扇、第二扇…と数える。","扇の数で、二曲・四曲・六曲と呼ぶ。","片方は隻(左隻・右隻)、左右で一組は双。読みは左隻=させき、右隻=うせき。"],
+  7:["線遠近法は、水平線と消失点を決めて遠近感を出す方法。","空気遠近法は、近くを濃くはっきり、遠くを淡く弱く表す方法。","一点透視図法は、消失点が水平線上の一点。ものを正面から見た形に向く。","二点透視図法は、水平線の両端に消失点が二つ。ものを斜めから見て描くのに向く。","三点透視図法は、縦方向にも消失点がもう一つ。見上げたり見下ろしたりして描くのに向く。","プリントの最後に、これ以外にも透視図法を使った製図ができるようにしておく、とある。"]
+};
+
+var WHEEL_NAMES=["赤","だいだい","黄","黄緑","緑","青緑","シアン","青","青紫","紫","マゼンタ","赤紫"];
+
+function byobuSvg(){
+  var out='<svg viewBox="0 0 600 150" role="img" aria-label="六曲一双の屏風。右隻のいちばん右の扇に、アの印がある。">';
+  var sides=[{x:16,label:"左隻(させき)"},{x:320,label:"右隻(うせき)"}];
+  sides.forEach(function(s,si){
+    out+='<text x="'+(s.x+132)+'" y="22" text-anchor="middle" font-size="15" font-weight="700">'+s.label+'</text>';
+    for(var k=0;k<6;k++){
+      var x=s.x+44*k;
+      var hl=(si===1&&k===5)?" hl":"";
+      out+='<rect class="pn'+hl+'" x="'+x+'" y="34" width="44" height="70"/>';
+      out+='<text x="'+(x+22)+'" y="124" text-anchor="middle" font-size="12" style="fill:var(--muted)">'+(6-k)+'</text>';
+    }
+  });
+  out+='<circle cx="562" cy="69" r="14" fill="none" stroke="var(--fg)" stroke-width="1.5"/>';
+  out+='<text x="562" y="74" text-anchor="middle" font-size="15" font-weight="700">ア</text>';
+  out+='</svg>';
+  return out;
+}
+
+var EXTRA={
+  5:'<figure class="figure wheelfig"><svg id="wheel" viewBox="0 0 200 200" role="group" aria-label="色相環。色をえらぶと補色がわかる。"></svg><figcaption id="wheelNote">色をタップすると、むかい合う補色がわかるよ。</figcaption><p class="figcap">色の並びは目安です。教科書P72の色相環で確認しよう。</p></figure>',
+  6:'<figure class="figure">'+byobuSvg()+'<figcaption>下の数字が扇の番号。向かって右から 1、2、3…と数えるので、アは右隻の第一扇。</figcaption></figure>',
+  7:'<div class="tbl-wrap"><table><thead><tr><th>図法</th><th>消失点</th><th>向いている描き方</th></tr></thead><tbody>'
+    +'<tr><td>一点透視図法</td><td>水平線上の一点</td><td>ものを正面から見た形</td></tr>'
+    +'<tr><td>二点透視図法</td><td>水平線の両端に二つ</td><td>ものを斜めの位置から見た形</td></tr>'
+    +'<tr><td>三点透視図法</td><td>水平線の両端と縦方向に一つ(計三つ)</td><td>下から見上げる・上から見下ろす</td></tr>'
+    +'</tbody></table></div>'
+};
+
+/* ---- 問題 ---- */
+function Q(s,q,a,c,e,t){return {s:s,q:q,a:[].concat(a),c:c,e:e,t:t}}
+var QS=[
+  Q(1,"自分の利き手が右の場合、筆洗は左右どちらに置くのが適切?",["右","みぎ"],["左"],"右利きなら筆洗は右に置く。(教P62・資P38)"),
+
+  Q(2,"ムラなく、広い面を塗りたいときに使う筆は?",["平筆","ひらふで"],["丸筆","面相筆","彩色筆"],"平筆は、広い面をムラなく塗るのに向いている。"),
+  Q(2,"色塗りや筆あとを生かし、細い線や太い線を自在に使いたいときの筆は?",["丸筆","まるふで"],["平筆","面相筆","彩色筆"],"丸筆は、色塗りにも線にも使える万能タイプ。"),
+  Q(2,"細部の色塗りや、細く均等な線を書きたいときの筆は?",["面相筆","めんそうふで","めんそう"],["平筆","丸筆","太筆"],"面相筆は、先が細くて細かい作業に向いている。"),
+
+  Q(3,"乾いた筆に、水分の少ない絵の具をつけて描く。かすれたタッチになる技法は?",["かすれ","ドライブラシ","どらいぶらし"],["にじみ","ぼかし","点描"],"かすれ(ドライブラシ)。乾いた筆と少ない水分がポイント。"),
+  Q(3,"筆の穂先を使って、さまざまな色の点で描く方法は?",["点描","てんびょう"],["かすれ","にじみ","ぼかし"],"点描は、点で色を置いていく方法。短いタッチで色を置く方法もある。"),
+  Q(3,"画面に絵の具や水をあらかじめ塗っておき、乾く前に別の色をのせる技法は?",["にじみ","ウェットインウェット"],["かすれ","点描","ぼかし"],"にじみは、ぬれた面に色をのせるとできる。"),
+  Q(3,"絵の具を塗った上から、水を含ませた筆でなぞって色を薄める技法は?(グラデーションになる)",["ぼかし","ぼかす"],["かすれ","にじみ","点描"],"ぼかしは、色をなぞって薄めて、グラデーションを作る。"),
+
+  Q(4,"混色によってさまざまな色を作り出すために必要な最小限の色を、何という?",["原色","げんしょく"],["補色","三属性","無彩色"],"原色。ほかの原色から作ることはできない。"),
+  Q(4,"原色の特徴として正しいのは?",["ほかの原色から作ることはできない"],["ほかの原色を混ぜて作れる","白と黒だけの色","色相環の外側だけにある色"],"原色は、それぞれ独立した色。一つの原色をほかの原色から作ることはできない。",0),
+  Q(4,"色料(絵の具・インク)の三原色の一つで、青緑っぽい色は?",["シアン","しあん"],["マゼンタ","イエロー","レッド"],"色料の三原色は、シアン・マゼンタ・イエロー。"),
+  Q(4,"色料(絵の具・インク)の三原色の一つで、赤紫っぽい色は?",["マゼンタ","まぜんた"],["シアン","イエロー","グリーン"],"色料の三原色は、シアン・マゼンタ・イエロー。"),
+  Q(4,"色料(絵の具・インク)の三原色の一つで、黄色の原色は?",["イエロー","いえろー","黄","黄色"],["シアン","マゼンタ","ブラック"],"色料の三原色は、シアン・マゼンタ・イエロー。"),
+  Q(4,"色料の三原色は、混ぜる色が増えるほど鮮やかさも明るさも下がり、何に近づく?",["黒","くろ","ブラック"],["白","赤","黄"],"色料は混ぜるほど暗くにごり、黒に近づく。"),
+
+  Q(5,"赤みの色、青みの色などの、有彩色の色みを何という?",["色相","しきそう"],["明度","彩度","補色"],"色相は、色みのちがい。"),
+  Q(5,"明るさの度合い。白がもっとも高く、黒がもっとも低いものは?",["明度","めいど"],["色相","彩度","補色"],"明度は、明るさの度合い。"),
+  Q(5,"色の鮮やかさの度合いを何という?",["彩度","さいど"],["色相","明度","原色"],"彩度は、鮮やかさの度合い。"),
+  Q(5,"色みの似ている順に並べてできる一つの環を何という?",["色相環","しきそうかん"],["色立体","明度環","補色"],"色相環。色相が順番に並んでいる。"),
+  Q(5,"色相環で、むかい合う位置にある二つの色の関係を何という?",["補色","ほしょく"],["原色","同系色","無彩色"],"補色。色相環の反対側にある色どうし。"),
+  Q(5,"補色の二色を混ぜると、何に近い色になる?",["無彩色","灰色","グレー","はいいろ","むさいしょく"],["原色","有彩色","補色"],"補色どうしを混ぜると色みが打ち消し合い、灰色などの無彩色に近づく。"),
+
+  Q(6,"屏風は、もともと何のために使う道具?",["部屋の仕切りや風よけ、背後をかくすため"],["絵をしまっておくため","机のかわりにするため","光を集めるため"],"屏風は、広い部屋の仕切りや風よけ、背後をかくすために使う道具。",0),
+  Q(6,"風神雷神図屏風の作者は?",["俵屋宗達","たわらやそうたつ","宗達"],["狩野永徳","尾形光琳","狩野常信"],"風神雷神図屏風は俵屋宗達の作品。"),
+  Q(6,"風神雷神図屏風は、何という形の屏風?",["二曲一双","2曲1双"],["四曲一双","六曲一双","八曲一双"],"二曲一双。のちに尾形光琳など、さまざまな画家に模写された。"),
+  Q(6,"風神雷神図屏風をのちに模写した画家の一人は?",["尾形光琳","おがたこうりん","光琳"],["俵屋宗達","狩野永徳","狩野常信"],"尾形光琳など、さまざまな画家に模写された。"),
+  Q(6,"唐獅子図屏風(右隻)の作者は?",["狩野永徳","かのうえいとく","永徳"],["俵屋宗達","尾形光琳","狩野常信"],"唐獅子図屏風(右隻)は狩野永徳の作品。"),
+  Q(6,"唐獅子図屏風がつくられた時代は?",["安土桃山時代","安土桃山","あづちももやま"],["室町時代","江戸時代","鎌倉時代"],"安土桃山時代の作品。"),
+  Q(6,"唐獅子図屏風の左隻をつくった、永徳のひ孫は?",["狩野常信","かのうつねのぶ","常信"],["狩野永徳","俵屋宗達","尾形光琳"],"江戸時代に、ひ孫の狩野常信が左隻を制作した。"),
+  Q(6,"唐獅子図屏風は、左隻がつくられて何という屏風になった?",["六曲一双","6曲1双"],["二曲一双","四曲一双","六曲一隻"],"六曲一双の作品となった。"),
+  Q(6,"屏風の折れ曲がった一つの面を何という?",["扇","おうぎ"],["曲","隻","双"],"扇。向かって右から左へ、第一扇、第二扇…と数える。"),
+  Q(6,"屏風の扇は、向かって右と左のどちらから数える?",["右","みぎ"],["左"],"向かって右側から左に向かって、第一扇、第二扇…と数える。"),
+  Q(6,"屏風の左右で一組になったものを何という?",["一双","いっそう"],["一隻","一曲","一扇"],"左右で一組は「双」。"),
+  Q(6,"屏風の左隻や右隻のように、片方を数える単位は?",["隻","一隻","せき"],["双","扇","曲"],"片方は「隻」、左右一組は「双」。"),
+  Q(6,"左隻と右隻に扇が6つずつある屏風は、何という?",["六曲一双","6曲1双"],["二曲一双","四曲一双","六曲二双"],"扇の数で曲が決まり、左右一組で一双。6扇ずつなら六曲一双。"),
+  Q(6,"図の屏風で、右隻のいちばん右にある「ア」は、第何扇?",["第一扇","一","1","第1扇","一扇","1扇"],["第二扇","第五扇","第六扇"],"扇は向かって右から数える。右隻の右はしが第一扇。"),
+  Q(6,"「左隻」の読みは?",["させき"],["ひだりせき","さえき","ざせき"],"左隻はさせき。"),
+  Q(6,"「右隻」の読みは?",["うせき"],["みぎせき","ゆうせき","うえき"],"右隻はうせき。"),
+
+  Q(7,"水平線と消失点を決めて描き、遠近感を出す遠近法は?",["線遠近法","線","せんえんきんほう"],["空気遠近法","色遠近法","面遠近法"],"線遠近法。水平線と消失点がカギ。"),
+  Q(7,"近くの物を濃くはっきり、遠くの物を淡く弱く表す遠近法は?",["空気遠近法","空気","くうきえんきんほう"],["線遠近法","色遠近法","面遠近法"],"空気遠近法。遠くほど淡く弱くなる。"),
+  Q(7,"消失点が水平線上の一点に集まる図法は?",["一点透視図法","一点透視","1点透視図法","1点透視","いってんとうしずほう"],["二点透視図法","三点透視図法","空気遠近法"],"一点透視図法。"),
+  Q(7,"一点透視図法は、どんな描き方に向いている?",["ものを正面から見た形を描く"],["ものを斜めの位置から見て描く","立体を見上げて描く","遠くのものを淡く描く"],"一点透視図法は、ものを正面から見た形を描くときに向く。",0),
+  Q(7,"一本の水平線の両端に二つの消失点を持つ図法は?",["二点透視図法","二点透視","2点透視図法","2点透視","にてんとうしずほう"],["一点透視図法","三点透視図法","空気遠近法"],"二点透視図法。"),
+  Q(7,"二点透視図法は、どんな描き方に向いている?",["ものを斜めの位置から見て描く"],["ものを正面から見た形を描く","立体を見上げて描く","遠くのものを淡く描く"],"二点透視図法は、ものを斜めの位置から見て描くときに向く。",0),
+  Q(7,"水平線の両端の二つの消失点に加えて、縦方向にももう一つ消失点がある図法は?",["三点透視図法","三点透視","3点透視図法","3点透視","さんてんとうしずほう"],["一点透視図法","二点透視図法","空気遠近法"],"三点透視図法。"),
+  Q(7,"三点透視図法は、どんな描き方に向いている?",["立体を下から見上げたり、上から見下ろしたりして描く"],["ものを正面から見た形を描く","ものを斜めの位置から見て描く","遠くのものを淡く描く"],"三点透視図法は、見上げたり見下ろしたりして描くのに向く。",0),
+
+  /* 追加問題: 2 筆 */
+  Q(2,"「面相筆」の読みは?",["めんそうふで","めんそう"],["めんぞうふで","めんしょうふで","めんそうひつ"],"面相筆はめんそうふで。"),
+  Q(2,"「平筆」の読みは?",["ひらふで"],["へいひつ","たいらふで","ひらひつ"],"平筆はひらふで。"),
+  Q(2,"面相筆は、どんなときに使う筆?",["細部の色塗りや、細く均等な線を書くとき"],["広い面をムラなく塗るとき","筆あとを生かして太い線を引くとき","水でぼかしを作るとき"],"面相筆は、細部や細い線に向く。",0),
+  Q(2,"丸筆は、どんなときに使う筆?",["色塗りや筆あとを生かし、細い線も太い線も自在に使いたいとき"],["広い面をムラなく塗るとき","細く均等な線だけを書くとき","水でぼかしを作るとき"],"丸筆は、色塗りにも線にも自在に使える。",0),
+  Q(2,"平筆は、どんなときに使う筆?",["ムラなく、広い面を塗りたいとき"],["細部の色塗りをしたいとき","細く均等な線を書きたいとき","点で色を置きたいとき"],"平筆は、広い面を均一に塗るのに向く。",0),
+
+  /* 3 技法 */
+  Q(3,"「かすれ」は、どんな描き方?",["乾いた筆に、水分の少ない絵の具をつけて描く"],["筆の穂先で色の点を置いて描く","先に水を塗り、乾く前に別の色をのせる","塗った上を水を含ませた筆でなぞって薄める"],"かすれ(ドライブラシ)は、乾いた筆と少ない水分で描く。",0),
+  Q(3,"「点描」は、どんな描き方?",["筆の穂先で、さまざまな色の点を置いて描く"],["乾いた筆に水分の少ない絵の具をつけて描く","先に水を塗り、乾く前に別の色をのせる","塗った上を水を含ませた筆でなぞって薄める"],"点描は、点で色を置いていく。",0),
+  Q(3,"「にじみ」は、どんな描き方?",["先に水や絵の具を塗っておき、乾く前に別の色をのせる"],["乾いた筆に水分の少ない絵の具をつけて描く","筆の穂先で色の点を置いて描く","塗った上を水を含ませた筆でなぞって薄める"],"にじみは、ぬれた面に別の色をのせてつくる。",0),
+  Q(3,"「ぼかし」は、どんな描き方?",["塗った絵の具の上を、水を含ませた筆でなぞって薄める"],["乾いた筆に水分の少ない絵の具をつけて描く","筆の穂先で色の点を置いて描く","先に水を塗り、乾く前に別の色をのせる"],"ぼかしは、色を薄めてグラデーションをつくる。",0),
+  Q(3,"短いタッチで色を置く方法もある技法は?",["点描","てんびょう"],["かすれ","にじみ","ぼかし"],"点描には、短いタッチで色を置く方法もある。"),
+
+  /* 4 色について */
+  Q(4,"色料の三原色の組み合わせとして正しいのは?",["シアン・マゼンタ・イエロー"],["赤・緑・青","白・黒・灰色","色相・明度・彩度"],"色料の三原色は、シアン・マゼンタ・イエロー。",0),
+  Q(4,"色料の三原色は、混ぜる色の数が増えるほど、何が下がる?",["鮮やかさも明るさも"],["色相だけ","鮮やかさだけ","どれも変わらない"],"混ぜるほど鮮やかさも明るさも下がり、黒に近づく。",0),
+  Q(4,"一つの原色を、ほかの原色から作ることは、できる?できない?",["できない","出来ない"],["できる"],"原色は、それぞれ独立した色なので、ほかの原色から作れない。"),
+
+  /* 5 色の整理 */
+  Q(5,"色の三要素(三属性)の組み合わせとして正しいのは?",["色相・明度・彩度"],["シアン・マゼンタ・イエロー","原色・補色・無彩色","赤・青・黄"],"色の三要素は、色相・明度・彩度。",0),
+  Q(5,"明度がもっとも高い色は?",["白","しろ"],["黒","赤","青"],"明度は白がもっとも高く、黒がもっとも低い。"),
+  Q(5,"明度がもっとも低い色は?",["黒","くろ"],["白","赤","黄"],"明度は白がもっとも高く、黒がもっとも低い。"),
+  Q(5,"色相環は、色の何が似ている順に並べた環?",["色み","いろみ","色相"],["明るさ","鮮やかさ","大きさ"],"色相環は、色みの似ている順に並べて一つの環にしたもの。"),
+
+  /* 6 屏風 */
+  Q(6,"二曲一双の屏風は、左右合わせて何扇?",["4扇","4","四","四扇"],["2扇","6扇","8扇"],"二曲は片方が2扇。左右で一双なので、合わせて4扇。"),
+  Q(6,"六曲一双の屏風は、左右合わせて何扇?",["12扇","12","十二","十二扇"],["6扇","8扇","10扇"],"六曲は片方が6扇。左右で一双なので、合わせて12扇。"),
+  Q(6,"のちに尾形光琳など、さまざまな画家に模写されたのは?",["風神雷神図屏風"],["唐獅子図屏風"],"俵屋宗達の風神雷神図屏風が、のちに尾形光琳などに模写された。",0),
+  Q(6,"唐獅子図屏風で、狩野永徳がつくったのは、右隻と左隻のどちら?",["右隻","うせき"],["左隻"],"右隻が永徳の作品。左隻は、のちにひ孫の常信が制作した。"),
+  Q(6,"唐獅子図屏風で、狩野常信がつくったのは、右隻と左隻のどちら?",["左隻","させき"],["右隻"],"江戸時代に、常信が左隻を制作した。"),
+  Q(6,"狩野常信は、狩野永徳の何にあたる?",["ひ孫","ひまご","曾孫"],["子","孫","弟"],"常信は永徳のひ孫。"),
+  Q(6,"唐獅子図屏風の左隻がつくられた時代は?",["江戸時代","江戸","えど"],["安土桃山時代","室町時代","鎌倉時代"],"左隻は江戸時代にひ孫の常信が制作した。"),
+  Q(6,"屏風の「曲」の呼び名(二曲・四曲・六曲)は、何の数で決まる?",["扇の数"],["作者の数","つくられた時代","使った色の数"],"扇の数によって、二曲、四曲、六曲などと呼ばれる。",0),
+  Q(6,"「風神雷神図屏風」の読みは?",["ふうじんらいじんずびょうぶ"],["ふうじんかみなりずびょうぶ","ふうしんらいしんずびょうぶ","かぜかみらいじんずびょうぶ"],"風神雷神図屏風は、ふうじんらいじんずびょうぶ。"),
+  Q(6,"「唐獅子図屏風」の読みは?",["からじしずびょうぶ"],["とうししずびょうぶ","からししずびょうぶ","からじしずへいふう"],"唐獅子図屏風は、からじしずびょうぶ。"),
+  Q(6,"「狩野」の読みは?",["かのう"],["かりの","しゅの","かやの"],"狩野永徳・狩野常信の「狩野」はかのう。"),
+  Q(6,"「常信」の読みは?",["つねのぶ"],["じょうしん","ときのぶ","つねしん"],"狩野常信は、かのうつねのぶ。"),
+
+  /* 7 遠近法 */
+  Q(7,"線遠近法で、最初に決めるのは?",["水平線と消失点"],["色の濃さ","筆の種類","補色"],"線遠近法は、水平線と消失点を決めて描く。",0),
+  Q(7,"空気遠近法で、近くのものはどう表す?",["濃くはっきり"],["淡く弱く","小さく","細く"],"近くは濃くはっきり、遠くは淡く弱く。",0),
+  Q(7,"空気遠近法で、遠くのものはどう表す?",["淡く弱く"],["濃くはっきり","大きく","太く"],"近くは濃くはっきり、遠くは淡く弱く。",0),
+  Q(7,"一点透視図法の消失点は、いくつ?",["一つ","1つ","1","一","ひとつ"],["二つ","三つ","四つ"],"一点透視図法は、消失点が水平線上の一点。"),
+  Q(7,"三点透視図法の消失点は、全部でいくつ?",["三つ","3つ","3","三","みっつ"],["一つ","二つ","四つ"],"水平線の両端の二つに、縦方向の一つを加えて三つ。"),
+  Q(7,"ものを正面から見た形を描くのに向く図法は?",["一点透視図法","一点透視","1点透視図法","1点透視"],["二点透視図法","三点透視図法","空気遠近法"],"一点透視図法は、正面から見た形に向く。"),
+  Q(7,"ものを斜めの位置から見て描くのに向く図法は?",["二点透視図法","二点透視","2点透視図法","2点透視"],["一点透視図法","三点透視図法","空気遠近法"],"二点透視図法は、斜めの位置から見て描くのに向く。"),
+  Q(7,"立体を下から見上げたり、上から見下ろしたりして描くのに向く図法は?",["三点透視図法","三点透視","3点透視図法","3点透視"],["一点透視図法","二点透視図法","空気遠近法"],"三点透視図法は、見上げ・見下ろしに向く。")
+];
+QS.forEach(function(q,i){q.id=i});
+
+/* ---- 保存 ---- */
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var misses=new Set(load("bj-misses")||[]);
+
+/* ---- ヘルパー ---- */
+function secOf(id){return SECTIONS.filter(function(s){return s.id===id})[0]}
+function norm(s){return String(s).normalize("NFKC").replace(/[\s・･·「」『』()()\[\]、。,.]/g,"").toLowerCase()}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function chip(s){return '<span class="sec-chip" style="--h:'+s.h+'"><b>'+s.id+'</b>'+s.name+'</span>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---- 答えとまとめ ---- */
+function renderSummary(){
+  $("#summary-list").innerHTML=SECTIONS.map(function(s){
+    var ans=ANSWERS[s.id].map(function(p){return '<li><span class="n">'+p[0]+'</span><span class="v">'+p[1]+'</span></li>'}).join("");
+    var pts=POINTS[s.id].map(function(p){return '<li>'+p+'</li>'}).join("");
+    return '<article class="card sec" style="--h:'+s.h+'" id="sec'+s.id+'">'
+      +'<div class="sec-head"><span class="sec-no">'+s.id+'</span><div><h3>'+s.name+'</h3><p class="ref">'+s.ref+'</p></div></div>'
+      +'<h4>答え</h4><ul class="ans">'+ans+'</ul>'
+      +(NOTES[s.id]?'<p class="note">'+NOTES[s.id]+'</p>':'')
+      +'<h4>ポイント</h4><ul class="points">'+pts+'</ul>'
+      +(EXTRA[s.id]||'')
+      +'</article>';
+  }).join("");
+  drawWheel();
+}
+
+function arc(i){
+  var a0=(i*30-15-90)*Math.PI/180,a1=(i*30+15-90)*Math.PI/180,R=92,r=44,cx=100,cy=100;
+  function p(rad,a){return [(cx+rad*Math.cos(a)).toFixed(1),(cy+rad*Math.sin(a)).toFixed(1)]}
+  var A=p(R,a0),B=p(R,a1),C=p(r,a1),D=p(r,a0);
+  return "M"+A[0]+" "+A[1]+"A"+R+" "+R+" 0 0 1 "+B[0]+" "+B[1]+"L"+C[0]+" "+C[1]+"A"+r+" "+r+" 0 0 0 "+D[0]+" "+D[1]+"Z";
+}
+function drawWheel(){
+  var svg=$("#wheel");if(!svg)return;
+  var html="";
+  for(var i=0;i<12;i++){
+    html+='<path class="wd" data-i="'+i+'" d="'+arc(i)+'" fill="hsl('+(i*30)+' 70% 54%)" tabindex="0" role="button" aria-label="'+WHEEL_NAMES[i]+'"></path>';
+  }
+  html+='<circle class="wc" cx="100" cy="100" r="40"></circle><text x="100" y="105" text-anchor="middle" font-size="14" font-weight="700">色相環</text>';
+  svg.innerHTML=html;
+  function pick(i){
+    var j=(i+6)%12;
+    svg.querySelectorAll(".wd").forEach(function(p){
+      var k=+p.getAttribute("data-i");
+      p.classList.toggle("sel",k===i||k===j);
+      p.classList.toggle("dim",k!==i&&k!==j);
+    });
+    $("#wheelNote").innerHTML="<b>"+WHEEL_NAMES[i]+"</b> のむかい側は <b>"+WHEEL_NAMES[j]+"</b>。これが補色の関係。";
+  }
+  svg.addEventListener("click",function(e){var p=e.target.closest(".wd");if(p)pick(+p.getAttribute("data-i"))});
+  svg.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){var p=e.target.closest(".wd");if(p){e.preventDefault();pick(+p.getAttribute("data-i"))}}
+  });
+}
+
+/* ---- ドリル ---- */
+var sel=new Set(SECTIONS.map(function(s){return s.id}));
+var mode="choice",onlyMiss=false,run=null;
+
+function pool(){return QS.filter(function(q){return sel.has(q.s)&&(!onlyMiss||misses.has(q.id))})}
+function renderSetup(){
+  $("#pick-sec").innerHTML=SECTIONS.map(function(s){
+    var n=QS.filter(function(q){return q.s===s.id}).length;
+    return '<button type="button" class="pick" style="--h:'+s.h+'" data-s="'+s.id+'" aria-pressed="'+sel.has(s.id)+'">'+s.id+' '+s.name+'<small>'+n+'問</small></button>';
+  }).join("");
+  document.querySelectorAll("[data-mode]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-mode")===mode))});
+  var n=pool().length;
+  $("#poolcount").textContent=n+"問";
+  $("#start").disabled=n===0;
+  var m=QS.filter(function(q){return misses.has(q.id)}).length;
+  $("#miss-row").hidden=m===0;
+  $("#miss-n").textContent=m;
+  $("#only-miss").checked=onlyMiss;
+}
+
+function startRun(list){
+  run={list:shuffle(list),i:0,score:0,wrong:[],answered:false};
+  $("#setup").hidden=true;
+  $("#play").hidden=false;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q=run.list[run.i],s=secOf(q.s);
+  var useType=mode==="type"&&q.t!==0;
+  var pct=Math.round(run.i/run.list.length*100);
+  var body;
+  if(useType){
+    body='<form class="typed" id="tform" autocomplete="off"><input id="ans" type="text" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="ここに答えを書く" aria-label="答え"><button class="btn" type="submit">こたえる</button></form>';
+  }else{
+    var opts=shuffle([q.a[0]].concat(q.c));
+    body='<div class="choices">'+opts.map(function(o,k){return '<button type="button" class="choice" data-v="'+esc(o)+'"><span class="mk">'+"①②③④"[k]+'</span><span>'+esc(o)+'</span></button>'}).join("")+'</div>';
+  }
+  $("#play").innerHTML='<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="bar" style="width:'+pct+'%"></div></div>'
+    +'<div class="qmeta">'+chip(s)+'<span class="count">'+(run.i+1)+' / '+run.list.length+'</span></div>'
+    +'<p class="qtext">'+esc(q.q)+'</p>'+body+'<div id="fb" aria-live="polite"></div>';
+  run.answered=false;
+  $("#play").scrollIntoView({block:"start"});
+  if(useType){var inp=$("#ans");if(inp)inp.focus({preventScroll:true})}
+}
+
+function judge(value){
+  var q=run.list[run.i];
+  var ok=q.a.some(function(a){return norm(a)===norm(value)});
+  run.answered=true;
+  if(ok){run.score++;misses.delete(q.id)}else{run.wrong.push({q:q,given:value});misses.add(q.id)}
+  save("bj-misses",Array.from(misses));
+  var last=run.i===run.list.length-1;
+  var fb='<div class="fb '+(ok?"ok":"ng")+'"><strong>'+(ok?"せいかい!":"ざんねん")+'</strong>'
+    +(ok?'':'<div>答え: <b>'+esc(q.a[0])+'</b></div>')
+    +'<div class="ex">'+esc(q.e)+'</div></div>'
+    +'<div class="next"><button type="button" class="btn" id="next">'+(last?"けっかを見る":"つぎへ")+'</button></div>';
+  $("#fb").innerHTML=fb;
+  document.querySelectorAll(".choice").forEach(function(b){
+    b.disabled=true;
+    var v=b.getAttribute("data-v");
+    if(v===q.a[0])b.classList.add("right");
+    else if(v===value)b.classList.add("wrongpick");
+  });
+  var inp=$("#ans");if(inp){inp.disabled=true;var sb=document.querySelector("#tform .btn");if(sb)sb.disabled=true}
+  $("#next").focus({preventScroll:true});
+}
+
+function renderResult(){
+  var n=run.list.length,pct=Math.round(run.score/n*100);
+  var msg=pct>=90?"かんぺき! この調子でテストにのぞもう。":pct>=70?"あと少し。まちがえた問題を見直そう。":"くりかえせば必ず伸びるよ。まちがえた問題からやり直そう。";
+  var rev=run.wrong.map(function(w){
+    return '<li><b>'+esc(w.q.q)+'</b><br>答え: <b>'+esc(w.q.a[0])+'</b></li>';
+  }).join("");
+  $("#play").innerHTML='<h2>けっか</h2><p class="score">'+run.score+'<small> / '+n+' 問(' +pct+'%)</small></p><p class="sub">'+msg+'</p>'
+    +(rev?'<h3 class="lab">まちがえた問題</h3><ul class="review">'+rev+'</ul>':'')
+    +'<div class="actions">'
+    +(run.wrong.length?'<button type="button" class="btn" id="retry">まちがえた問題だけやり直す</button>':'')
+    +'<button type="button" class="btn ghost" id="again">はじめにもどる</button></div>';
+  $("#play").scrollIntoView({block:"start"});
+}
+
+/* ---- イベント ---- */
+$("#setup").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.hasAttribute("data-s")){
+    var id=+b.getAttribute("data-s");
+    if(sel.has(id)){sel.delete(id)}else{sel.add(id)}
+    renderSetup();
+  }else if(b.hasAttribute("data-mode")){
+    mode=b.getAttribute("data-mode");renderSetup();
+  }else if(b.id==="sel-all"){
+    sel=new Set(SECTIONS.map(function(s){return s.id}));renderSetup();
+  }else if(b.id==="start"){
+    startRun(pool());
+  }
+});
+$("#only-miss").addEventListener("change",function(e){onlyMiss=e.target.checked;renderSetup()});
+
+$("#play").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.classList.contains("choice")&&run&&!run.answered){judge(b.getAttribute("data-v"))}
+  else if(b.id==="next"){
+    if(run.i===run.list.length-1){renderResult()}else{run.i++;renderQuestion()}
+  }else if(b.id==="retry"){
+    startRun(run.wrong.map(function(w){return w.q}));
+  }else if(b.id==="again"){
+    $("#play").hidden=true;$("#setup").hidden=false;renderSetup();
+    $("#setup").scrollIntoView({block:"start"});
+  }
+});
+$("#play").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!run||run.answered)return;
+  var v=$("#ans").value;
+  if(!v.trim())return;
+  judge(v);
+});
+document.addEventListener("keydown",function(e){
+  if(!run||run.answered||$("#play").hidden)return;
+  if(e.target&&e.target.tagName==="INPUT")return;
+  var k="1234".indexOf(e.key);
+  if(k<0)return;
+  var c=document.querySelectorAll(".choice")[k];
+  if(c)c.click();
+});
+
+/* ---- タブ ---- */
+function show(v){
+  var d=v==="drill";
+  $("#view-summary").hidden=d;
+  $("#view-drill").hidden=!d;
+  document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-v")===v))});
+}
+document.querySelector(".tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  location.hash=b.getAttribute("data-v");
+  show(b.getAttribute("data-v"));
+});
+window.addEventListener("hashchange",function(){show(location.hash==="#drill"?"drill":"summary")});
+
+renderSummary();
+renderSetup();
+show(location.hash==="#drill"?"drill":"summary");
+})();
+</script>
+
+</body></html>
