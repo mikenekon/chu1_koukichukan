@@ -94,6 +94,29 @@ h1{font-size:30px;font-weight:900;margin-top:2px}
       </div>
     </article>
 
+    <article class="card" style="--h:150">
+      <div class="top">
+        <span class="badge" aria-hidden="true">社</span>
+        <div>
+          <h2>社会(地理)</h2>
+          <p class="sub">後期中間テスト対策 ・ アジア州</p>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">8単元</span>
+        <span class="tag">100問</span>
+        <span class="tag">考える問題10問</span>
+        <span class="tag">時事つき</span>
+      </div>
+      <p class="desc">帝国書院「中学生の地理」P46〜61。自然・人口・農業・工業・西アジアに、ASEANやOPECの時事問題をプラス。</p>
+      <p class="miss" id="miss-s" hidden></p>
+      <div class="actions">
+        <a class="btn ghost" href="S.html">まとめ</a>
+        <a class="btn ghost" href="S.html#think">考える問題</a>
+        <a class="btn primary" href="S.html#drill">ドリル</a>
+      </div>
+    </article>
+
     <div class="card empty">
       <p>ほかの教科のドリルは、<br>できたらここにふえていきます</p>
     </div>
@@ -103,16 +126,19 @@ h1{font-size:30px;font-weight:900;margin-top:2px}
 </div>
 
 <script>
-/* 美術ドリル(b.html)の「にがて問題」の数を表示する。同じ場所で開いたときだけ読める。 */
+/* 各ドリルの「にがて問題」の数を表示する。同じ場所で開いたときだけ読める。
+   [保存キー, 表示する要素のid] の組を、ドリルをふやすたびに足す。 */
 (function(){
-  try{
-    var list=JSON.parse(localStorage.getItem("bj-misses")||"[]");
-    if(list.length>0){
-      var el=document.getElementById("miss-b");
-      el.textContent="にがて問題が "+list.length+" 問あります";
-      el.hidden=false;
-    }
-  }catch(e){}
+  [["bj-misses","miss-b"],["sh-misses","miss-s"]].forEach(function(p){
+    try{
+      var list=JSON.parse(localStorage.getItem(p[0])||"[]");
+      var el=document.getElementById(p[1]);
+      if(el&&list.length>0){
+        el.textContent="にがて問題が "+list.length+" 問あります";
+        el.hidden=false;
+      }
+    }catch(e){}
+  });
 })();
 </script>
 </body>

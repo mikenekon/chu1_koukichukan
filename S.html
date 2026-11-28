@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>アジア州テスト対策ドリル</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column; tabs switch between まとめ and ドリル. Same system as the 美術 drill (b.html). */
+:root{
+  color-scheme:light;
+  --font-display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --font-body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --bg:#f3f5fa; --surface:#ffffff; --fg:#1a2238; --muted:#566180; --line:#d6ddec;
+  --accent:#2c4aa6; --accent-fg:#ffffff; --hl:#e3eaff;
+  --good:#17754d; --good-bg:#e2f4ea; --bad:#b3303a; --bad-bg:#fbe6e8;
+  --sea:#d3e4ff; --land:#e8e3d4;
+  --chip-bg-l:93%; --chip-fg-l:28%;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10162a; --surface:#182040; --fg:#e8ecf8; --muted:#9aa5c4; --line:#2a3560;
+    --accent:#8aa6ff; --accent-fg:#10162a; --hl:#26345f;
+    --good:#5fd39c; --good-bg:#12382b; --bad:#ff8f98; --bad-bg:#3d1b1f;
+    --sea:#1e3a6e; --land:#3b3a30;
+    --chip-bg-l:24%; --chip-fg-l:84%;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10162a; --surface:#182040; --fg:#e8ecf8; --muted:#9aa5c4; --line:#2a3560;
+  --accent:#8aa6ff; --accent-fg:#10162a; --hl:#26345f;
+  --good:#5fd39c; --good-bg:#12382b; --bad:#ff8f98; --bad-bg:#3d1b1f;
+  --sea:#1e3a6e; --land:#3b3a30;
+  --chip-bg-l:24%; --chip-fg-l:84%;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--font-body); font-size:16px; line-height:1.7;
+  padding-block:calc(20px + env(safe-area-inset-top, 0px)) calc(56px + env(safe-area-inset-bottom, 0px));
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.35;margin:0;text-wrap:balance}
+p{margin:0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+h1{font-size:28px;font-weight:900;margin-top:2px}
+.hue-strip{height:6px;border-radius:99px;margin:12px 0 16px;
+  background:linear-gradient(90deg,hsl(0 70% 55%),hsl(60 70% 52%),hsl(120 60% 45%),hsl(180 65% 45%),hsl(240 65% 60%),hsl(300 60% 55%),hsl(350 70% 55%))}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;background:var(--line);border-radius:12px}
+.tabs button{font:700 15px var(--font-body);border:0;border-radius:9px;padding:10px 8px;background:transparent;color:var(--muted);cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+main{margin-top:20px}
+.lead{color:var(--muted);font-size:14px;margin-bottom:12px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.back{display:inline-block;margin-bottom:10px;font-size:13px;color:var(--accent);text-decoration:none;font-weight:700}
+
+/* まとめ */
+.sec-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.sec-no{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:hsl(var(--h) 52% 40%);color:#fff;font:900 17px var(--font-display)}
+.sec-head h3{font-size:18px}
+.ref{font-size:12px;color:var(--muted)}
+.sec h4{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:14px 0 6px}
+.terms,.points{list-style:none;margin:0;padding:0}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:6px}
+.terms li{display:flex;flex-direction:column;gap:1px;padding:8px 11px;border-radius:9px;background:hsl(var(--h) 60% var(--chip-bg-l));color:hsl(var(--h) 55% var(--chip-fg-l));min-width:0}
+.terms .n{font-weight:700;overflow-wrap:anywhere}
+.terms .v{font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.points li{position:relative;padding-left:1.1em;margin:4px 0;font-size:15px}
+.points li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:6px;border-radius:50%;background:hsl(var(--h) 52% 45%)}
+.note{margin-top:8px;font-size:13px;color:var(--muted);padding:8px 10px;border-radius:9px;border:1px dashed var(--line)}
+.figure{margin:14px 0 0}
+.figure svg{display:block;width:100%;height:auto;max-width:100%}
+.figure figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+svg text{fill:var(--fg);font-family:var(--font-body)}
+.sea{fill:var(--sea)}
+.land{fill:var(--land)}
+.arw{stroke:var(--accent);stroke-width:4;fill:none}
+.ah{fill:var(--accent)}
+.tbl-wrap{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--hl);font-family:var(--font-display)}
+
+/* ドリル */
+h2{font-size:21px}
+.sub{color:var(--muted);font-size:14px;margin:2px 0 4px}
+.lab{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{font:500 14px var(--font-body);padding:8px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:inline-flex;gap:6px;align-items:baseline;min-height:40px}
+.pick small{font-size:11px;opacity:.75}
+.pick[aria-pressed="true"]{background:hsl(var(--h,225) 52% 40%);border-color:transparent;color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.link{background:none;border:0;color:var(--accent);font:700 14px var(--font-body);cursor:pointer;padding:6px 0;text-decoration:underline}
+.pool{font-size:14px;color:var(--muted)}
+.miss{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:15px}
+.miss input{width:20px;height:20px;accent-color:var(--accent)}
+.btn{font:700 16px var(--font-body);background:var(--accent);color:var(--accent-fg);border:0;border-radius:11px;padding:12px 22px;cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{width:100%;margin-top:20px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.progress{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar{height:100%;background:var(--accent);transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 10px}
+.sec-chip{display:inline-flex;gap:6px;align-items:center;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;background:hsl(var(--h) 60% var(--chip-bg-l));color:hsl(var(--h) 55% var(--chip-fg-l))}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.qtext{font:700 18px/1.65 var(--font-display);margin:6px 0 14px;text-wrap:pretty}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;min-height:48px}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice .mk{font-family:var(--font-display);font-weight:900;color:var(--accent);flex:none;width:1.4em}
+.choice:disabled{cursor:default}
+.choice.right{border-color:var(--good);background:var(--good-bg)}
+.choice.wrongpick{border-color:var(--bad);background:var(--bad-bg)}
+.typed{display:flex;gap:8px;flex-wrap:wrap}
+.typed input{flex:1 1 200px;min-width:0;font:500 17px var(--font-body);padding:11px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+.typed input:disabled{opacity:.8}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--good-bg);color:var(--good)}
+.fb.ng{background:var(--bad-bg);color:var(--bad)}
+.fb strong{font-family:var(--font-display);font-size:17px;display:block;margin-bottom:2px}
+.fb .ex{color:var(--fg);margin-top:4px}
+.next{margin-top:14px;display:flex;justify-content:flex-end}
+.score{font:900 44px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.score small{font-size:20px;font-weight:700;color:var(--muted)}
+.review{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.review li{padding:10px 12px;border-radius:10px;background:var(--bad-bg);font-size:14px}
+.review b{color:var(--fg)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.foot{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
+.figcap{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+.chain{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column}
+.chain li{position:relative;padding:9px 12px;border-radius:10px;background:var(--hl);font-size:14px;font-weight:500}
+.chain li+li{margin-top:16px}
+.chain li+li::before{content:"↓";position:absolute;top:-18px;left:50%;transform:translateX(-50%);color:var(--muted);font-weight:700}
+.think .th-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.think textarea{display:block;width:100%;font:500 16px/1.6 var(--font-body);padding:10px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);margin:6px 0 12px;resize:vertical}
+.lab2{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:12px}
+.hint-box{font-size:14px;color:var(--muted)}
+.hint-box summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:32px}
+.hint-box p{margin-top:4px}
+.model{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--hl)}
+.model h4{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:0 0 4px}
+.model h4+p{font-size:15px}
+.model .kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.kw{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+@media (prefers-reduced-motion: reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="index.html">← ドリルの入り口にもどる</a>
+    <p class="eyebrow">1年 社会(地理)・後期中間テスト対策</p>
+    <h1>アジア州テスト対策ドリル</h1>
+    <div class="hue-strip" aria-hidden="true"></div>
+    <div class="tabs" role="tablist" aria-label="表示の切りかえ">
+      <button type="button" role="tab" id="tab-summary" aria-controls="view-summary" aria-selected="true" data-v="summary">まとめ</button>
+      <button type="button" role="tab" id="tab-drill" aria-controls="view-drill" aria-selected="false" data-v="drill">ドリル</button>
+      <button type="button" role="tab" id="tab-think" aria-controls="view-think" aria-selected="false" data-v="think">考える問題</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-summary" role="tabpanel" aria-labelledby="tab-summary">
+      <p class="lead">帝国書院「中学生の地理」アジア州(P46〜61)のまとめです。8は、ASEANやOPECなど、ここ数か月のニュースのまとめです。</p>
+      <p class="note" style="margin:0 0 16px">教科書の本文を見ずに、中学地理の標準的な内容から作っています。教科書の太字の語句や、先生のプリントとことばや数字がちがうときは、教科書を優先してね。</p>
+      <div id="summary-list" class="stack"></div>
+    </section>
+
+    <section id="view-drill" role="tabpanel" aria-labelledby="tab-drill" hidden>
+      <div id="setup" class="card">
+        <h2>ドリルをはじめる</h2>
+        <p class="sub">範囲と答え方をえらんで、スタート。</p>
+        <h3 class="lab">範囲</h3>
+        <div id="pick-sec" class="picks"></div>
+        <div class="row"><button type="button" class="link" id="sel-all">全部えらぶ</button><span id="poolcount" class="pool"></span></div>
+        <h3 class="lab">答え方</h3>
+        <div class="picks">
+          <button type="button" class="pick" style="--h:225" data-mode="choice" aria-pressed="true">えらぶ(4択)</button>
+          <button type="button" class="pick" style="--h:225" data-mode="type" aria-pressed="false">書く(入力)</button>
+        </div>
+        <p class="hint">「書く」でも、長い答えの問題は選択式になります。</p>
+        <label class="miss" id="miss-row" hidden><input type="checkbox" id="only-miss"> にがて問題だけ(<span id="miss-n"></span>問)</label>
+        <button type="button" class="btn big" id="start">スタート</button>
+      </div>
+      <div id="play" class="card" hidden></div>
+    </section>
+
+    <section id="view-think" role="tabpanel" aria-labelledby="tab-think" hidden>
+      <p class="lead">ニュースとつなげて、理由を説明する問題です。まず自分で書いてから、「れいを見る」で答え合わせをしよう。使いたいことばが入っていれば、よくできています。</p>
+      <div id="think-list" class="stack"></div>
+    </section>
+  </main>
+  <p class="foot">問題は、中学地理の標準的な内容と、2026年11月までのニュースから作成しています</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var STORE_KEY="sh-misses";
+
+var SECTIONS=[
+  {id:1,name:"位置と地域区分",ref:"教P46〜61の範囲",h:205},
+  {id:2,name:"地形と大河",ref:"教P46〜61の範囲",h:35},
+  {id:3,name:"気候と季節風",ref:"教P46〜61の範囲",h:160},
+  {id:4,name:"人口・民族・宗教",ref:"教P46〜61の範囲",h:270},
+  {id:5,name:"アジアの農業",ref:"教P46〜61の範囲",h:95},
+  {id:6,name:"工業と経済",ref:"教P46〜61の範囲",h:330},
+  {id:7,name:"西アジアと石油",ref:"教P46〜61の範囲",h:12},
+  {id:8,name:"時事:ASEANとOPEC",ref:"2026年11月時点のニュース",h:50}
+];
+
+var TERMS={
+  1:[["六つの州","アジア・ヨーロッパ・アフリカ・北アメリカ・南アメリカ・オセアニア"],
+     ["アジア州","世界の人口のおよそ6割が集まる"],
+     ["東アジア","日本・中国・韓国・北朝鮮・モンゴルなど"],
+     ["東南アジア","タイ・ベトナム・インドネシア・フィリピン・マレーシアなど"],
+     ["南アジア","インド・パキスタン・バングラデシュ・スリランカなど"],
+     ["西アジア","サウジアラビア・イラン・イラク・アラブ首長国連邦など"],
+     ["中央アジア","カザフスタン・ウズベキスタンなど"]],
+  2:[["ヒマラヤ山脈","世界最高峰のエベレスト(チョモランマ)がある"],
+     ["チベット高原","ヒマラヤ山脈の北にある、標高の高い高原"],
+     ["長江","中国の中央部を流れ、東シナ海にそそぐ大河"],
+     ["黄河","中国の北部を流れ、渤海にそそぐ大河"],
+     ["メコン川","インドシナ半島を流れ、いくつもの国を通る国際河川"],
+     ["ガンジス川","インド北部を流れる。ヒンドゥー教徒の聖なる川"],
+     ["インダス川","パキスタンなど、南アジアの西側を流れる"],
+     ["デカン高原","インド南部の高原。綿花の栽培が盛ん"],
+     ["島国","日本・フィリピン・インドネシアなど島々からなる国"]],
+  3:[["季節風(モンスーン)","季節によって吹く向きがかわる風"],
+     ["夏の季節風","海から湿った風が吹き、雨が多い(雨季)"],
+     ["冬の季節風","大陸から乾いた風が吹き、雨が少ない(乾季)"],
+     ["熱帯","東南アジア・南アジアに多い。スコールが降る"],
+     ["スコール","熱帯のはげしいにわか雨"],
+     ["乾燥帯","西アジア・中央アジアに広がる。砂漠やステップ"],
+     ["冷帯(亜寒帯)","シベリアなど。冬の寒さがきびしい。針葉樹林(タイガ)"],
+     ["温帯","日本・韓国・中国東部など。四季がある"]],
+  4:[["一人っ子政策","中国が人口増加をおさえるために行った政策。のちに廃止"],
+     ["少子高齢化","一人っ子政策のあとに中国で課題になった"],
+     ["漢民族","中国の人口の約9割。ほかに多くの少数民族がいる"],
+     ["華人","中国系の人々。東南アジアに多い"],
+     ["農民工","中国で、農村から都市へ出かせぎに行く人々"],
+     ["イスラム教","西アジア・インドネシア・パキスタンなど。聖典コーラン、聖地メッカ"],
+     ["イスラム教の習慣","豚肉を食べない・1日5回の礼拝・ラマダンの断食"],
+     ["ヒンドゥー教","インドで多い。ガンジス川を聖なる川とし、牛を神聖な動物とする"],
+     ["仏教","タイ・スリランカなどで多い"],
+     ["キリスト教","フィリピンで多い"],
+     ["カースト制度","インドの身分制度。法律では禁止されているが影響が残る"]],
+  5:[["稲作","季節風の雨を生かす。アジアの農業の中心"],
+     ["二期作","同じ耕地で1年に2回、同じ作物(米)をつくる"],
+     ["畑作","中国北部・インド西部など雨の少ない所で小麦など"],
+     ["遊牧","乾燥地域で水と草を求めて家畜と移動する"],
+     ["オアシス","砂漠の中で水がわき出る場所。農業ができる"],
+     ["プランテーション","植民地時代に欧米がつくった、輸出用の大農園"],
+     ["天然ゴム","タイ・マレーシア・インドネシアなど"],
+     ["油やし","パーム油の原料。マレーシア・インドネシアで拡大"],
+     ["バナナ","フィリピンのプランテーションで大量に生産"],
+     ["茶","インドのアッサム地方・スリランカなど"],
+     ["綿花","インドのデカン高原などで栽培"],
+     ["マングローブ","熱帯の海岸の林。えびの養殖で伐採され問題に"],
+     ["棚田","山の斜面を階段のように切り開いた田"]],
+  6:[["経済特区","中国が1980年代に沿岸部に設け、外国企業を受け入れた(シェンチェンなど)"],
+     ["世界の工場","安い労働力で工業製品を大量に生産・輸出する中国"],
+     ["経済格差","中国の沿岸部と内陸部の間で広がった"],
+     ["NIES","韓国・台湾・ホンコン・シンガポール。1970年代以降に急成長"],
+     ["ASEAN","東南アジア諸国連合。1967年結成。本部はジャカルタ。2025年に東ティモールが加わり11か国"],
+     ["工業団地","東南アジアで外国企業を受け入れる工業用の土地"],
+     ["ルックイースト政策","マレーシアが日本や韓国を手本に工業化を進めた"],
+     ["IT産業","インドで成長。中心都市はバンガロール"],
+     ["工場の移転","人件費が上がった中国から、ベトナムなどへ"]],
+  7:[["石油","ペルシア湾岸に多い。サウジアラビアなどが産出"],
+     ["OPEC","石油輸出国機構。産油国が価格や生産量を調整"],
+     ["タンカー","石油を運ぶ船。日本は石油の約9割を西アジアから輸入"],
+     ["産業の多角化","石油にたよらず、観光・金融などを育てる(ドバイなど)"],
+     ["アラビア語","西アジアで広く使われる言語"],
+     ["天然ガス","石油とともに西アジアに多い資源"]],
+  8:[["東ティモール","2025年10月26日にASEANに加盟。11か国目"],
+     ["2026年のASEAN議長国","フィリピン。5月にセブ、11月にマニラで首脳会議"],
+     ["ASEANの中東危機への対応","5月の首脳会合で、エネルギー・食料・貿易など6分野で協力して対応することを確認"],
+     ["ホルムズ海峡","ペルシア湾の出入り口。2026年、戦闘で実質的に封鎖状態になり、石油の輸送が滞った"],
+     ["原油価格の動き","ブレント原油は2月末に約71ドル、4月に一時138ドル、11月上旬は約107ドル(1バレルあたり)"],
+     ["OPECプラスの据え置き","11月1日、有志7か国が12月の生産目標を9月の水準のまま据え置くことで合意(3か月連続)"],
+     ["据え置きの理由","輸送が滞り、目標を上げても実際の供給が増えにくい。将来の供給過剰も心配"],
+     ["UAEのOPEC脱退","4月28日に発表、5月1日に脱退。生産能力を広げたいなど、国益を理由にあげた"],
+     ["日本の石油","中東への依存度は約94%(2025年)。3月から国家備蓄を放出し、IEAも協調して放出"],
+     ["ホルムズ海峡を通らない港","UAEのフジャイラ港、サウジアラビアのヤンブー港などからの調達も進めた"]]
+};
+
+var POINTS={
+  1:["アジア州は世界の六つの州のひとつで、世界の人口のおよそ6割が集まる。","地域は、東アジア・東南アジア・南アジア・西アジア・中央アジアに分けて見る。","国の名前と、どの地域にあるかをセットで覚える。"],
+  2:["ヒマラヤ山脈とチベット高原が、アジアの高い土地の中心。","中国の二大河川は、北の黄河と中央の長江。","南アジアはガンジス川とインダス川、東南アジアはメコン川を覚える。","インドの南部にはデカン高原が広がる。"],
+  3:["季節風(モンスーン)は、夏は海から陸へ、冬は陸から海へ吹く。","夏の季節風が雨をもたらすので、東アジア・東南アジア・南アジアは夏に雨が多い。","東南アジア・南アジアは熱帯が中心で、雨季と乾季がある。","西アジア・中央アジアは乾燥帯で、雨が少ない。","シベリアは冷帯(亜寒帯)で、冬の寒さがきびしい。"],
+  4:["中国とインドは、世界で人口がとくに多い国(どちらも約14億人)。","中国は一人っ子政策で人口増加をおさえたが、高齢化が課題になった。","中国は漢民族が約9割で、ほかに多くの少数民族がいる。","宗教は地域で分かれる。西アジア・インドネシア・パキスタンなどはイスラム教、インドはヒンドゥー教、タイは仏教、フィリピンはキリスト教。","インドでは、牛を神聖な動物として大切にし、カースト制度の影響が今も残る。"],
+  5:["アジアの稲作は、季節風の雨を生かして行われる。東南アジアでは二期作もある。","米の生産量は、中国とインドが世界の上位。","中国北部やインド西部など雨の少ない所では、小麦などの畑作が中心。","乾燥した地域では遊牧が行われ、オアシスの周辺で農業ができる。","東南アジアのプランテーションでは、天然ゴム・油やし・バナナなどをつくってきた。","インドの茶(アッサム地方)と、デカン高原の綿花も覚える。"],
+  6:["中国は経済特区を沿岸部につくって外国企業を受け入れ、「世界の工場」になった。","沿岸部と内陸部の経済格差が問題になっている。","韓国・台湾・ホンコン・シンガポールはNIESとして、早く工業化した。","東南アジアはASEANで協力し、工業団地に外国企業が進出している。","インドはIT産業が成長した。英語を話せる人が多いこと、アメリカとの時差を生かせることが理由。","人件費が上がると、工場はベトナムなどの国へ移っていく。"],
+  7:["西アジアはペルシア湾岸を中心に石油の産出が多く、サウジアラビアなどが代表的な産油国。","産油国は、OPEC(石油輸出国機構)で価格や生産量を調整する。","日本は石油の約9割を西アジアから輸入していて、タンカーで運ぶ。","石油の収入にたよらないため、産業の多角化(観光・金融など)を進める国もある。","西アジアはイスラム教徒が多く、アラビア語が広く使われる。気候は乾燥帯が中心で、遊牧やオアシス農業が行われる。"],
+  8:["ASEANは2025年10月に東ティモールが加わり、11か国になった。教科書が10か国と書いているときは、先生の説明にしたがおう。","2026年は、中東の戦闘でホルムズ海峡が通りにくくなり、石油の供給不安から原油価格が大きく上がった。","OPECプラスは、産油国が生産量を調整して価格を保つ仕組み。ただし今回は、輸送が滞っているため、増産しても供給が増えにくく、生産目標は据え置かれている。","UAEは5月にOPECとOPECプラスを脱退した。生産能力を広げたい国と、生産量を調整する枠組みとの食い違いが背景にあると報じられている。","日本は原油の9割以上を中東に頼る。備蓄の放出、ホルムズ海峡を通らない港からの調達、省エネ・再生可能エネルギーなどで備えている。","ASEANは5月に、エネルギー・食料・貿易など6分野で協力して中東危機に対応することを確認した。","理由を説明するときは、原因→結果→日本や私たちの暮らしへの影響、の順につなげて書く。"]
+};
+
+function monsoonSvg(){
+  var o='<svg viewBox="0 0 600 170" role="img" aria-label="夏は海から陸へ湿った季節風、冬は陸から海へ乾いた季節風が吹く">';
+  o+='<text x="145" y="20" text-anchor="middle" font-size="15" font-weight="700">夏の季節風</text>';
+  o+='<rect class="sea" x="5" y="34" width="120" height="76"/><rect class="land" x="125" y="34" width="165" height="76"/>';
+  o+='<text x="65" y="88" text-anchor="middle" font-size="14">海</text><text x="207" y="88" text-anchor="middle" font-size="14">大陸</text>';
+  o+='<line class="arw" x1="35" y1="56" x2="248" y2="56"/><polygon class="ah" points="248,47 268,56 248,65"/>';
+  o+='<text x="145" y="136" text-anchor="middle" font-size="13">海から湿った風 → 雨が多い(雨季)</text>';
+  o+='<text x="455" y="20" text-anchor="middle" font-size="15" font-weight="700">冬の季節風</text>';
+  o+='<rect class="sea" x="315" y="34" width="120" height="76"/><rect class="land" x="435" y="34" width="160" height="76"/>';
+  o+='<text x="375" y="88" text-anchor="middle" font-size="14">海</text><text x="515" y="88" text-anchor="middle" font-size="14">大陸</text>';
+  o+='<line class="arw" x1="565" y1="56" x2="352" y2="56"/><polygon class="ah" points="352,47 332,56 352,65"/>';
+  o+='<text x="455" y="136" text-anchor="middle" font-size="13">大陸から乾いた風 → 雨が少ない(乾季)</text>';
+  o+='</svg>';
+  return o;
+}
+
+var EXTRA={
+  1:'<div class="tbl-wrap"><table><thead><tr><th>地域</th><th>主な国</th><th>ひとこと</th></tr></thead><tbody>'
+    +'<tr><td>東アジア</td><td>日本・中国・韓国・北朝鮮・モンゴル</td><td>温帯が中心。工業が発達</td></tr>'
+    +'<tr><td>東南アジア</td><td>タイ・ベトナム・インドネシア・フィリピン・マレーシア・シンガポール</td><td>熱帯。ASEANで協力</td></tr>'
+    +'<tr><td>南アジア</td><td>インド・パキスタン・バングラデシュ・スリランカ</td><td>ヒンドゥー教。IT産業</td></tr>'
+    +'<tr><td>西アジア</td><td>サウジアラビア・イラン・イラク・アラブ首長国連邦</td><td>乾燥帯。石油。イスラム教</td></tr>'
+    +'<tr><td>中央アジア</td><td>カザフスタン・ウズベキスタン</td><td>乾燥帯が広がる</td></tr>'
+    +'</tbody></table></div><p class="note">地域の分け方や国のふくまれ方は、教科書の地図で確認しよう。</p>',
+  3:'<figure class="figure">'+monsoonSvg()+'<figcaption>季節風は、夏は海から陸へ、冬は陸から海へ吹く。</figcaption></figure>',
+  8:'<ol class="chain">'
+    +'<li>2026年2月末ごろ、米国・イスラエルとイランの戦闘が始まる</li>'
+    +'<li>ホルムズ海峡が実質的に封鎖状態になり、ペルシア湾岸の石油が運びにくくなる</li>'
+    +'<li>石油の供給不安が広がり、原油価格が急上昇する(ブレント原油は4月に一時138ドル)</li>'
+    +'<li>OPECプラスは、目標を上げても実際の供給が増えにくいため、生産目標を据え置く</li>'
+    +'<li>日本やアジアで、ガソリン・電気代・物価が上がり、備蓄の放出や調達先の分散が進む</li>'
+    +'</ol><p class="figcap">原因から結果へ、つなげて説明できるようにしよう。</p>'
+    +'<div class="tbl-wrap"><table><thead><tr><th>組織</th><th>メンバー</th><th>目的</th><th>最近の動き</th></tr></thead><tbody>'
+    +'<tr><td>ASEAN</td><td>東南アジア11か国</td><td>政治・経済での協力</td><td>東ティモールが加盟。5月に中東危機への対応を確認</td></tr>'
+    +'<tr><td>OPEC・OPECプラス</td><td>産油国(OPECとロシアなど)</td><td>生産量や価格の調整</td><td>生産目標を据え置き。UAEが5月に脱退</td></tr>'
+    +'<tr><td>NIES</td><td>韓国・台湾・ホンコン・シンガポール</td><td>組織ではなく、急に工業が発達した国・地域のよび方</td><td>1970年代以降に成長</td></tr>'
+    +'</tbody></table></div>'
+    +'<p class="note">ここの時事は、2026年11月下旬までの報道にもとづいています。OPECプラスは11月29日の会合で、2027年の生産枠を話し合う予定でした。結果はニュースで確認しよう。授業のプリントの数字や説明があれば、そちらを優先してね。</p>'
+};
+
+/* ---- 問題 ---- */
+function Q(s,q,a,c,e,t){return {s:s,q:q,a:[].concat(a),c:c,e:e,t:t}}
+var QS=[
+  /* 1 位置と地域区分 */
+  Q(1,"世界の六つの州のうち、世界人口のおよそ6割が暮らす州は?",["アジア州","アジア"],["アフリカ州","ヨーロッパ州","北アメリカ州"],"アジア州は、世界でもっとも人口が多い州。"),
+  Q(1,"アジア州は、世界の人口のおよそ何割が暮らしている?",["約6割","6割","六割","約六割"],["約2割","約4割","約8割"],"アジア州には、世界の人口のおよそ6割が集まっている。"),
+  Q(1,"日本・中国・韓国などがふくまれるアジアの地域は?",["東アジア"],["東南アジア","南アジア","西アジア"],"日本・中国・韓国・北朝鮮・モンゴルなどは東アジア。"),
+  Q(1,"タイ・ベトナム・インドネシア・フィリピンなどがふくまれる地域は?",["東南アジア"],["東アジア","南アジア","西アジア"],"東南アジアには、タイ・ベトナム・インドネシア・フィリピンなどがある。"),
+  Q(1,"インド・パキスタン・バングラデシュなどがふくまれる地域は?",["南アジア"],["東アジア","東南アジア","西アジア"],"インド・パキスタン・バングラデシュ・スリランカなどは南アジア。"),
+  Q(1,"サウジアラビア・イラン・イラクなどがふくまれる地域は?",["西アジア"],["東アジア","東南アジア","南アジア"],"サウジアラビア・イラン・イラクなどは西アジア。"),
+  Q(1,"カザフスタンやウズベキスタンがふくまれる地域は?",["中央アジア"],["東アジア","南アジア","西アジア"],"カザフスタン・ウズベキスタンなどは中央アジア。"),
+  Q(1,"世界の六つの州は、アジア州・ヨーロッパ州・アフリカ州・オセアニア州と、あと何州?",["北アメリカ州と南アメリカ州"],["北アジア州と南アジア州","西アメリカ州と東アメリカ州","北極州と南極州"],"六つの州は、アジア・ヨーロッパ・アフリカ・北アメリカ・南アメリカ・オセアニア。",0),
+
+  /* 2 地形と大河 */
+  Q(2,"世界でもっとも高い山脈は?",["ヒマラヤ山脈","ヒマラヤ"],["アルプス山脈","ロッキー山脈","アンデス山脈"],"ヒマラヤ山脈に、世界最高峰のエベレストがある。"),
+  Q(2,"ヒマラヤ山脈にある世界最高峰の山は?",["エベレスト","チョモランマ","サガルマータ"],["モンブラン","マッターホルン","富士山"],"エベレスト(チョモランマ)は世界でもっとも高い山。"),
+  Q(2,"ヒマラヤ山脈の北にある、標高の高い高原は?",["チベット高原"],["デカン高原","モンゴル高原","アラビア高原"],"ヒマラヤ山脈の北に広がるのがチベット高原。"),
+  Q(2,"中国の中央部を流れ、東シナ海にそそぐ大きな川は?",["長江","ちょうこう","チャンチヤン","揚子江"],["黄河","メコン川","ガンジス川"],"長江は、中国の中央部を流れる大河。"),
+  Q(2,"中国の北部を流れ、渤海にそそぐ川は?",["黄河","こうが","ホワンホー"],["長江","インダス川","メコン川"],"黄河は、中国の北部を流れる大河。"),
+  Q(2,"インドシナ半島を流れ、いくつもの国を通る国際河川は?",["メコン川","メコン"],["ガンジス川","インダス川","長江"],"メコン川は、東南アジアを流れる国際河川。"),
+  Q(2,"インドの北部を流れ、ヒンドゥー教徒にとって聖なる川とされる川は?",["ガンジス川","ガンジス"],["インダス川","メコン川","黄河"],"ガンジス川は、ヒンドゥー教徒が聖なる川として大切にしている。"),
+  Q(2,"パキスタンなど、南アジアの西側を流れる川は?",["インダス川","インダス"],["ガンジス川","メコン川","長江"],"インダス川は南アジアの西側を流れる。"),
+  Q(2,"インド南部に広がる高原は?",["デカン高原"],["チベット高原","アラビア高原","イラン高原"],"デカン高原では、綿花の栽培が盛ん。"),
+  Q(2,"日本のほかに、島々からなるアジアの国は?",["フィリピン","インドネシア"],["モンゴル","ネパール","ラオス"],"フィリピンやインドネシアは、多くの島々からなる国。"),
+  Q(2,"アラビア半島があるのは、アジアのどの地域?",["西アジア"],["東アジア","南アジア","東南アジア"],"アラビア半島は西アジアにある。"),
+
+  /* 3 気候と季節風 */
+  Q(3,"季節によって吹く向きが変わる風を何という?",["季節風","モンスーン","きせつふう"],["偏西風","貿易風","台風"],"季節風(モンスーン)。夏は海から、冬は大陸から吹く。"),
+  Q(3,"夏に海から吹く季節風は、どんな空気をはこぶ?",["湿った空気"],["乾いた空気","冷たい空気","砂ぼこり"],"夏は海から湿った空気がはこばれ、雨が多くなる。",0),
+  Q(3,"冬に大陸から吹く季節風の特徴は?",["乾燥している"],["湿っている","暖かい","雨をもたらす"],"冬は大陸から乾いた風が吹き、雨が少なくなる。",0),
+  Q(3,"季節風の影響で、夏に雨が多く降る季節を何という?",["雨季","うき"],["乾季","梅雨","夏季"],"雨季。夏の季節風が雨をもたらす。"),
+  Q(3,"雨がほとんど降らない季節を何という?",["乾季","かんき"],["雨季","冬季","梅雨"],"乾季。冬の季節風は乾いている。"),
+  Q(3,"熱帯で降る、はげしいにわか雨を何という?",["スコール","すこーる"],["しぐれ","ひょう","みぞれ"],"スコールは、熱帯のはげしいにわか雨。"),
+  Q(3,"東南アジアや南アジアに多い気候帯は?",["熱帯"],["乾燥帯","冷帯(亜寒帯)","寒帯"],"東南アジアや南アジアは熱帯が中心。"),
+  Q(3,"西アジアや中央アジアに広がる、雨が少ない気候帯は?",["乾燥帯","かんそうたい"],["熱帯","温帯","冷帯(亜寒帯)"],"乾燥帯には砂漠やステップが広がる。"),
+  Q(3,"乾燥帯で見られる、雨が少なく砂や岩が広がる土地を何という?",["砂漠","さばく"],["湿原","高原","盆地"],"砂漠は、雨が少なく植物がほとんど育たない。"),
+  Q(3,"ロシアのシベリアなど、冬の寒さがきびしい気候帯は?",["冷帯(亜寒帯)","冷帯","亜寒帯","れいたい"],["熱帯","温帯","乾燥帯"],"シベリアは冷帯(亜寒帯)。"),
+  Q(3,"シベリアに広がる、針葉樹の大森林を何という?",["タイガ","たいが"],["サバナ","ステップ","ツンドラ"],"冷帯には、針葉樹の森林タイガが広がる。"),
+  Q(3,"チベット高原が寒いのは、なぜ?",["標高が高いから"],["緯度が高いから","海から遠いから","季節風が吹かないから"],"標高が高いほど、気温は低くなる。",0),
+  Q(3,"日本・韓国・中国の東部などは、おもにどの気候帯?",["温帯","おんたい"],["熱帯","乾燥帯","冷帯(亜寒帯)"],"四季のある温帯が中心。"),
+
+  /* 4 人口・民族・宗教 */
+  Q(4,"人口が世界でとくに多い、アジアの二つの国は?",["中国とインド","中国・インド","インドと中国"],["中国とロシア","インドとインドネシア","日本とインド"],"中国とインドは、どちらも人口が約14億人。",0),
+  Q(4,"中国が人口増加をおさえるために行った政策は?",["一人っ子政策","1人っ子政策","ひとりっこせいさく"],["二期作","経済特区","緑の革命"],"一人っ子政策は、のちに廃止された。"),
+  Q(4,"一人っ子政策のあとに、中国で課題になっていることは?",["少子高齢化","高齢化"],["人口爆発","子どもの急増","食料の輸出"],"子どもが少なくなり、高齢者の割合が高まった。"),
+  Q(4,"中国の人口の約9割をしめる民族は?",["漢民族","漢族","かんみんぞく"],["チワン族","ウイグル族","モンゴル族"],"漢民族が約9割で、ほかに多くの少数民族がいる。"),
+  Q(4,"中国系の人々のことを何という?(東南アジアに多い)",["華人","華僑","かじん"],["漢人","農民工","移民"],"東南アジアには華人が多く、シンガポールなどで活躍している。"),
+  Q(4,"農村から都市へ出かせぎに行く、中国の人々を何という?",["農民工","のうみんこう"],["華人","漢民族","少数民族"],"農民工。都市と農村の格差が背景にある。"),
+  Q(4,"西アジアで信仰する人が多い宗教は?",["イスラム教","イスラーム","いすらむきょう"],["仏教","ヒンドゥー教","キリスト教"],"西アジアはイスラム教徒が多い。"),
+  Q(4,"イスラム教の聖典は?",["コーラン","クルアーン"],["聖書","ヴェーダ","経典"],"イスラム教の聖典はコーラン(クルアーン)。"),
+  Q(4,"イスラム教の聖地は、サウジアラビアのどの都市?",["メッカ","マッカ"],["エルサレム","ドバイ","リヤド"],"メッカはイスラム教最大の聖地。"),
+  Q(4,"インドで信仰する人がもっとも多い宗教は?",["ヒンドゥー教","ヒンズー教"],["イスラム教","仏教","キリスト教"],"インドではヒンドゥー教徒が多い。"),
+  Q(4,"ヒンドゥー教徒が牛を食べないのは、牛を何として大切にしているから?",["神聖な動物"],["家畜の王","外国の動物","きらわれる動物"],"ヒンドゥー教では、牛は神聖な動物とされる。",0),
+  Q(4,"インドの身分制度を何という?",["カースト制度","カースト制","カースト"],["アパルトヘイト","士農工商","封建制度"],"カースト制度は法律で禁止されているが、影響が残っている。"),
+  Q(4,"フィリピンで信仰する人が多い宗教は?",["キリスト教"],["イスラム教","仏教","ヒンドゥー教"],"フィリピンはキリスト教徒が多い。"),
+  Q(4,"タイで信仰する人が多い宗教は?",["仏教"],["イスラム教","ヒンドゥー教","キリスト教"],"タイは仏教徒が多い。"),
+  Q(4,"インドネシアで信仰する人が多い宗教は?",["イスラム教","イスラーム"],["仏教","ヒンドゥー教","キリスト教"],"インドネシアはイスラム教徒が多い。"),
+  Q(4,"イスラム教徒が食べない肉は?",["豚肉","ぶたにく","豚"],["牛肉","鶏肉","羊肉"],"イスラム教では、豚肉を食べない。"),
+  Q(4,"イスラム教徒は、1日に何回礼拝する?",["5回","五回","1日5回"],["1回","3回","7回"],"イスラム教徒は、1日5回、聖地メッカの方向に礼拝する。"),
+  Q(4,"イスラム教徒が、1か月間、日中に飲食をしない行いを何という?",["ラマダン","ラマダーン"],["ハッジ","ヒジュラ","メッカ"],"ラマダン(断食)の月は、日の出から日没まで飲食をしない。"),
+
+  /* 5 アジアの農業 */
+  Q(5,"季節風の雨を生かして、アジアで広く行われている農業は?",["稲作","いなさく"],["牧畜","畑作","遊牧"],"アジアでは、季節風の雨を生かした稲作が盛ん。"),
+  Q(5,"同じ耕地で、1年に2回同じ作物を育てることを何という?",["二期作","にきさく"],["二毛作","輪作","焼畑"],"二期作は、同じ作物を年に2回つくること。二毛作は別の作物。"),
+  Q(5,"米の生産量が世界の上位をしめる、アジアの二つの国は?",["中国とインド","中国・インド","インドと中国"],["タイとベトナム","日本と韓国","中国とロシア"],"米の生産量は、中国とインドが世界の上位。",0),
+  Q(5,"中国の北部など、雨の少ない地域で主につくられる作物は?",["小麦","麦","大豆"],["米","茶","バナナ"],"雨の少ない地域では、小麦などの畑作が中心。"),
+  Q(5,"乾燥した地域で、水と草を求めて家畜とともに移動する牧畜を何という?",["遊牧","ゆうぼく"],["放牧","酪農","焼畑"],"遊牧は、乾燥地域の暮らしの知恵。"),
+  Q(5,"砂漠の中で、水がわき出る場所を何という?",["オアシス","おあしす"],["湖","盆地","三角州"],"オアシスの周辺では、ナツメヤシや小麦がつくられる。"),
+  Q(5,"植民地時代に欧米人がつくった、輸出用の作物を大規模に栽培する農園を何という?",["プランテーション"],["オアシス","工業団地","経済特区"],"プランテーションは、天然ゴム・バナナ・油やしなどをつくる大農園。"),
+  Q(5,"タイ・マレーシア・インドネシアなどのプランテーションでつくられてきた作物は?",["天然ゴム","ゴム"],["小麦","じゃがいも","オリーブ"],"天然ゴムは、東南アジアのプランテーションの代表的な作物。"),
+  Q(5,"マレーシアやインドネシアで栽培が広がり、パーム油がとれる木は?",["油やし","アブラヤシ","油ヤシ"],["ココヤシ","ナツメヤシ","サゴヤシ"],"油やしからパーム油がとれる。"),
+  Q(5,"フィリピンのプランテーションで大量につくられ、日本にも輸出される果物は?",["バナナ"],["りんご","ぶどう","みかん"],"フィリピンはバナナの生産が盛ん。"),
+  Q(5,"インドのアッサム地方やスリランカで、盛んに栽培される作物は?",["茶","紅茶","お茶"],["綿花","小麦","コーヒー"],"インドやスリランカは、茶の産地として有名。"),
+  Q(5,"インド南部のデカン高原で盛んに栽培される、繊維の原料になる作物は?",["綿花","めんか"],["茶","米","天然ゴム"],"デカン高原では綿花の栽培が盛ん。"),
+  Q(5,"熱帯の海岸に育つ林で、えびの養殖のために切られて問題になっているものは?",["マングローブ"],["タイガ","サバナ","ステップ"],"マングローブ林の伐採が、環境問題になっている。"),
+  Q(5,"山の斜面を階段のように切り開いてつくった田を何という?",["棚田","たなだ"],["段丘","干拓地","水田"],"棚田は、インドネシアやフィリピンなどで見られる。"),
+
+  /* 6 工業と経済 */
+  Q(6,"中国が1980年代に沿岸部に設け、外国企業を受け入れた地区を何という?",["経済特区","けいざいとっく"],["工業団地","自由貿易港","保税区"],"経済特区。外国企業の進出で、沿岸部が急速に発展した。"),
+  Q(6,"経済特区のひとつで、ホンコンに近い中国の都市は?",["シェンチェン","深圳","深セン","シェンツェン","しんせん"],["ペキン","チョンチン","ハルビン"],"シェンチェン(深圳)は、経済特区として発展した都市。"),
+  Q(6,"安い労働力で工業製品を大量に生産し、世界へ輸出する中国は、何と呼ばれる?",["世界の工場"],["世界の農場","世界の市場","世界の台所"],"中国は「世界の工場」と呼ばれる。",0),
+  Q(6,"中国の沿岸部と内陸部の間で広がっている問題は?",["経済格差","格差"],["人口不足","食料不足","資源不足"],"沿岸部と内陸部で、経済格差が広がっている。"),
+  Q(6,"1970年代以降に急速に工業化した、韓国・台湾・ホンコン・シンガポールをまとめて何という?",["NIES","アジアNIES","ニーズ","にーず"],["ASEAN","OPEC","BRICS"],"NIES(新興工業経済地域)。"),
+  Q(6,"東南アジア諸国連合の略称は?",["ASEAN","アセアン"],["NIES","OPEC","EU"],"ASEAN(東南アジア諸国連合)は、経済・政治で協力する組織。"),
+  Q(6,"ASEANが結成された年は?",["1967年","1967"],["1945年","1989年","2001年"],"ASEANは1967年に結成された。"),
+  Q(6,"ASEANの本部がある、インドネシアの都市は?",["ジャカルタ"],["バンコク","マニラ","ハノイ"],"ASEANの本部はジャカルタにある。"),
+  Q(6,"マレーシアが1980年代に進めた、日本や韓国の経済発展を手本にする政策は?",["ルックイースト政策","ルックイースト"],["一人っ子政策","経済特区","緑の革命"],"ルックイースト政策で、マレーシアは工業化を進めた。"),
+  Q(6,"外国企業を受け入れる、東南アジアの工業用の土地を何という?",["工業団地","こうぎょうだんち"],["経済特区","プランテーション","ニュータウン"],"工業団地には、日本などの外国企業が進出している。"),
+  Q(6,"インドで盛んになった、コンピューターのソフトウェアをつくる産業は?",["IT産業","ICT産業","ソフトウェア産業","IT","ICT"],["造船業","鉄鋼業","繊維工業"],"インドではIT産業が成長している。"),
+  Q(6,"インドのIT産業の中心となっている都市は?",["バンガロール","ベンガルール","バンガロア"],["ムンバイ","デリー","コルカタ"],"バンガロールは、インドのIT産業の中心。"),
+  Q(6,"インドでIT産業が発展した理由として正しいのは?",["英語を話せる人が多く、アメリカとの時差を生かせた"],["フランス語が公用語だから","石油の収入が多いから","外国企業が進出できなかったから"],"英語を話せる人が多く、アメリカと昼夜が逆になる時差も生かせた。",0),
+  Q(6,"人件費が上がった中国から、工場がうつされている国は?",["ベトナム","ベトナムなど"],["サウジアラビア","モンゴル","日本"],"人件費の安いベトナムなどへ工場が移っている。"),
+  Q(6,"日本の企業が、人件費の安いアジアの国へ工場を移す理由は?",["人件費をおさえるため"],["人件費を高くするため","石油を手に入れるため","人口をふやすため"],"人件費の安さを生かすため。",0),
+
+  /* 7 西アジアと石油 */
+  Q(7,"石油が多くとれる、西アジアの湾は?",["ペルシア湾","ペルシャ湾"],["ベンガル湾","東京湾","メキシコ湾"],"ペルシア湾岸に、石油の産出が多い国がならぶ。"),
+  Q(7,"西アジアで石油の産出が盛んな国は?",["サウジアラビア"],["ベトナム","モンゴル","バングラデシュ"],"サウジアラビアは、代表的な産油国。"),
+  Q(7,"産油国が、石油の価格や生産量を調整するためにつくった組織は?",["OPEC","オペック","石油輸出国機構"],["ASEAN","EU","NIES"],"OPEC(石油輸出国機構)。"),
+  Q(7,"日本が輸入する石油は、約何割が西アジアから?",["約9割","9割","九割"],["約3割","約5割","約7割"],"日本は、石油の約9割を西アジアに頼っている。"),
+  Q(7,"西アジアで広く使われている言語は?",["アラビア語"],["ヒンディー語","中国語","英語"],"西アジアでは、アラビア語が広く使われている。"),
+  Q(7,"石油にたよらない経済をめざして、西アジアの国々が進めている取り組みは?",["産業の多角化"],["石油の生産をふやす","外国との貿易をやめる","工業をやめる"],"観光・金融など、石油以外の産業を育てる(産業の多角化)。",0),
+  Q(7,"観光や金融が発展している、アラブ首長国連邦の都市は?",["ドバイ"],["メッカ","バグダッド","テヘラン"],"ドバイは、石油にたよらない産業を育てている。"),
+  Q(7,"石油とともに、西アジアに多い資源は?",["天然ガス"],["石炭","鉄鉱石","ボーキサイト"],"西アジアには、石油と天然ガスが多い。"),
+  Q(7,"ペルシア湾岸の国から日本へ、石油を運ぶ船を何という?",["タンカー"],["コンテナ船","フェリー","漁船"],"石油は、タンカーで運ばれる。"),
+
+  /* 8 時事:ASEANとOPEC(2026年11月時点) */
+  Q(8,"2025年10月に、ASEANの11か国目の加盟国になった国は?",["東ティモール"],["ネパール","スリランカ","バングラデシュ"],"2025年10月26日に東ティモールが加盟し、ASEANは11か国になった。"),
+  Q(8,"2026年11月現在、ASEANの加盟国は何か国?",["11か国","11カ国","11","十一"],["9か国","10か国","12か国"],"東ティモールが加わって11か国。教科書が10か国と書いているときは、先生の説明にしたがおう。"),
+  Q(8,"2026年のASEAN議長国は?",["フィリピン"],["マレーシア","ベトナム","タイ"],"2026年の議長国はフィリピン。5月にセブ、11月にマニラで首脳会議が開かれた。"),
+  Q(8,"2026年5月のASEAN首脳会合が、中東危機に対して確認したことは?",["エネルギーや食料、貿易など6分野で協力して対応する"],["中東へ軍隊を送る","石油の輸入をやめる","ASEANを解散する"],"エネルギー・食料・貿易など6分野の優先行動に取り組むことを確認した。",0),
+  Q(8,"ペルシア湾の出入り口にあたる、石油輸送で重要な海峡は?",["ホルムズ海峡","ホルムズ"],["マラッカ海峡","ドーバー海峡","津軽海峡"],"ホルムズ海峡は、ペルシア湾岸の石油を運ぶ重要なルート。"),
+  Q(8,"2026年にホルムズ海峡が実質的に封鎖状態になったあと、原油価格はどうなった?",["大きく上がった"],["大きく下がった","まったく変わらなかった","石油が無料になった"],"ブレント原油は、2月末の1バレル約71ドルから、4月には一時138ドルまで上がった。",0),
+  Q(8,"2026年11月、OPECプラスの有志7か国が、12月の原油生産目標について決めたことは?",["9月の水準のまま据え置く"],["大きく増産する","大きく減産する","生産をすべて止める"],"生産目標を据え置くことで合意した。3か月連続の据え置き。",0),
+  Q(8,"OPECプラスが増産に動かなかった理由として、報じられたことは?",["輸送が滞り、目標を上げても実際の供給が増えにくい"],["石油があまっているから","需要が急に増えたから","ロシアが加盟をやめたから"],"輸送の問題で供給が増えにくいほか、将来の供給過剰も心配されている。",0),
+  Q(8,"2026年5月1日にOPECとOPECプラスを脱退した国は?",["アラブ首長国連邦","UAE"],["サウジアラビア","イラク","クウェート"],"UAEは、生産能力の見直しなどから脱退を決めた(4月28日に発表)。"),
+  Q(8,"日本の原油輸入は、2025年に中東へどのくらい頼っていた?",["9割以上","約9割","9割","約94%","94%"],["約3割","約5割","約7割"],"日本の原油は、約94%を中東から輸入している(2025年)。"),
+  Q(8,"2026年3月に、日本政府が石油の供給不安に対応するために始めたことは?",["石油の備蓄の放出"],["石油の輸出","原油の輸入をやめること","ガソリンの生産をやめること"],"国家備蓄などの放出を行った。IEAも協調して放出した。",0),
+  Q(8,"ホルムズ海峡を通らずに原油を積み出すために使える、UAEの港は?",["フジャイラ","フジャイラ港"],["ドバイ港","アブダビ港","ジェッダ港"],"フジャイラ港は、ホルムズ海峡の外にある。")
+];
+QS.forEach(function(q,i){q.id=i});
+
+/* ---- 保存 ---- */
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var misses=new Set(load(STORE_KEY)||[]);
+
+/* ---- ヘルパー ---- */
+function secOf(id){return SECTIONS.filter(function(s){return s.id===id})[0]}
+function norm(s){return String(s).normalize("NFKC").replace(/[\s・･·「」『』()()\[\]、。,.]/g,"").toLowerCase()}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function chip(s){return '<span class="sec-chip" style="--h:'+s.h+'"><b>'+s.id+'</b>'+s.name+'</span>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---- まとめ ---- */
+function renderSummary(){
+  $("#summary-list").innerHTML=SECTIONS.map(function(s){
+    var terms=TERMS[s.id].map(function(p){return '<li><span class="n">'+p[0]+'</span><span class="v">'+p[1]+'</span></li>'}).join("");
+    var pts=POINTS[s.id].map(function(p){return '<li>'+p+'</li>'}).join("");
+    return '<article class="card sec" style="--h:'+s.h+'" id="sec'+s.id+'">'
+      +'<div class="sec-head"><span class="sec-no">'+s.id+'</span><div><h3>'+s.name+'</h3><p class="ref">'+s.ref+'</p></div></div>'
+      +'<h4>重要語句</h4><ul class="terms">'+terms+'</ul>'
+      +'<h4>ポイント</h4><ul class="points">'+pts+'</ul>'
+      +(EXTRA[s.id]||'')
+      +'</article>';
+  }).join("");
+}
+
+/* ---- ドリル ---- */
+var sel=new Set(SECTIONS.map(function(s){return s.id}));
+var mode="choice",onlyMiss=false,run=null;
+
+function pool(){return QS.filter(function(q){return sel.has(q.s)&&(!onlyMiss||misses.has(q.id))})}
+function renderSetup(){
+  $("#pick-sec").innerHTML=SECTIONS.map(function(s){
+    var n=QS.filter(function(q){return q.s===s.id}).length;
+    return '<button type="button" class="pick" style="--h:'+s.h+'" data-s="'+s.id+'" aria-pressed="'+sel.has(s.id)+'">'+s.id+' '+s.name+'<small>'+n+'問</small></button>';
+  }).join("");
+  document.querySelectorAll("[data-mode]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-mode")===mode))});
+  var n=pool().length;
+  $("#poolcount").textContent=n+"問";
+  $("#start").disabled=n===0;
+  var m=QS.filter(function(q){return misses.has(q.id)}).length;
+  $("#miss-row").hidden=m===0;
+  $("#miss-n").textContent=m;
+  $("#only-miss").checked=onlyMiss;
+}
+
+function startRun(list){
+  run={list:shuffle(list),i:0,score:0,wrong:[],answered:false};
+  $("#setup").hidden=true;
+  $("#play").hidden=false;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q=run.list[run.i],s=secOf(q.s);
+  var useType=mode==="type"&&q.t!==0;
+  var pct=Math.round(run.i/run.list.length*100);
+  var body;
+  if(useType){
+    body='<form class="typed" id="tform" autocomplete="off"><input id="ans" type="text" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="ここに答えを書く" aria-label="答え"><button class="btn" type="submit">こたえる</button></form>';
+  }else{
+    var opts=shuffle([q.a[0]].concat(q.c));
+    body='<div class="choices">'+opts.map(function(o,k){return '<button type="button" class="choice" data-v="'+esc(o)+'"><span class="mk">'+"①②③④"[k]+'</span><span>'+esc(o)+'</span></button>'}).join("")+'</div>';
+  }
+  $("#play").innerHTML='<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="bar" style="width:'+pct+'%"></div></div>'
+    +'<div class="qmeta">'+chip(s)+'<span class="count">'+(run.i+1)+' / '+run.list.length+'</span></div>'
+    +'<p class="qtext">'+esc(q.q)+'</p>'+body+'<div id="fb" aria-live="polite"></div>';
+  run.answered=false;
+  $("#play").scrollIntoView({block:"start"});
+  if(useType){var inp=$("#ans");if(inp)inp.focus({preventScroll:true})}
+}
+
+function judge(value){
+  var q=run.list[run.i];
+  var ok=q.a.some(function(a){return norm(a)===norm(value)});
+  run.answered=true;
+  if(ok){run.score++;misses.delete(q.id)}else{run.wrong.push({q:q,given:value});misses.add(q.id)}
+  save(STORE_KEY,Array.from(misses));
+  var last=run.i===run.list.length-1;
+  var fb='<div class="fb '+(ok?"ok":"ng")+'"><strong>'+(ok?"せいかい!":"ざんねん")+'</strong>'
+    +(ok?'':'<div>答え: <b>'+esc(q.a[0])+'</b></div>')
+    +'<div class="ex">'+esc(q.e)+'</div></div>'
+    +'<div class="next"><button type="button" class="btn" id="next">'+(last?"けっかを見る":"つぎへ")+'</button></div>';
+  $("#fb").innerHTML=fb;
+  document.querySelectorAll(".choice").forEach(function(b){
+    b.disabled=true;
+    var v=b.getAttribute("data-v");
+    if(v===q.a[0])b.classList.add("right");
+    else if(v===value)b.classList.add("wrongpick");
+  });
+  var inp=$("#ans");if(inp){inp.disabled=true;var sb=document.querySelector("#tform .btn");if(sb)sb.disabled=true}
+  $("#next").focus({preventScroll:true});
+}
+
+function renderResult(){
+  var n=run.list.length,pct=Math.round(run.score/n*100);
+  var msg=pct>=90?"かんぺき! この調子でテストにのぞもう。":pct>=70?"あと少し。まちがえた問題を見直そう。":"くりかえせば必ず伸びるよ。まちがえた問題からやり直そう。";
+  var rev=run.wrong.map(function(w){
+    return '<li><b>'+esc(w.q.q)+'</b><br>答え: <b>'+esc(w.q.a[0])+'</b></li>';
+  }).join("");
+  $("#play").innerHTML='<h2>けっか</h2><p class="score">'+run.score+'<small> / '+n+' 問('+pct+'%)</small></p><p class="sub">'+msg+'</p>'
+    +(rev?'<h3 class="lab">まちがえた問題</h3><ul class="review">'+rev+'</ul>':'')
+    +'<div class="actions">'
+    +(run.wrong.length?'<button type="button" class="btn" id="retry">まちがえた問題だけやり直す</button>':'')
+    +'<button type="button" class="btn ghost" id="again">はじめにもどる</button></div>';
+  $("#play").scrollIntoView({block:"start"});
+}
+
+/* ---- イベント ---- */
+$("#setup").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.hasAttribute("data-s")){
+    var id=+b.getAttribute("data-s");
+    if(sel.has(id)){sel.delete(id)}else{sel.add(id)}
+    renderSetup();
+  }else if(b.hasAttribute("data-mode")){
+    mode=b.getAttribute("data-mode");renderSetup();
+  }else if(b.id==="sel-all"){
+    sel=new Set(SECTIONS.map(function(s){return s.id}));renderSetup();
+  }else if(b.id==="start"){
+    startRun(pool());
+  }
+});
+$("#only-miss").addEventListener("change",function(e){onlyMiss=e.target.checked;renderSetup()});
+
+$("#play").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.classList.contains("choice")&&run&&!run.answered){judge(b.getAttribute("data-v"))}
+  else if(b.id==="next"){
+    if(run.i===run.list.length-1){renderResult()}else{run.i++;renderQuestion()}
+  }else if(b.id==="retry"){
+    startRun(run.wrong.map(function(w){return w.q}));
+  }else if(b.id==="again"){
+    $("#play").hidden=true;$("#setup").hidden=false;renderSetup();
+    $("#setup").scrollIntoView({block:"start"});
+  }
+});
+$("#play").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!run||run.answered)return;
+  var v=$("#ans").value;
+  if(!v.trim())return;
+  judge(v);
+});
+document.addEventListener("keydown",function(e){
+  if(!run||run.answered||$("#play").hidden)return;
+  if(e.target&&e.target.tagName==="INPUT")return;
+  var k="1234".indexOf(e.key);
+  if(k<0)return;
+  var c=document.querySelectorAll(".choice")[k];
+  if(c)c.click();
+});
+
+/* ---- 考える問題 ---- */
+var THINK=[
+  {tag:"OPEC",h:12,q:"ホルムズ海峡が使いにくくなると、なぜ世界の石油の値段が上がるのか。「ペルシア湾岸」「供給」ということばを使って説明しよう。",
+   hint:"ペルシア湾岸の石油は、どこを通って運ばれるかな? 運べない量が増えると、世界に出回る石油はどうなる?",
+   ex:"ペルシア湾岸でとれた石油は、ホルムズ海峡を通るタンカーで世界に運ばれる。海峡が通りにくくなると、世界に届く石油の供給が減って不足の不安が広がり、値段が上がる。運賃や保険料が上がることも、値上がりの原因になる。",
+   kw:["ペルシア湾岸","ホルムズ海峡","供給","不足","価格"]},
+  {tag:"OPEC",h:12,q:"OPECプラスは、石油の値段が高いのに、生産目標を大きく増やさず据え置いた。その理由を考えよう。",
+   hint:"目標を上げても、実際に石油を運べるかな? 輸送が元にもどったら、石油の量はどうなりそう?",
+   ex:"海峡の輸送が滞っていて、目標を上げても実際の供給が増えにくいから。また、輸送が元にもどると石油があまって値下がりするおそれもあるので、急に増産せずに様子を見ている。",
+   kw:["据え置き","輸送","供給","値下がり","調整"]},
+  {tag:"OPEC",h:12,q:"UAEが2026年5月にOPECを脱退した理由を、OPECの役割とかかわらせて説明しよう。",
+   hint:"OPEC(とOPECプラス)は何を調整している組織だったかな? 石油をもっと生産したい国にとって、決まりはどうかな?",
+   ex:"OPECやOPECプラスは、産油国が生産量を調整して価格を保つ組織。UAEは石油の生産能力を広げたい考えで、生産量を決められる枠組みの中では増産しにくい。そこで脱退して、自分の国の利益のために生産量を決めたいと説明している(報道による)。",
+   kw:["生産量","調整","価格","生産能力","国益"]},
+  {tag:"日本",h:330,q:"日本は原油の9割以上を中東から輸入している。この状態にはどんな問題があるか。解決のための取り組みも一つ考えよう。",
+   hint:"中東で戦闘が起きて、海峡が通れなくなったらどうなる? 日本はどう備えている?",
+   ex:"中東で問題が起きると、原油の輸入が止まったり値上がりしたりして、暮らしや産業に大きな影響が出る。対策として、国家備蓄の放出、ホルムズ海峡を通らない港(UAEのフジャイラ港など)からの調達、輸入先の分散、省エネ、再生可能エネルギーの利用などが考えられる。",
+   kw:["中東","輸入","備蓄","調達先の分散","省エネ","再生可能エネルギー"]},
+  {tag:"日本",h:330,q:"原油の値段が上がると、私たちの暮らしにはどんな影響があるか。二つ以上あげよう。",
+   hint:"ガソリンだけかな? 物を運ぶトラック、工場、電気をつくる燃料も考えてみよう。",
+   ex:"ガソリンや灯油が値上がりする。輸送費や工場の燃料費が上がり、食品や日用品の値段も上がる。電気代やガス代も上がりやすく、家計の負担が増える。",
+   kw:["ガソリン","輸送費","電気代","物価"]},
+  {tag:"ASEAN",h:205,q:"ASEANはどんな目的でつくられた組織か。また、2025年に東ティモールが加わって11か国になったことは、ASEANにとってどんな意味があるか。",
+   hint:"1967年に、何のために協力を始めたのかな? 加盟国が増えると、市場や協力の範囲はどうなる?",
+   ex:"東南アジアの国々が、政治や経済で協力するためにつくられた。加盟国が増えると、協力できる地域と市場が広がり、貿易や投資がしやすくなって、地域としての発言力も高まる。",
+   kw:["政治","経済","協力","市場","加盟国"]},
+  {tag:"ASEAN",h:205,q:"2026年5月、ASEANは中東の戦闘による影響に、協力して対応することを確認した。国どうしで協力して対応するよさを説明しよう。",
+   hint:"一つの国だけで、石油や食料の不足にそなえるのは大変かな? 備蓄や調達先を分け合えたら?",
+   ex:"石油の備蓄や調達先、輸送の安全を共有できると、一国では難しい供給不安に強くなれる。エネルギー・食料・貿易などで協力して、価格の急な変動にも対応しやすくなる。",
+   kw:["エネルギー","備蓄","調達","協力","供給の安定"]},
+  {tag:"西アジア",h:160,q:"石油の収入にたよっている西アジアの国が、観光や金融などの産業にも力を入れるのはなぜか。",
+   hint:"石油は、ずっととれ続けるかな? 値段が大きく変わると、国の収入はどうなる?",
+   ex:"石油はいつかなくなる限りある資源で、値段が変わると国の収入が不安定になる。観光や金融など別の産業を育てると、石油にたよらずに安定して収入を得られる(産業の多角化)。",
+   kw:["限りある資源","価格の変動","産業の多角化","観光","金融"]},
+  {tag:"くらべる",h:270,q:"ASEAN・OPEC・NIESを、「どんな国がつくっているか」「何のためか」で比べて説明しよう。",
+   hint:"NIESは組織かな? それとも、急に成長した国や地域をまとめたよび方かな?",
+   ex:"ASEANは東南アジアの国々が政治・経済で協力する組織。OPECは石油の産油国が生産量や価格を調整する組織(OPECプラスはロシアなども参加)。NIESは組織ではなく、1970年代以降に急に工業が発達した韓国・台湾・ホンコン・シンガポールをまとめたよび方。",
+   kw:["ASEAN","OPEC","NIES","組織ではない","工業化"]},
+  {tag:"工業",h:95,q:"人件費が上がった中国から、ベトナムなどへ工場が移っているのはなぜか。日本の企業の立場で説明しよう。",
+   hint:"企業が、いちばん気にしているお金は何かな? 東南アジアには、どんな工業用の土地がある?",
+   ex:"企業はできるだけ生産にかかる費用をおさえたいので、人件費の安い国に工場を移す。ベトナムなどは人件費が安く、東南アジアでは工業団地も整えられて外国企業を受け入れているから。",
+   kw:["人件費","生産費","工業団地","外国企業"]}
+];
+function renderThink(){
+  $("#think-list").innerHTML=THINK.map(function(t,i){
+    var kws=t.kw.map(function(k){return '<span class="kw">'+esc(k)+'</span>'}).join("");
+    return '<article class="card think">'
+      +'<div class="th-top"><span class="sec-chip" style="--h:'+t.h+'">'+esc(t.tag)+'</span><span class="count">'+(i+1)+' / '+THINK.length+'</span></div>'
+      +'<p class="qtext">'+esc(t.q)+'</p>'
+      +'<details class="hint-box"><summary>ヒント</summary><p>'+esc(t.hint)+'</p></details>'
+      +'<label class="lab2" for="tx'+i+'">じぶんの答え</label>'
+      +'<textarea id="tx'+i+'" rows="3" placeholder="ここに書いてみよう"></textarea>'
+      +'<button type="button" class="btn ghost reveal" data-i="'+i+'" aria-expanded="false">れいを見る</button>'
+      +'<div class="model" id="md'+i+'" hidden><h4>答えのれい</h4><p>'+esc(t.ex)+'</p><h4 style="margin-top:10px">使いたいことば</h4><div class="kws">'+kws+'</div></div>'
+      +'</article>';
+  }).join("");
+}
+$("#think-list").addEventListener("click",function(e){
+  var b=e.target.closest(".reveal");if(!b)return;
+  var m=$("#md"+b.getAttribute("data-i"));
+  var open=m.hidden;
+  m.hidden=!open;
+  b.setAttribute("aria-expanded",String(open));
+  b.textContent=open?"れいをとじる":"れいを見る";
+});
+
+/* ---- タブ ---- */
+function show(v){
+  $("#view-summary").hidden=v!=="summary";
+  $("#view-drill").hidden=v!=="drill";
+  $("#view-think").hidden=v!=="think";
+  document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-v")===v))});
+}
+document.querySelector(".tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  location.hash=b.getAttribute("data-v");
+  show(b.getAttribute("data-v"));
+});
+function curView(){var h=location.hash;return h==="#drill"?"drill":h==="#think"?"think":"summary"}
+window.addEventListener("hashchange",function(){show(curView())});
+
+renderSummary();
+renderSetup();
+renderThink();
+show(curView());
+})();
+</script>
+</body>
+</html>
