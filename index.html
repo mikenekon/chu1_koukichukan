@@ -161,6 +161,29 @@ h1{font-size:30px;font-weight:900;margin-top:2px}
       </div>
     </article>
 
+    <article class="card" style="--h:285">
+      <div class="top">
+        <span class="badge" aria-hidden="true">理</span>
+        <div>
+          <h2>理科(物理)</h2>
+          <p class="sub">中間テスト対策 ・ 力による現象</p>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">9単元</span>
+        <span class="tag">146問</span>
+        <span class="tag">考える問題12問</span>
+        <span class="tag">作図つき</span>
+      </div>
+      <p class="desc">教科書P234〜254。力のはたらき、ニュートン、ばねの実験とフックの法則、質量と重さ、力の矢印、2力のつり合い、摩擦力と垂直抗力、靴の摩擦力。</p>
+      <p class="miss" id="miss-p" hidden></p>
+      <div class="actions">
+        <a class="btn ghost" href="P.html">まとめ</a>
+        <a class="btn ghost" href="P.html#think">考える問題</a>
+        <a class="btn primary" href="P.html#drill">ドリル</a>
+      </div>
+    </article>
+
     <div class="card empty">
       <p>ほかの教科のドリルは、<br>できたらここにふえていきます</p>
     </div>
@@ -173,7 +196,7 @@ h1{font-size:30px;font-weight:900;margin-top:2px}
 /* 各ドリルの「にがて問題」の数を表示する。同じ場所で開いたときだけ読める。
    [保存キー, 表示する要素のid] の組を、ドリルをふやすたびに足す。 */
 (function(){
-  [["bj-misses","miss-b"],["sh0-misses","miss-s0"],["sh-misses","miss-s"],["r-misses","miss-r"]].forEach(function(p){
+  [["bj-misses","miss-b"],["sh0-misses","miss-s0"],["sh-misses","miss-s"],["r-misses","miss-r"],["p-misses","miss-p"]].forEach(function(p){
     try{
       var list=JSON.parse(localStorage.getItem(p[0])||"[]");
       var el=document.getElementById(p[1]);

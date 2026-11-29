@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>力による現象テスト対策ドリル</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column; tabs switch between まとめ・ドリル・考える問題. Same system as S0.html. */
+:root{
+  color-scheme:light;
+  --font-display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --font-body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --bg:#f3f5fa; --surface:#ffffff; --fg:#1a2238; --muted:#566180; --line:#d6ddec;
+  --accent:#2c4aa6; --accent-fg:#ffffff; --hl:#e3eaff;
+  --good:#17754d; --good-bg:#e2f4ea; --bad:#b3303a; --bad-bg:#fbe6e8;
+  --chip-bg-l:93%; --chip-fg-l:28%;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10162a; --surface:#182040; --fg:#e8ecf8; --muted:#9aa5c4; --line:#2a3560;
+    --accent:#8aa6ff; --accent-fg:#10162a; --hl:#26345f;
+    --good:#5fd39c; --good-bg:#12382b; --bad:#ff8f98; --bad-bg:#3d1b1f;
+    --chip-bg-l:24%; --chip-fg-l:84%;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10162a; --surface:#182040; --fg:#e8ecf8; --muted:#9aa5c4; --line:#2a3560;
+  --accent:#8aa6ff; --accent-fg:#10162a; --hl:#26345f;
+  --good:#5fd39c; --good-bg:#12382b; --bad:#ff8f98; --bad-bg:#3d1b1f;
+  --chip-bg-l:24%; --chip-fg-l:84%;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--font-body); font-size:16px; line-height:1.7;
+  padding-block:calc(20px + env(safe-area-inset-top, 0px)) calc(56px + env(safe-area-inset-bottom, 0px));
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.35;margin:0;text-wrap:balance}
+p{margin:0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+h1{font-size:28px;font-weight:900;margin-top:2px}
+.hue-strip{height:6px;border-radius:99px;margin:12px 0 16px;
+  background:linear-gradient(90deg,hsl(0 70% 55%),hsl(60 70% 52%),hsl(120 60% 45%),hsl(180 65% 45%),hsl(240 65% 60%),hsl(300 60% 55%),hsl(350 70% 55%))}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;background:var(--line);border-radius:12px}
+.tabs button{font:700 15px var(--font-body);border:0;border-radius:9px;padding:10px 8px;background:transparent;color:var(--muted);cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+main{margin-top:20px}
+.lead{color:var(--muted);font-size:14px;margin-bottom:12px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.back{display:inline-block;margin-bottom:10px;font-size:13px;color:var(--accent);text-decoration:none;font-weight:700}
+
+/* まとめ */
+.sec-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.sec-no{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:hsl(var(--h) 52% 40%);color:#fff;font:900 17px var(--font-display)}
+.sec-head h3{font-size:18px}
+.ref{font-size:12px;color:var(--muted)}
+.sec h4{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:14px 0 6px}
+.terms,.points{list-style:none;margin:0;padding:0}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:6px}
+.terms li{display:flex;flex-direction:column;gap:1px;padding:8px 11px;border-radius:9px;background:hsl(var(--h) 60% var(--chip-bg-l));color:hsl(var(--h) 55% var(--chip-fg-l));min-width:0}
+.terms .n{font-weight:700;overflow-wrap:anywhere}
+.terms .v{font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.points li{position:relative;padding-left:1.1em;margin:4px 0;font-size:15px}
+.points li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:6px;border-radius:50%;background:hsl(var(--h) 52% 45%)}
+.note{margin-top:8px;font-size:13px;color:var(--muted);padding:8px 10px;border-radius:9px;border:1px dashed var(--line)}
+.figure{margin:14px 0 0}
+.figure svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+.figure figcaption,.figcap{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+svg text{fill:var(--fg);font-family:var(--font-body)}
+.tbl-wrap{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--hl);font-family:var(--font-display)}
+.pat{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pat li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.pat b.no{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-fg);font:900 14px var(--font-display);margin-top:1px}
+.pat small{display:block;color:var(--muted);font-size:12px}
+
+/* ドリル */
+h2{font-size:21px}
+.sub{color:var(--muted);font-size:14px;margin:2px 0 4px}
+.lab{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{font:500 14px var(--font-body);padding:8px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:inline-flex;gap:6px;align-items:baseline;min-height:40px}
+.pick small{font-size:11px;opacity:.75}
+.pick[aria-pressed="true"]{background:hsl(var(--h,225) 52% 40%);border-color:transparent;color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.link{background:none;border:0;color:var(--accent);font:700 14px var(--font-body);cursor:pointer;padding:6px 0;text-decoration:underline}
+.pool{font-size:14px;color:var(--muted)}
+.miss{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:15px}
+.miss input{width:20px;height:20px;accent-color:var(--accent)}
+.btn{font:700 16px var(--font-body);background:var(--accent);color:var(--accent-fg);border:0;border-radius:11px;padding:12px 22px;cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{width:100%;margin-top:20px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.progress{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar{height:100%;background:var(--accent);transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 10px}
+.sec-chip{display:inline-flex;gap:6px;align-items:center;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;background:hsl(var(--h) 60% var(--chip-bg-l));color:hsl(var(--h) 55% var(--chip-fg-l))}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.qtext{font:700 18px/1.65 var(--font-display);margin:6px 0 14px;text-wrap:pretty}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;min-height:48px}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice .mk{font-family:var(--font-display);font-weight:900;color:var(--accent);flex:none;width:1.4em}
+.choice:disabled{cursor:default}
+.choice.right{border-color:var(--good);background:var(--good-bg)}
+.choice.wrongpick{border-color:var(--bad);background:var(--bad-bg)}
+.typed{display:flex;gap:8px;flex-wrap:wrap}
+.typed input{flex:1 1 200px;min-width:0;font:500 17px var(--font-body);padding:11px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+.typed input:disabled{opacity:.8}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--good-bg);color:var(--good)}
+.fb.ng{background:var(--bad-bg);color:var(--bad)}
+.fb strong{font-family:var(--font-display);font-size:17px;display:block;margin-bottom:2px}
+.fb .ex{color:var(--fg);margin-top:4px}
+.next{margin-top:14px;display:flex;justify-content:flex-end}
+.score{font:900 44px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.score small{font-size:20px;font-weight:700;color:var(--muted)}
+.review{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.review li{padding:10px 12px;border-radius:10px;background:var(--bad-bg);font-size:14px}
+.review b{color:var(--fg)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.foot{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
+.chain{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column}
+.chain li{position:relative;padding:9px 12px;border-radius:10px;background:var(--hl);font-size:14px;font-weight:500}
+.chain li+li{margin-top:16px}
+.chain li+li::before{content:"↓";position:absolute;top:-18px;left:50%;transform:translateX(-50%);color:var(--muted);font-weight:700}
+.think .th-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.think textarea{display:block;width:100%;font:500 16px/1.6 var(--font-body);padding:10px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);margin:6px 0 12px;resize:vertical}
+.lab2{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:12px}
+.hint-box{font-size:14px;color:var(--muted)}
+.hint-box summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:32px}
+.hint-box p{margin-top:4px}
+.model{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--hl)}
+.model h4{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:0 0 4px}
+.model h4+p{font-size:15px}
+.model .kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.kw{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+@media (prefers-reduced-motion: reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#c0392b"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2c6fd6"/></marker>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#1f8a4c"/></marker>
+    <marker id="ah-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#d98200"/></marker>
+  </defs>
+</svg>
+<div class="wrap">
+  <header>
+    <a class="back" href="index.html">← ドリルの入り口にもどる</a>
+    <p class="eyebrow">1年 理科(物理)・中間テスト対策</p>
+    <h1>力による現象テスト対策ドリル</h1>
+    <div class="hue-strip" aria-hidden="true"></div>
+    <div class="tabs" role="tablist" aria-label="表示の切りかえ">
+      <button type="button" role="tab" id="tab-summary" aria-controls="view-summary" aria-selected="true" data-v="summary">まとめ</button>
+      <button type="button" role="tab" id="tab-drill" aria-controls="view-drill" aria-selected="false" data-v="drill">ドリル</button>
+      <button type="button" role="tab" id="tab-think" aria-controls="view-think" aria-selected="false" data-v="think">考える問題</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-summary" role="tabpanel" aria-labelledby="tab-summary">
+      <p class="lead">3章「力による現象」(P234〜247)と、探Q実験5・実験6、学習のまとめ(P248〜249)、探Qクラブ「靴の摩擦力」(P253〜254)のまとめです。教科書のページ順に、1〜9の順にならんでいます。</p>
+      <p class="note" style="margin:0 0 16px">教科書の本文と図の説明から作っています。先生のプリントとことばや数字がちがうときは、プリントを優先してね。</p>
+      <div id="summary-list" class="stack"></div>
+    </section>
+
+    <section id="view-drill" role="tabpanel" aria-labelledby="tab-drill" hidden>
+      <div id="setup" class="card">
+        <h2>ドリルをはじめる</h2>
+        <p class="sub">範囲と答え方をえらんで、スタート。</p>
+        <h3 class="lab">範囲</h3>
+        <div id="pick-sec" class="picks"></div>
+        <div class="row"><button type="button" class="link" id="sel-all">全部えらぶ</button><span id="poolcount" class="pool"></span></div>
+        <h3 class="lab">答え方</h3>
+        <div class="picks">
+          <button type="button" class="pick" style="--h:225" data-mode="choice" aria-pressed="true">えらぶ(4択)</button>
+          <button type="button" class="pick" style="--h:225" data-mode="type" aria-pressed="false">書く(入力)</button>
+        </div>
+        <p class="hint">「書く」でも、長い答えの問題は選択式になります。数字の答えは、単位(N・cm・g)をつけてもつけなくても大丈夫。</p>
+        <label class="miss" id="miss-row" hidden><input type="checkbox" id="only-miss"> にがて問題だけ(<span id="miss-n"></span>問)</label>
+        <button type="button" class="btn big" id="start">スタート</button>
+      </div>
+      <div id="play" class="card" hidden></div>
+    </section>
+
+    <section id="view-think" role="tabpanel" aria-labelledby="tab-think" hidden>
+      <p class="lead">定期テストで差がつく「作図」「グラフ」「理由の説明」の問題です。まず自分のノートに書いてから、「れいを見る」で答え合わせをしよう。使いたいことばが入っていれば、よくできています。</p>
+      <div id="think-list" class="stack"></div>
+    </section>
+  </main>
+  <p class="foot">問題は、教科書の3章「力による現象」(P234〜254)の内容から作成しています</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var STORE_KEY="p-misses";
+
+var SECTIONS=[
+  {id:1,name:"力のはたらきと力の種類",ref:"教P234・248",h:205},
+  {id:2,name:"力の大きさとニュートン",ref:"教P235",h:160},
+  {id:3,name:"探Q実験5:表とグラフ・誤差",ref:"教P236〜239",h:12},
+  {id:4,name:"フックの法則と計算",ref:"教P240",h:35},
+  {id:5,name:"質量と重さ",ref:"教P241",h:95},
+  {id:6,name:"力の表し方(矢印)",ref:"教P242〜243",h:225},
+  {id:7,name:"2力のつり合い",ref:"教P244〜246",h:330},
+  {id:8,name:"摩擦力と垂直抗力",ref:"教P246〜247",h:270},
+  {id:9,name:"探Qクラブ:靴の摩擦力",ref:"教P253〜254",h:185}
+];
+
+/* ---- 図(SVG) ---- */
+var COL={r:"#c0392b",b:"#2c6fd6",g:"#1f8a4c",o:"#d98200"};
+function open(w,h){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" xmlns="http://www.w3.org/2000/svg">'}
+function grid(x0,y0,c,r,u){
+  var s="",i;
+  for(i=0;i<=c;i++)s+='<line x1="'+(x0+i*u)+'" y1="'+y0+'" x2="'+(x0+i*u)+'" y2="'+(y0+r*u)+'" style="stroke:var(--line)" stroke-width="1"/>';
+  for(i=0;i<=r;i++)s+='<line x1="'+x0+'" y1="'+(y0+i*u)+'" x2="'+(x0+c*u)+'" y2="'+(y0+i*u)+'" style="stroke:var(--line)" stroke-width="1"/>';
+  return s;
+}
+function arrow(x1,y1,x2,y2,k){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+COL[k]+'" stroke-width="3.5" marker-end="url(#ah-'+k+')"/>'}
+function label(x,y,t,k,anchor,size){return '<text x="'+x+'" y="'+y+'" font-size="'+(size||13)+'" font-weight="700" text-anchor="'+(anchor||"start")+'"'+(k?' style="fill:'+COL[k]+'"':'')+'>'+t+'</text>'}
+function dot(x,y,k){return '<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+COL[k]+'"/>'}
+function fig(svg,cap){return '<figure class="figure">'+svg+(cap?'<figcaption>'+cap+'</figcaption>':'')+'</figure>'}
+
+function figBall(a){
+  var s=open(320,215)+grid(40,15,8,6,30);
+  s+='<circle cx="160" cy="60" r="22" style="fill:var(--hl);stroke:var(--fg)" stroke-width="2"/>'+label(160,64,"鉄球",null,"middle",12);
+  if(a){s+=arrow(160,60,160,105,"r")+dot(160,60,"r")+label(174,92,"重力 1.5N","r")}
+  s+=label(40,208,"1マス = 1N(1cm)",null,"start",12)+'</svg>';
+  return s;
+}
+function figBook(a){
+  var s=open(300,238)+grid(30,10,8,7,30);
+  s+='<rect x="30" y="130" width="240" height="22" style="fill:var(--hl);stroke:var(--fg)" stroke-width="2"/>'+label(255,146,"机",null,"middle",12);
+  s+='<rect x="110" y="100" width="80" height="30" style="fill:var(--surface);stroke:var(--fg)" stroke-width="2"/>'+label(150,120,"本",null,"middle",13);
+  if(a){
+    s+=arrow(144,115,144,205,"r")+dot(144,115,"r")+label(136,196,"重力 3N","r","end");
+    s+=arrow(156,130,156,40,"b")+dot(156,130,"b")+label(168,56,"垂直抗力 3N","b","start");
+  }
+  s+=label(30,232,"1マス = 1N(矢印が重ならないよう少しずらす)",null,"start",11)+'</svg>';
+  return s;
+}
+function figMagnet(a){
+  var s=open(300,230);
+  s+='<rect x="100" y="15" width="100" height="190" rx="4" style="fill:none;stroke:var(--fg)" stroke-width="2"/>';
+  s+='<rect x="108" y="170" width="84" height="26" style="fill:var(--hl);stroke:var(--fg)" stroke-width="2"/>'+label(150,188,"磁石B",null,"middle",13);
+  s+='<rect x="108" y="95" width="84" height="26" style="fill:var(--hl);stroke:var(--fg)" stroke-width="2"/>'+label(150,113,"磁石A",null,"middle",13);
+  if(a){
+    s+=arrow(135,108,135,153,"r")+dot(135,108,"r")+label(127,142,"重力","r","end");
+    s+=arrow(165,108,165,63,"b")+dot(165,108,"b")+label(173,78,"磁力","b","start");
+    s+=label(150,222,"2本の矢印の長さは同じ",null,"middle",12);
+  }
+  return s+'</svg>';
+}
+function figGraph(ans){
+  var s=open(340,272),k,x0=60,y0=230;
+  for(k=0;k<=5;k++){
+    s+='<line x1="'+(x0+48*k)+'" y1="'+y0+'" x2="'+(x0+48*k)+'" y2="38" style="stroke:var(--line)"/>';
+    s+=label(x0+48*k,246,(k*0.2).toFixed(1).replace(/^0\.0$/,"0"),null,"middle",11);
+  }
+  for(k=0;k<=6;k++){
+    s+='<line x1="'+x0+'" y1="'+(y0-32*k)+'" x2="300" y2="'+(y0-32*k)+'" style="stroke:var(--line)"/>';
+    s+=label(52,y0-32*k+4,String(k*2),null,"end",11);
+  }
+  s+='<line x1="60" y1="230" x2="300" y2="230" style="stroke:var(--fg)" stroke-width="1.5"/><line x1="60" y1="230" x2="60" y2="38" style="stroke:var(--fg)" stroke-width="1.5"/>';
+  s+=label(180,266,"力の大きさ[N]",null,"middle",12)+label(60,28,"ばねののび[cm]",null,"middle",12);
+  if(ans){
+    var pts=[[0.2,2.1],[0.4,3.9],[0.6,6.2],[0.8,7.9],[1.0,10.1]];
+    s+='<line x1="60" y1="230" x2="300" y2="70" stroke="'+COL.b+'" stroke-width="2.5"/>';
+    pts.forEach(function(p){s+='<circle cx="'+(60+p[0]*240)+'" cy="'+(230-p[1]*16)+'" r="4.5" fill="'+COL.r+'"/>'});
+    s+='<circle cx="60" cy="230" r="3" fill="'+COL.r+'"/>';
+  }
+  return s+'</svg>';
+}
+function figSpringAB(){
+  var s=open(340,262),k,x0=60,y0=220;
+  for(k=0;k<=6;k++){
+    s+='<line x1="'+(x0+40*k)+'" y1="'+y0+'" x2="'+(x0+40*k)+'" y2="28" style="stroke:var(--line)"/>';
+    s+=label(x0+40*k,236,(k/10).toFixed(1).replace(/^0\.0$/,"0"),null,"middle",11);
+  }
+  for(k=0;k<=6;k++){
+    s+='<line x1="'+x0+'" y1="'+(y0-32*k)+'" x2="300" y2="'+(y0-32*k)+'" style="stroke:var(--line)"/>';
+    s+=label(52,y0-32*k+4,String(k),null,"end",11);
+  }
+  s+='<line x1="60" y1="220" x2="300" y2="220" style="stroke:var(--fg)" stroke-width="1.5"/><line x1="60" y1="220" x2="60" y2="28" style="stroke:var(--fg)" stroke-width="1.5"/>';
+  s+='<line x1="60" y1="220" x2="300" y2="28" stroke="'+COL.r+'" stroke-width="2.5"/>'+label(290,24,"ばねA","r","end");
+  s+='<line x1="60" y1="220" x2="300" y2="124" stroke="'+COL.b+'" stroke-width="2.5"/>'+label(300,118,"ばねB","b","end");
+  s+=label(180,256,"力の大きさ[N]",null,"middle",12)+label(60,18,"のび[cm]",null,"middle",12);
+  return s+'</svg>';
+}
+function figArrow3(){
+  var s=open(340,150);
+  s+='<rect x="60" y="55" width="120" height="70" style="fill:var(--hl);stroke:var(--fg)" stroke-width="2"/>'+label(120,95,"本",null,"middle",14);
+  s+=arrow(180,90,300,90,"o")+dot(180,90,"o");
+  s+='<line x1="180" y1="52" x2="180" y2="84" style="stroke:var(--fg)" stroke-width="1"/>'+label(180,46,"作用点",null,"middle");
+  s+=label(240,78,"力の向き","o","middle");
+  s+='<path d="M180,108 L180,114 L300,114 L300,108" style="fill:none;stroke:var(--fg)" stroke-width="1.5"/>'+label(240,134,"力の大きさ = 矢印の長さ",null,"middle",12);
+  return s+'</svg>';
+}
+function figFriction(){
+  var s=open(340,190);
+  s+='<rect x="20" y="120" width="300" height="16" style="fill:var(--hl);stroke:var(--fg)" stroke-width="2"/>';
+  s+='<rect x="120" y="70" width="80" height="50" style="fill:var(--surface);stroke:var(--fg)" stroke-width="2"/>'+label(160,100,"筆箱",null,"middle",13);
+  s+=arrow(200,88,275,88,"o")+dot(200,88,"o")+label(240,70,"引く力 2.5N","o","middle");
+  s+=arrow(120,106,45,106,"g")+dot(120,106,"g")+label(82,100,"摩擦力 2.5N","g","middle");
+  s+=label(170,170,"動かない → 2力はつり合っている",null,"middle",12);
+  return s+'</svg>';
+}
+
+/* ---- まとめ ---- */
+var TERMS={
+  1:[["力のはたらき①","物体を変形させる(例:粘土を押すとへこむ)"],
+     ["力のはたらき②","物体の動き(速さや向き)を変える(例:ボールをける)"],
+     ["力のはたらき③","物体を支える(例:天井から蛍光灯をつるす)"],
+     ["弾性力(弾性の力)","変形した物体がもとにもどろうとして生じる力"],
+     ["重力","地球や月などが、その中心に向かって物体を引く力。離れていてもはたらく"],
+     ["磁力(磁石の力)","磁石の極と極の間にはたらく力。離れていてもはたらく"],
+     ["電気力(電気の力)","こすった下じきが髪の毛や紙片を引きつける力。離れていてもはたらく"],
+     ["垂直抗力・摩擦力","物体どうしがふれ合う面ではたらく力(P246〜247)"],
+     ["免震ゴム","弾性力を利用して、地震のゆれを建物に伝えにくくする(東京駅など)"]],
+  2:[["ニュートン(N)","力の大きさの単位。記号はN"],
+     ["1N","約100gの物体にはたらく重力の大きさ(重さ)"],
+     ["正確な値","100gの物体にはたらく重力は約0.98N。この教科書では1Nとして計算する"],
+     ["力の大きさの比べ方","重力を基準にして比べる。台ばかりを手で押しても、おもりをのせても同じ結果"],
+     ["台ばかり","中にばねが入っていて、力が加わるとばねがのびる"],
+     ["ニュートンばねばかり","中のばねで力の大きさをはかる。目盛りは等間隔"],
+     ["ばねののびと力","力を大きくするとばねののびも大きくなる。のびが同じなら、加わる力も同じ"]],
+  3:[["探究の流れ","課題 → 仮説 → 計画 → 結果 → 考察"],
+     ["変化させる量","おもりの数(力の大きさ)。グラフの横軸"],
+     ["変化する量","ばねののび。グラフの縦軸"],
+     ["指標","ばねにつけて、のびを正確に読み取りやすくする。ものさしの0cmに合わせて始める"],
+     ["誤差","測定値が真の値からわずかにずれること"],
+     ["誤差を小さくする","①器具を正しく設置・調整する ②目分量で読むときは、くり返し測定して平均をとる"],
+     ["表の書き方","変化させるものを1行目、変化するものを2行目以降に書く。名称と単位を左端に"],
+     ["グラフ(直線)","ものさしの辺の上下に点が同じくらい散らばるように引く。原点を通るかも考える"],
+     ["グラフ(曲線)","なるべく多くの点の近くを通る、なめらかな曲線。単純に折れ線で結ばない"]],
+  4:[["フックの法則","ばねののびは、ばねを引く力の大きさに比例する"],
+     ["グラフの形","原点を通る直線(比例のグラフ)"],
+     ["比例","力が2倍・3倍になると、のびも2倍・3倍になる(y=ax)"],
+     ["ばねの種類のちがい","同じ力でも、のびが大きいばね・小さいばねがある。どちらもフックの法則にしたがう"],
+     ["力の測定","フックの法則を使うと、ばねを用いて力の大きさを測定できる"],
+     ["計算のコツ","①まず質量[g]を力[N]になおす(100g=1N) ②比例式やグラフから、のびを求める"]],
+  5:[["質量","場所が変わっても変化しない、物質そのものの量。単位はg・kg"],
+     ["重さ","物体にはたらく重力の大きさ。単位はN。場所によって変わる"],
+     ["月の重力","地球の約6分の1。月面では重さが地球上の約6分の1になる"],
+     ["上皿てんびん","重力の大きさに影響されない → 質量をはかれる"],
+     ["ばねばかり","重力の大きさ(重さ)をはかる → 月面では値が小さくなる"],
+     ["区別して使う","小学校では「重さ」と表していたが、中学校からは質量と重さを区別する"],
+     ["600gの分銅","質量:地球上も月面も600g。重さ:地球上6N、月面1N"]],
+  6:[["力の三要素","力の大きさ・力の向き・作用点"],
+     ["作用点","力がはたらく点。矢印の根もとに「・」ではっきり示す"],
+     ["作用線","作用点を通り、力の向きに引いた直線"],
+     ["矢印の向き","力がはたらいている向き"],
+     ["矢印の長さ","力の大きさに比例させる(例:1N=1cm → 3Nは3cm)"],
+     ["1つの力","必ず2つの物体の間ではたらく(例:糸が本を引く力)"],
+     ["面ではたらく力・重力","接する面の中心、物体の中心を作用点として、1本の矢印にまとめてかく"],
+     ["矢印が重なるとき","一直線上の力は、矢印を少しずらしてかく"],
+     ["図66の3つの力","①弾性力(ばねがおもりを上に引く) ②磁力(磁石がおもりを下に引く) ③重力(地球がおもりを下に引く)"]],
+  7:[["力がつり合う","1つの物体に2つ以上の力がはたらき、物体が静止しているとき"],
+     ["条件①","2力の大きさは等しい"],
+     ["条件②","2力の向きは反対である"],
+     ["条件③","2力は一直線上にある(作用線が一致する)"],
+     ["1つでも欠けると","つり合わないので、物体が動く"],
+     ["つり合っているとき","一方の力がわかれば、もう一方の力もわかる"],
+     ["実験6","厚紙を2本の糸で引き、動かないときの2力を記録して、条件を見つける"],
+     ["水平補正","ばねばかりを水平にして使うと実際より小さい値を示すことがあるので、使う前に調整する"],
+     ["つな引き・相撲","大きな力を加えても動かない → 力がつり合っている"]],
+  8:[["垂直抗力","物体が面を押すとき、面から物体に対して垂直に、同じ大きさではたらく力"],
+     ["垂直抗力の例","机の上の本は、重力と垂直抗力がつり合っている(大きさは等しい)"],
+     ["摩擦力","物体が動こうとする向きと反対向きに、ふれ合う面からはたらく力"],
+     ["摩擦力の例","押しても動かない本 → 押す力とつり合う摩擦力がはたらいている"],
+     ["摩擦がある","物体の表面がなめらかでなく、摩擦力が生じる状態"],
+     ["図75の本だな","指が押す力と、背板から受ける垂直抗力がつり合う(たな板はなめらかで摩擦力なし)"],
+     ["筆箱の問題","300gの筆箱をばねばかり2.5Nで引いても動かない → 摩擦力は2.5N"]],
+  9:[["疑問・課題","靴と地面の間にはたらく摩擦力は、どんなときに大きくなるのだろうか"],
+     ["仮説1","同じ靴でも、地面や床の種類によって摩擦力の大きさが変わる"],
+     ["仮説2","靴の裏の接する面積が大きいほど、摩擦力が大きい"],
+     ["仮説3","靴をはく人の質量が大きいほど、摩擦力が大きい"],
+     ["実験(仮説1)","水を入れたペットボトルを靴に入れ、ばねばかりでゆっくり水平に引く。動き出す瞬間の力を5回測って平均"],
+     ["結果","教室の床 6.0N、グラウンドの土 4.9N、アスファルト 8.8N"],
+     ["考察","同じ靴でも、地面や床の種類によってすべり出す力の大きさがちがった"],
+     ["次の課題","摩擦力を変える条件は、靴の裏の面積・形状・質量など、ほかにもある"]]
+};
+
+var POINTS={
+  1:["力のはたらきは3つ:物体の形を変える・動きを変える・支える。","離れていてもはたらく力は、重力・磁力・電気力。","ふれ合ってはたらく力には、弾性力・垂直抗力・摩擦力がある。","テストでは「何が何をどうする力か」を言えるようにしよう(例:地球が物体を引く力=重力)。"],
+  2:["力の大きさの単位はニュートン(N)。1Nは約100gの物体にはたらく重力の大きさ。","計算では100g=1Nとして、質量[g]を100でわるとNになる(例:350g → 3.5N)。","ばねに加わる力を大きくするとのびも大きくなる。ニュートンばねばかりの目盛りが等間隔なのは、力とのびが比例するから。"],
+  3:["この実験で「変化させる量」は力の大きさ(おもりの数)、「変化する量」はばねののび。","表は、変化させるものを1行目に。グラフは、横軸が変化させた量、縦軸が結果。","測定値は点(・)ではっきりかく。点の並びから直線か曲線かを判断する。","直線なら、ものさしで点の上下が同じくらい散らばるように引く。折れ線でつないではいけない(誤差があるから)。","誤差を小さくするには、器具を正しく調整し、目分量なら複数回測って平均をとる。"],
+  4:["グラフが原点を通る直線 → ばねののびは力の大きさに比例(フックの法則)。","計算の手順:①gをNになおす ②1Nあたりのびを求める(または比例式) ③答えに単位をつける。","例題:0.6Nで6cmのびるばね → 1Nで10cm。35gは0.35Nなので3.5cm。逆に3.2cmのびたときは0.32N。","ばねの長さを聞かれたときは、「のび」に「もとの長さ(自然長)」をたすのを忘れない。","同じ力でものびが大きいばねは、グラフの傾きが大きい。"],
+  5:["質量は場所によって変わらない(g・kg)、重さは場所によって変わる(N)。","月面の重さは地球上の約6分の1。質量は変わらない。","上皿てんびんでは質量、ばねばかりでは重さがはかれる。","重さは質量に比例する(100gなら1N、200gなら2N)。","月面で宇宙飛行士が重い宇宙服で軽々動けるのは、重さが約6分の1になるから。"],
+  6:["力は、作用点・向き・大きさ(三要素)を矢印で表す。矢印は作用点から力の向きにかき、長さを力の大きさに比例させる。","かき方の手順:①どの物体にはたらく力か決める ②力と作用点を見つける ③向きを決める ④大きさに比例した長さの矢印をかく。","重力の作用点は物体の中心、面ではたらく力は接する面の中心。","1N=1cmなら、2.5Nは2.5cm。100N=1cmなら、80Nは0.8cm、200Nは2cm。","力の名前は「〇〇が△△を□□する力」と言えるようにする。"],
+  7:["2力がつり合う3条件:大きさが等しい・向きが反対・一直線上。","1つでも欠けるとつり合わず、物体は動く。","静止している物体では、一方の力がわかればもう一方の大きさと向きがわかる。","実験6で厚紙を回すと動いたのは「一直線上」という条件が欠けたため。","天井から糸でつるした200gの物体が静止 → 重力2Nと、糸が引く力2Nがつり合っている。"],
+  8:["垂直抗力は面に垂直な向きで、机の上の静止した物体では重力と等しい大きさ。","摩擦力は、物体が動こうとする向きと反対向きにはたらく。","押しても(引いても)動かないとき、押す(引く)力と摩擦力はつり合っているので、大きさは等しい。","「300gだから3N」とまちがえない。筆箱が動かないとき、摩擦力はばねばかりの2.5Nに等しい。","本だなの本を指で押して動かないとき、つり合うのは背板から受ける垂直抗力。"],
+  9:["調べたい条件(今回は地面の種類)だけを変え、ほかの条件(同じ靴、同じ質量など)はそろえる。","動き出す瞬間の力を5回測って平均 → 誤差を小さくする。","結果:アスファルト(8.8N)>教室の床(6.0N)>土(4.9N)。土が最もすべりやすい。","仮説2は靴の裏の面積、仮説3は人の質量を変えて確かめる。"]
+};
+
+var EXTRA={
+  1:'<div class="tbl-wrap"><table><thead><tr><th>分類</th><th>力</th><th>どんな力?</th></tr></thead><tbody>'
+    +'<tr><td rowspan="3">ふれ合ってはたらく</td><td>弾性力</td><td>変形した物体がもとにもどろうとする力</td></tr>'
+    +'<tr><td>垂直抗力</td><td>面が物体を垂直に押し返す力</td></tr>'
+    +'<tr><td>摩擦力</td><td>動きをさまたげる向きにはたらく力</td></tr>'
+    +'<tr><td rowspan="3">離れていてもはたらく</td><td>重力</td><td>地球(月)が物体を中心に向かって引く力</td></tr>'
+    +'<tr><td>磁力</td><td>磁石の極と極の間の力</td></tr>'
+    +'<tr><td>電気力</td><td>電気がたまった物体どうしの力</td></tr>'
+    +'</tbody></table></div>',
+  2:'<div class="tbl-wrap"><table><thead><tr><th>質量</th><th>20g</th><th>50g</th><th>100g</th><th>150g</th><th>300g</th><th>1kg</th></tr></thead><tbody>'
+    +'<tr><td>重力の大きさ</td><td>0.2N</td><td>0.5N</td><td>1N</td><td>1.5N</td><td>3N</td><td>10N</td></tr></tbody></table></div>'
+    +'<p class="note">N = g ÷ 100。力の単位(N)と質量の単位(g)をまぜないよう注意。</p>',
+  3:'<ol class="chain">'
+    +'<li>スタンドにばねをつるし、指標をものさしの0cmに合わせる</li>'
+    +'<li>おもりの数をふやして、そのたびにばねののびをはかる</li>'
+    +'<li>表にまとめる(変化させる量を1行目に)</li>'
+    +'<li>グラフにする(横軸=変化させた量、縦軸=ばねののび)</li>'
+    +'<li>点の並びから、直線か曲線かを判断する</li>'
+    +'</ol>'
+    +'<div class="tbl-wrap"><table><thead><tr><th>おもりの数(個)</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>'
+    +'<tr><td>力の大きさ(N)</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>'
+    +'<tr><td>ばねAののび(cm)</td><td>0</td><td colspan="3">測定して記入</td></tr>'
+    +'</tbody></table></div><p class="note">変化させるもの(力の大きさ)を上の行に、変化するもの(ばねののび)を下の行に書く。</p>',
+  4:fig(figSpringAB(),"原点を通る直線 → のびは力に比例。傾きが大きいAのほうが、同じ力でものびやすい。")
+    +'<ol class="chain">'
+    +'<li>問題文の「g」を「N」になおす(例:35g → 0.35N)</li>'
+    +'<li>グラフや表から「1Nで何cmのびるか」を求める(0.6Nで6cm → 10cm/N)</li>'
+    +'<li>のび = 1Nあたりのび × 力(0.35 × 10 = 3.5cm)</li>'
+    +'<li>ばねの長さを聞かれたら、もとの長さをたす</li>'
+    +'</ol>',
+  5:'<div class="tbl-wrap"><table><thead><tr><th></th><th>質量</th><th>重さ</th></tr></thead><tbody>'
+    +'<tr><td>意味</td><td>物質そのものの量</td><td>物体にはたらく重力の大きさ</td></tr>'
+    +'<tr><td>単位</td><td>g・kg</td><td>N</td></tr>'
+    +'<tr><td>場所が変わると</td><td>変わらない</td><td>変わる(月面は約1/6)</td></tr>'
+    +'<tr><td>はかる道具</td><td>上皿てんびん</td><td>ばねばかり</td></tr>'
+    +'<tr><td>600gの分銅(地球上)</td><td>600g</td><td>6N</td></tr>'
+    +'<tr><td>600gの分銅(月面)</td><td>600g</td><td>1N</td></tr>'
+    +'</tbody></table></div>',
+  6:fig(figArrow3(),"力の三要素。矢印は作用点から力の向きにかく。")
+    +fig(figBall(true),"150gの鉄球にはたらく重力(1N=1cm)。作用点は球の中心、向きは下、長さは1.5cm。")
+    +'<ol class="chain">'
+    +'<li>①どの物体にはたらく力かを決める</li>'
+    +'<li>②物体にはたらく力と、その作用点を見つける</li>'
+    +'<li>③動きや支えられている向きから、矢印の向きを決める</li>'
+    +'<li>④力の大きさに比例した長さの矢印をかく</li>'
+    +'</ol>',
+  7:fig(figBook(true),"机の上で静止している本。重力と垂直抗力は大きさが等しく、向きが反対で、一直線上にある。")
+    +'<div class="tbl-wrap"><table><thead><tr><th>条件</th><th>内容</th><th>欠けると</th></tr></thead><tbody>'
+    +'<tr><td>①</td><td>大きさが等しい</td><td>大きい力の向きに動く</td></tr>'
+    +'<tr><td>②</td><td>向きが反対</td><td>同じ向きなら、その向きに動く</td></tr>'
+    +'<tr><td>③</td><td>一直線上にある</td><td>物体が回転する</td></tr>'
+    +'</tbody></table></div>',
+  8:fig(figFriction(),"動かない筆箱。引く力と摩擦力は大きさが等しく、向きが反対。")
+    +'<div class="tbl-wrap"><table><thead><tr><th></th><th>垂直抗力</th><th>摩擦力</th></tr></thead><tbody>'
+    +'<tr><td>向き</td><td>面に垂直</td><td>面に平行で、動こうとする向きと反対</td></tr>'
+    +'<tr><td>例</td><td>机が本を押し返す力</td><td>押しても動かない本にはたらく力</td></tr>'
+    +'<tr><td>つり合う相手</td><td>重力(上に置いた物体)、面を押す力</td><td>横に押す(引く)力</td></tr>'
+    +'</tbody></table></div>',
+  9:'<div class="tbl-wrap"><table><thead><tr><th>確かめる仮説</th><th>変える条件</th><th>そろえる条件</th></tr></thead><tbody>'
+    +'<tr><td>仮説1</td><td>地面や床の種類</td><td>同じ靴、同じ質量、引き方</td></tr>'
+    +'<tr><td>仮説2</td><td>靴の裏の接する面積</td><td>地面の種類、質量</td></tr>'
+    +'<tr><td>仮説3</td><td>靴にかかる質量</td><td>同じ靴、地面の種類</td></tr>'
+    +'</tbody></table></div>'
+    +'<div class="tbl-wrap"><table><thead><tr><th>地面や床</th><th>教室の床</th><th>グラウンドの土</th><th>アスファルト</th></tr></thead><tbody>'
+    +'<tr><td>摩擦力の大きさ(N)</td><td>6.0</td><td>4.9</td><td>8.8</td></tr></tbody></table></div>'
+};
+
+/* ---- 問題 ---- */
+function Q(s,q,a,c,e,t){return {s:s,q:q,a:[].concat(a),c:c,e:e,t:t}}
+var QS=[
+  /* 1 力のはたらきと力の種類 */
+  Q(1,"粘土を手で押すとへこむ。これは、力のどんなはたらき?",["物体の形を変える","物体を変形させる","形を変える","変形させる"],["物体の動きを変える","物体を支える","物体を冷やす"],"粘土がへこむのは、力が物体を変形させているから。",0),
+  Q(1,"地面に置いたボールをけると、遠くまで飛んでいく。これは、力のどんなはたらき?",["物体の動き(速さや向き)を変える","物体の動きを変える","動きを変える"],["物体の形を変える","物体を支える","物体を温める"],"ボールの速さや向きが変わるのは、力が物体の動きを変えているから。",0),
+  Q(1,"蛍光灯が天井からつるされている。これは、力のどんなはたらき?",["物体を支える","支える"],["物体の形を変える","物体の動きを変える","物体を回転させる"],"天井からつるす力は、物体を支えている。"),
+  Q(1,"力のはたらきにあてはまらないものは?",["物体の色を変える"],["物体を変形させる","物体の動きを変える","物体を支える"],"力のはたらきは、変形させる・動きを変える・支える、の3つ。",0),
+  Q(1,"変形した物体がもとにもどろうとして生じる力を何という?",["弾性力","弾性の力","だんせいりょく"],["重力","磁力","摩擦力"],"ばねやゴムがもとにもどろうとする力が弾性力。"),
+  Q(1,"地球や月などが、その中心に向かって物体を引く力を何という?",["重力","じゅうりょく"],["弾性力","磁力","垂直抗力"],"重力は、離れていてもはたらく力。"),
+  Q(1,"磁石の極と極の間にはたらく力を何という?",["磁力","磁石の力","じりょく"],["電気力","弾性力","重力"],"磁力は、離れていてもはたらく。"),
+  Q(1,"下じきでこすった髪の毛が下じきに引きつけられるときにはたらく力は?",["電気力","電気の力","でんきりょく"],["磁力","弾性力","摩擦力"],"電気がたまった物体にはたらく電気力。離れていてもはたらく。"),
+  Q(1,"次の力のうち、離れていても物体にはたらく力ではないものは?",["弾性力"],["重力","磁力","電気力"],"離れていてもはたらくのは、重力・磁力・電気力。"),
+  Q(1,"離れていても物体にはたらく力の組み合わせは?",["重力、磁力、電気力","重力・磁力・電気力"],["重力、弾性力、摩擦力","磁力、垂直抗力、摩擦力","弾性力、電気力、垂直抗力"],"重力・磁力・電気力の3つ。",0),
+  Q(1,"ふれ合ってはたらく力の組み合わせは?",["弾性力、垂直抗力、摩擦力","弾性力・垂直抗力・摩擦力"],["重力、磁力、電気力","重力、弾性力、磁力","電気力、摩擦力、重力"],"弾性力・垂直抗力・摩擦力は、物体がふれ合ってはたらく力。",0),
+  Q(1,"地震のゆれを建物に伝えにくくするため、東京駅の建物の下に設置されているものは?",["免震ゴム"],["鉄のばね","木の柱","コンクリートの板"],"免震ゴムは変形してゆれを受け流し、弾性力でもとの位置にもどす。"),
+  Q(1,"免震ゴムが、地震でゆれたあとに建物をもとの位置にもどすときに利用している力は?",["弾性力"],["重力","磁力","電気力"],"変形したゴムがもとにもどろうとする弾性力を利用している。"),
+
+  /* 2 力の大きさとニュートン */
+  Q(2,"力の大きさを表す単位は?",["ニュートン","N"],["グラム","パスカル","ヘルツ"],"力の大きさの単位はニュートン(記号N)。"),
+  Q(2,"ニュートンの記号は?",["N"],["g","Pa","Hz"],"ニュートンの記号はN。"),
+  Q(2,"1Nは、約何gの物体にはたらく重力の大きさ?",["約100g","100g","100"],["約10g","約1000g","約1g"],"1Nは約100gの物体にはたらく重力の大きさ。"),
+  Q(2,"この教科書では、100gの物体にはたらく重力の大きさを何Nと考える?",["1N","1","1ニュートン"],["0.1N","10N","100N"],"正確には約0.98Nだが、1Nと考えることにしている。"),
+  Q(2,"正確には、100gの物体にはたらく重力の大きさは約何N?",["約0.98N","0.98N","0.98"],["約0.098N","約9.8N","約1.98N"],"正確には約0.98N。"),
+  Q(2,"300gの物体にはたらく重力の大きさは?(100g=1N)",["3N","3","3ニュートン"],["30N","0.3N","300N"],"300 ÷ 100 = 3 より、3N。"),
+  Q(2,"450gの物体にはたらく重力の大きさは?(100g=1N)",["4.5N","4.5"],["45N","0.45N","4.05N"],"450 ÷ 100 = 4.5 より、4.5N。"),
+  Q(2,"50gのおもりにはたらく重力の大きさは?(100g=1N)",["0.5N","0.5"],["5N","0.05N","50N"],"50 ÷ 100 = 0.5 より、0.5N。"),
+  Q(2,"2.5Nの重力がはたらく物体の質量は?(100g=1N)",["250g","250"],["25g","2500g","2.5g"],"2.5 × 100 = 250 より、250g。"),
+  Q(2,"1kgの物体にはたらく重力の大きさは?(100g=1N)",["10N","10"],["1N","100N","0.1N"],"1kg=1000g。1000 ÷ 100 = 10 より、10N。"),
+  Q(2,"台ばかりに物体をのせたとき、台ばかりに加わる力の大きさは、物体にはたらく何の大きさと同じと考えられる?",["重力"],["磁力","弾性力","摩擦力"],"手で押しても同じ結果になる。重力の大きさを基準にして力を比べる。"),
+  Q(2,"台ばかりの内部には、何が使われている?",["ばね"],["電池","磁石","ゴムひも"],"力が加わると、ばねがのびる。"),
+  Q(2,"ばねに加わる力を大きくすると、ばねののびはどうなる?",["大きくなる"],["小さくなる","変わらない","0になる"],"力が大きいほど、ばねののびも大きくなる。"),
+  Q(2,"ばねののびが同じとき、ばねに加わる力の大きさはどうなる?",["同じ","同じである","等しい"],["大きい","小さい","0"],"ばねののびが同じなら、加わる力の大きさも同じ。"),
+  Q(2,"ニュートンばねばかりの目盛りが等間隔なのは、力の大きさとばねののびがどんな関係だから?",["比例の関係","比例","比例している"],["反比例の関係","変化しない関係","二乗に比例する関係"],"力の大きさとのびが比例するので、目盛りが等間隔になる。"),
+
+  /* 3 探Q実験5:表とグラフ・誤差 */
+  Q(3,"力の大きさとばねののびの関係を調べる実験で、「変化させる量」は?",["力の大きさ(おもりの数)","力の大きさ","おもりの数"],["ばねののび","ばねの種類","ものさしの長さ"],"おもりの数をふやして、力の大きさを変化させる。",0),
+  Q(3,"同じ実験で、「変化する量」(測定する量)は?",["ばねののび","のび"],["おもりの数","力の大きさ","指標の位置"],"力を変えると、ばねののびが変化する。"),
+  Q(3,"実験の初めに、指標の位置をものさしのどこに合わせる?",["0cm","0cmの位置","0"],["10cmの位置","ばねの中央","おもりの位置"],"指標の位置とものさしの0cmの位置を合わせてから始める。"),
+  Q(3,"ばねののびをはかるとき、指標を使うのはなぜ?",["より正確に測定でき、目盛りが読みやすいから"],["ばねが長くなるのを防ぐため","おもりをつり下げやすくするため","ばねの重さをはかるため"],"指標を使うと、目盛りより正確に読み取れる。",0),
+  Q(3,"測定値が、真の値に対してわずかにずれる。このずれを何という?",["誤差","ごさ"],["比例","仮説","単位"],"観察・実験の測定値には、わずかな誤差がふくまれる。"),
+  Q(3,"目分量で値を読み取る場合に、誤差を小さくするにはどうする?",["くり返し測定して平均をとる"],["1回だけ測定する","いちばん大きい値だけ使う","いちばん小さい値だけ使う"],"くり返し測定して、平均をとると誤差が小さくなる。",0),
+  Q(3,"誤差を小さくするための注意として、正しいものは?",["測定器具が正しく設置・調整されているか確認する"],["測定器具は見ずにすぐ測る","器具を毎回ちがうものにかえる","1回目の値だけ記録する"],"測定器具の設置や調整の確認も、誤差を小さくするために大切。",0),
+  Q(3,"表をかくとき、変化させるもの(の名称と単位)は何行目にかく?",["1行目","1","一行目"],["2行目","最後の行","どこでもよい"],"変化させるものを1行目に、変化するものを2行目以降にかく。"),
+  Q(3,"グラフの横軸にとるのは?",["変化させた量","変化させるもの"],["結果(変化した量)","測定した日付","測定の回数"],"横軸は変化させた量、縦軸は結果(変化した量)。"),
+  Q(3,"グラフの縦軸にとるのは?",["結果(変化した量)","結果","変化した量","変化するもの"],["変化させた量","実験の日付","目盛りの数"],"縦軸は、実験の結果として変化した量。"),
+  Q(3,"グラフの目盛りの入れ方として、正しいものは?",["最大の値がグラフに入るように、等間隔で入れる"],["目盛りの間隔は、値ごとに変えてよい","最大値は入らなくてもよい","目盛りは入れなくてよい"],"各軸に、最大値が入るように等間隔で目盛りを入れる。",0),
+  Q(3,"測定値は、グラフの上にどのようにかく?",["点(・)ではっきりと正確にかく"],["×印でうすくかく","線で直接かく","かかずに線だけ引く"],"点(・)ではっきり、正確に記入する。",0),
+  Q(3,"点の並びから直線と判断したとき、線の引き方として正しいものは?",["ものさしの辺の上下に、点が同じくらい散らばるように引く"],["すべての点を折れ線で結ぶ","いちばん上の点とだけ結ぶ","点の上側だけを通るように引く"],"測定値には誤差があるので、点を折れ線で結ぶのではなく、直線を引く。",0),
+  Q(3,"点の並びから曲線と判断したとき、線の引き方として正しいものは?",["なるべく多くの点の近くを通る、なめらかな曲線を引く"],["点を直線でつないだ折れ線を引く","すべての点を必ず通る折れ線を引く","点を無視して直線を引く"],"なめらかな曲線を引く。折れ線にしてはいけない。",0),
+  Q(3,"直線と判断してグラフに線を引くとき、考えることは?",["原点を通るかどうか","原点を通るか"],["グラフの色","紙の大きさ","点の数だけ"],"原点を通るかどうかも考えて線を引く。"),
+  Q(3,"1個20gのおもりを3個つるしたとき、ばねを引く力の大きさは?(100g=1N)",["0.6N","0.6"],["6N","0.06N","60N"],"20g×3=60g → 0.6N。"),
+  Q(3,"実験5の例で、2種類のばねを使うのはなぜ?",["種類のちがうばねでも、同じ関係が成り立つかを調べるため"],["ばねを長持ちさせるため","おもりの数を減らすため","ばねの重さを比べるため"],"他のばねでも同じ関係が成り立つか確かめるため。",0),
+
+  /* 4 フックの法則と計算 */
+  Q(4,"ばねののびが、ばねを引く力の大きさに比例するという法則を何という?",["フックの法則","フック"],["作用反作用の法則","反射の法則","慣性の法則"],"フックの法則。"),
+  Q(4,"力の大きさとばねののびの関係をグラフにすると、どんな形になる?",["原点を通る直線"],["原点を通らない直線","右上がりの曲線","水平な直線"],"比例するので、原点を通る直線になる。",0),
+  Q(4,"ばねを引く力を2倍にすると、ばねののびはどうなる?",["2倍になる","2倍"],["半分になる","4倍になる","変わらない"],"のびは力に比例するので、2倍になる。"),
+  Q(4,"同じ力に対して、ばねAのほうがばねBよりも、のびが大きい。正しい説明は?",["どちらのばねも、フックの法則にしたがっている"],["ばねAだけがフックの法則にしたがっている","ばねBだけがフックの法則にしたがっている","どちらもフックの法則にしたがっていない"],"のびの大きさはちがっても、どちらも比例している。",0),
+  Q(4,"ばねのグラフで、傾きが大きいばねは、同じ力でのびが…",["大きい","のびやすい"],["小さい","同じ","0"],"傾きが大きいほど、同じ力に対するのびが大きい。"),
+  Q(4,"フックの法則を利用すると、ばねを使って何を測定できる?",["力の大きさ"],["時間","温度","音の大きさ"],"のびから力の大きさがわかる。ばねばかりの原理。"),
+  Q(4,"あるばねに0.6Nの力を加えると6cmのびる(のびは力に比例)。5cmのびたとき、ばねに加えた力は?",["0.5N","0.5"],["5N","0.05N","1.2N"],"1Nあたり10cm。5÷10=0.5N。"),
+  Q(4,"0.6Nで6cmのびるばねに、35gのおもりをつるすと、のびは何cm?(100g=1N)",["3.5cm","3.5"],["35cm","0.35cm","5.8cm"],"35gは0.35N。0.35×10=3.5cm。"),
+  Q(4,"0.6Nで6cmのびるばねに、15gのおもりをつるすと、のびは何cm?(100g=1N)",["1.5cm","1.5"],["15cm","0.15cm","2.5cm"],"15gは0.15N。0.15×10=1.5cm。"),
+  Q(4,"0.6Nで6cmのびるばねが、3.2cmのびているとき、ばねに加わる力の大きさは?",["0.32N","0.32"],["3.2N","32N","0.032N"],"3.2÷10=0.32N。"),
+  Q(4,"1個50gのおもりを1個つるすとのびが2cmのばねに、おもりを4個つるすと、のびは?(100g=1N)",["8cm","8"],["4cm","2cm","16cm"],"4個で200g=2N。1個0.5Nで2cmなので、2Nでは8cm。"),
+  Q(4,"60gのおもりをつるすと3cmのびるばねに、100gのおもりをつるすと、のびは?(100g=1N)",["5cm","5"],["6cm","1.8cm","18cm"],"60gで3cm → 1gで0.05cm。100gでは5cm。"),
+  Q(4,"0.1Nの力で0.6cmのびるばねを2.4cmのばすのに必要な力は?",["0.4N","0.4"],["0.24N","2.4N","4N"],"2.4÷0.6=4倍。0.1N×4=0.4N。"),
+  Q(4,"20gのおもりをつるしたとき、ばねを引く力の大きさは?(100g=1N)",["0.2N","0.2"],["2N","0.02N","20N"],"20÷100=0.2N。"),
+  Q(4,"ばねにおもりを1個つるすと5cm、2個で7cm、3個で9cm、…と、1個ふえるごとに2cmずつ長くなった。おもりをつるさないときのばねの長さは?",["3cm","3"],["5cm","2cm","1cm"],"1個で5cm、2cmずつ長くなるので、0個は5−2=3cm。",0),
+  Q(4,"上の問題(おもり1個で5cm、1個ふえるごとに2cmずつ長くなる)で、おもりを7個つるしたときのばねの長さは?(のびきらないものとする)",["17cm","17"],["14cm","15cm","19cm"],"0個が3cm。7個で2×7=14cmのびるので、3+14=17cm。",0),
+  Q(4,"ばねAは0.6Nで6cm、ばねBは0.6Nで12cmのびる。ばねBに0.2Nの力を加えると、のびは?",["4cm","4"],["2cm","6cm","1.2cm"],"ばねBは1Nで20cm。0.2×20=4cm。"),
+  Q(4,"ばねAは0.6Nで6cm、ばねBは0.6Nで12cmのびる。ばねAを3cmのばすのに必要な力は?",["0.3N","0.3"],["0.15N","0.6N","3N"],"ばねAは1Nで10cm。3÷10=0.3N。"),
+  Q(4,"ばねAは0.6Nで6cm、ばねBは0.6Nで12cmのびる。ばねBを3cmのばすのに必要な力は?",["0.15N","0.15"],["0.3N","1.5N","0.015N"],"ばねBは1Nで20cm。3÷20=0.15N。"),
+
+  /* 5 質量と重さ */
+  Q(5,"「物体にはたらく重力の大きさ」を何という?",["重さ","おもさ"],["質量","体積","密度"],"重さは物体にはたらく重力の大きさ。単位はN。"),
+  Q(5,"場所が変わっても変化しない、物質そのものの量を何という?",["質量","しつりょう"],["重さ","重力","力"],"質量。単位はグラムやキログラム。"),
+  Q(5,"質量の単位は?",["グラム(g)やキログラム(kg)","gやkg","g、kg","グラム","キログラム","g","kg"],["ニュートン(N)","パスカル(Pa)","ヘルツ(Hz)"],"質量の単位はg、kg。重さ(力)の単位はN。",0),
+  Q(5,"場所によって変化するのは、質量と重さのどちら?",["重さ","おもさ"],["質量","どちらも変化しない","どちらも変化する"],"重力の大きさは場所によって変わるので、重さが変化する。"),
+  Q(5,"場所が変わっても変化しないのは、質量と重さのどちら?",["質量","しつりょう"],["重さ","どちらも変化する","どちらも変化しない"],"質量は物質そのものの量なので変化しない。"),
+  Q(5,"月の重力は、地球の約何分の1?",["約6分の1","6分の1","1/6"],["約2分の1","約3分の1","約10分の1"],"月の重力は地球の約6分の1。"),
+  Q(5,"地球上で600gの分銅の重さは?(100g=1N)",["6N","6"],["600N","60N","0.6N"],"600÷100=6N。"),
+  Q(5,"月面で、地球上で600g(重さ6N)の分銅の重さをばねばかりではかると?",["1N","1"],["6N","600N","0.1N"],"6Nの約6分の1で、1N。"),
+  Q(5,"月面で、地球上で600gの分銅の質量は?",["600g","600"],["100g","6g","3600g"],"質量は場所が変わっても変化しないので、600gのまま。"),
+  Q(5,"上皿てんびんで直接はかれるものは?",["質量","しつりょう"],["重さ","重力","力の大きさ"],"上皿てんびんは、質量をはかる道具。"),
+  Q(5,"ばねばかりではかれるものは?",["重さ(重力の大きさ)","重さ","重力の大きさ"],["質量","体積","密度"],"ばねばかりは、物体にはたらく重力の大きさ(重さ)をはかる。"),
+  Q(5,"月面でも上皿てんびんで質量がはかれるのは、なぜ?",["つり合いが重力の大きさに影響されないから"],["月には重力がないから","てんびんが軽くなるから","分銅が重くなるから"],"両側の皿にはたらく重力が同じように変わるので、つり合いは変わらない。",0),
+  Q(5,"月面で、地球上で重さ12Nの物体を、ばねばかりではかると、およそ何N?",["2N","2"],["72N","12N","6N"],"12Nの約6分の1で、2N。"),
+  Q(5,"地球上で質量が60kgの人の重さは約何N?(100g=1N)",["600N","600"],["60N","6000N","6N"],"60kg=60000g。60000÷100=600N。"),
+  Q(5,"地球上で質量60kgの人が月面に行ったとき、月面での重さは約何N?(地球上の重さは600N)",["100N","100"],["600N","10N","360N"],"600Nの約6分の1で、100N。"),
+  Q(5,"月面で、地球上で質量60kgの人の質量は?",["60kg","60"],["10kg","360kg","6kg"],"質量は変わらず、60kgのまま。"),
+  Q(5,"月面で宇宙飛行士が、100kg以上ある宇宙服を着て軽々動けるのはなぜ?",["月面では重さが地球上の約6分の1になるから"],["月面では質量が6分の1になるから","月面では重力が6倍になるから","宇宙服に磁石が入っているから"],"質量は変わらないが、重さ(重力の大きさ)が約6分の1になる。",0),
+  Q(5,"月面で、物体の質量はどうなる?",["変わらない","地球上と同じ"],["約6分の1になる","約6倍になる","0になる"],"月面でも質量は変わらない。"),
+  Q(5,"重さと質量について、中学校ではどうする?",["区別して使う","区別する"],["どちらも同じ意味で使う","重さだけを使う","質量は使わない"],"小学校では区別せずに「重さ」と言っていたが、中学校では区別して使う。",0),
+  Q(5,"物体にはたらく重力の大きさ(重さ)は、その物体の質量に対してどんな関係?",["比例","比例する"],["反比例","変化しない","二乗に比例"],"質量が2倍になれば重さも2倍。"),
+
+  /* 6 力の表し方(矢印) */
+  Q(6,"力の三要素は?",["力の大きさ、力の向き、作用点","力の大きさ・力の向き・作用点"],["力の大きさ、重さ、質量","力の向き、作用点、摩擦","作用点、速さ、時間"],"力の大きさ・力の向き・作用点を力の三要素という。",0),
+  Q(6,"力がはたらく点を何という?",["作用点","さようてん"],["作用線","支点","力点"],"力がはたらく点が作用点。"),
+  Q(6,"作用点を通り、力の向きに引いた直線を何という?",["作用線","さようせん"],["作用点","矢印","垂線"],"作用線。2力がつり合う条件にも出てくる。"),
+  Q(6,"力を矢印で表すとき、矢印の向きは何を表す?",["力がはたらいている向き","力の向き"],["物体が動いた距離","力の大きさ","物体の質量"],"矢印は、作用点から力がはたらいている向きにかく。"),
+  Q(6,"力を矢印で表すとき、矢印の長さは何に比例させる?",["力の大きさ"],["力の向き","作用点の位置","物体の大きさ"],"矢印の長さは力の大きさに比例させる。"),
+  Q(6,"矢印をかくとき、作用点はどんな印ではっきり示す?",["「・」","・","点","黒丸"],["「×」","「△」","「☆」"],"作用点は「・」ではっきり示す。"),
+  Q(6,"1Nの力を1cmの矢印で表すとき、3Nの力を表す矢印の長さは?",["3cm","3"],["1cm","6cm","30cm"],"矢印の長さは力に比例する。3N → 3cm。"),
+  Q(6,"1Nの力を1cmの矢印で表すとき、0.5Nの力を表す矢印の長さは?",["0.5cm","0.5"],["5cm","0.05cm","1cm"],"0.5N → 0.5cm。"),
+  Q(6,"1Nの力を2cmの矢印で表すとき、0.5Nの力を表す矢印の長さは?",["1cm","1"],["0.5cm","0.25cm","2cm"],"1N=2cmなので、0.5Nは1cm。"),
+  Q(6,"1Nの力を1cmの矢印で表すとき、150gの鉄球にはたらく重力の矢印の長さは?(100g=1N)",["1.5cm","1.5"],["15cm","0.15cm","150cm"],"150gは1.5N。矢印は1.5cm。"),
+  Q(6,"1Nを1cmで表すとき、400gのおもりにはたらく重力の矢印の長さと向きは?(100g=1N)",["4cmで下向き","4cm、下向き","4cmで鉛直下向き"],["4cmで上向き","0.4cmで下向き","40cmで下向き"],"400gは4N。重力は下向きで、長さは4cm。",0),
+  Q(6,"100Nの力を1cmの矢印で表すとき、80Nの力の矢印の長さは?",["0.8cm","0.8"],["8cm","80cm","1.25cm"],"80÷100=0.8cm。"),
+  Q(6,"100Nの力を1cmの矢印で表すとき、200Nの力の矢印の長さは?",["2cm","2"],["20cm","0.2cm","200cm"],"200÷100=2cm。"),
+  Q(6,"1Nを1cmで表すとき、長さ4cmの矢印が表す力の大きさは?",["4N","4"],["0.4N","40N","1N"],"1cm=1Nなので、4cmは4N。"),
+  Q(6,"重力の作用点は、物体のどこにかく?",["物体の中心","中心"],["物体の上端","物体の下の面","物体の外側"],"重力は物体の各部分にはたらくので、中心を作用点として1本の矢印でかく。"),
+  Q(6,"手のひらで物体を押す力のように、面全体からはたらく力は、どこを作用点としてかく?",["接する面の中心","面の中心"],["面のいちばん端","面の下の角","面から離れた点"],"接する面の中心を作用点とする。"),
+  Q(6,"一直線上にある力の矢印が重なってしまうときは、どうかく?",["矢印を少しずらしてかく","少しずらす"],["片方の矢印をかかない","矢印を2本とも消す","長さを2倍にする"],"わかりやすいように、矢印を少しずらしてかく。"),
+  Q(6,"1つの力は、必ずどの間ではたらく?",["2つの物体の間","2つの物体"],["1つの物体の中","3つの物体の間","物体と空気の間だけ"],"力は、力を加える物体と受ける物体の2つの間ではたらく。"),
+  Q(6,"ばねにつるしたおもりを、ばねが上向きに引く力を何という?",["弾性力","弾性の力"],["重力","磁力","摩擦力"],"ばねがもとにもどろうとして、おもりを上向きに引く弾性力。"),
+  Q(6,"ばねにつるしたおもりにはたらく重力は、何が何をどうする力?",["地球がおもりを下向きに引く力","地球がおもりを引く力"],["おもりが地球を引く力","ばねがおもりを引く力","手がおもりを引く力"],"地球がおもりを引く力が重力。作用点はおもりの中心。",0),
+  Q(6,"手でばねばかりを引き、糸でつないだ本を動かしている。本にはたらく力として正しいのは?",["糸が本を引く力"],["手が本を引く力","ばねばかりが手を引く力","本が糸を引く力"],"本を引いているのは糸なので、「糸が本を引く力」。",0),
+  Q(6,"力の矢印をかく手順の、最初にすることは?",["どの物体にはたらく力を考えるか、はっきり決める"],["矢印の長さを決める","力の大きさをはかる","矢印の色を決める"],"①どの物体にはたらく力かを決める → ②力と作用点を見つける → ③向き → ④長さ。",0),
+
+  /* 7 2力のつり合い */
+  Q(7,"1つの物体に2つ以上の力がはたらいていて、その物体が静止しているとき、物体にはたらく力は?",["つり合っている","つりあっている","つり合い"],["つり合っていない","重力だけがはたらいている","はたらいていない"],"静止しているとき、力はつり合っている。"),
+  Q(7,"2力がつり合うための条件として、正しい組み合わせは?",["大きさが等しい・向きが反対・一直線上にある"],["大きさが等しい・向きが同じ・一直線上にある","大きさがちがう・向きが反対・一直線上にある","大きさが等しい・向きが反対・平行だが一直線上にない"],"3つの条件をすべて満たすとき、2力はつり合う。",0),
+  Q(7,"つり合っている2力の大きさは?",["等しい","同じ"],["一方が大きい","一方が0","2力の合計が1N"],"大きさが等しい。"),
+  Q(7,"つり合っている2力の向きは?",["反対","反対向き","逆"],["同じ","直角","どちらでもよい"],"向きが反対である。"),
+  Q(7,"2力がつり合う条件の「作用線が一致する」とは、どういうこと?",["2力が一直線上にある","一直線上にある"],["2力の大きさが等しい","2力の向きが同じ","2力の作用点が同じ"],"作用線が一致 = 2力が一直線上にある。"),
+  Q(7,"2力がつり合う3つの条件のうち、1つでも欠けたとき、物体はどうなる?",["つり合わず、物体は動く","物体が動く","動く"],["つり合いが保たれる","重力が0になる","物体は必ず静止する"],"どれか1つでも欠けるとつり合わず、物体は動く。",0),
+  Q(7,"つり合っている2力のうち、一方が3Nのとき、もう一方の力の大きさと向きは?",["3Nで、向きは反対","3N、向きは反対"],["3Nで、向きは同じ","6Nで、向きは反対","0N"],"大きさが等しく、向きが反対。",0),
+  Q(7,"実験6の目的は?",["物体にはたらく2力がつり合うための条件を見つけること","2力がつり合うための条件を見つける"],["フックの法則を確かめること","質量をはかること","摩擦力を大きくすること"],"厚紙を2本の糸で引いて、つり合う条件を調べる。",0),
+  Q(7,"実験6で、厚紙が動かなくなったとき、ばねばかりの値から記録するのは?",["力の大きさ"],["質量","温度","時間"],"ばねばかりが示す力の大きさと、力の向き(作用点の位置)を記録する。"),
+  Q(7,"ばねばかりを水平にして使うとき、使う前にしておくことは?",["正しい値を示すように調整しておく"],["おもりを増やしておく","ばねをのばしておく","何もしなくてよい"],"水平にして使うと実際より小さい値を示すことがあるので、調整する(水平補正)。",0),
+  Q(7,"実験6で、動かない厚紙を手で少し回すと、手をはなしたとき厚紙が動いた。2力のどの条件が欠けたため?",["2力が一直線上にあること","2力が一直線上にある"],["2力の大きさが等しいこと","2力の向きが反対であること","2力の向きが同じであること"],"回すと2力が一直線上にならなくなり、つり合わなくなる。",0),
+  Q(7,"図70で、子どもと力士が輪を引き合い、輪が静止している。2人がつなを引く力の関係は?",["大きさが等しく、向きが反対で、一直線上にある"],["力士の力のほうが大きい","子どもの力のほうが大きい","どちらも力を加えていない"],"静止している → 2力がつり合っている。",0),
+  Q(7,"つな引きで、大きな力を加えているのに、つなの位置がほとんど動かないのはなぜ?",["力がつり合っているから","2力がつり合っているから"],["力がはたらいていないから","重力が0になるから","摩擦力が0になるから"],"2つの力がつり合うと、物体は動かない。"),
+  Q(7,"天井から糸で200gの物体をつるして静止している。重力とつり合っている力は、何が何をどうする力?",["糸が物体を上向きに引く力","糸が物体を引く力"],["物体が糸を引く力","物体が天井を押す力","地球が物体を引く力"],"重力と、糸が物体を引く力(弾性力)がつり合っている。",0),
+  Q(7,"天井から糸で200gの物体をつるして静止している。糸が物体を引く力の大きさは?(100g=1N)",["2N","2"],["200N","20N","0.2N"],"重力は2N。つり合う力も2N。"),
+
+  /* 8 摩擦力と垂直抗力 */
+  Q(8,"物体が面を押すとき、面から物体に対して垂直に、同じ大きさではたらく力は?",["垂直抗力","すいちょくこうりょく"],["摩擦力","弾性力","重力"],"垂直抗力。"),
+  Q(8,"物体どうしがふれ合う面で、物体が動こうとする向きと反対向きにはたらく力は?",["摩擦力","まさつりょく"],["垂直抗力","重力","磁力"],"摩擦力。"),
+  Q(8,"机の上で静止している本にはたらく重力とつり合う力は?",["垂直抗力"],["摩擦力","磁力","電気力"],"机が本を垂直に押し返す垂直抗力。"),
+  Q(8,"垂直抗力は、面に対してどんな向きにはたらく?",["面に垂直な向き","垂直","面に垂直"],["面に平行な向き","重力と同じ向き","物体が動く向き"],"面に垂直で、物体を押し返す向き。"),
+  Q(8,"重さ3Nの本が水平な机の上で静止している。本にはたらく垂直抗力の大きさは?",["3N","3"],["0N","6N","30N"],"重力とつり合うので、大きさは等しく3N。"),
+  Q(8,"500gの物体が水平な机の上で静止している。物体にはたらく垂直抗力の大きさは?(100g=1N)",["5N","5"],["500N","50N","0.5N"],"重力は5N。つり合う垂直抗力も5N。"),
+  Q(8,"机の上の本を指で右向きに押したが、動かない。このとき、押す力とつり合う力は?",["摩擦力"],["垂直抗力","重力","弾性力"],"本の動きをさまたげる、左向きの摩擦力がはたらいている。"),
+  Q(8,"机の上の本を右向きに押したが動かないとき、摩擦力の向きは?",["左向き","押す向きと反対向き","反対向き"],["右向き","上向き","下向き"],"摩擦力は、動こうとする向きと反対向き。"),
+  Q(8,"水平な机の上に置いた300gの筆箱にばねばかりをつけ、水平に引いたら動かず、ばねばかりは2.5Nを示した。筆箱にはたらく摩擦力の大きさは?",["2.5N","2.5"],["3N","0.25N","300N"],"動かないので、引く力2.5Nと摩擦力はつり合っている。"),
+  Q(8,"物体を4Nの力で水平に押したが動かない。物体にはたらく摩擦力の大きさは?",["4N","4"],["0N","8N","1N"],"動かないので、摩擦力は押す力と同じ4N。"),
+  Q(8,"図75のように、本だなの本を指で押しても動かない。指に押される力とつり合う力は?(たな板はなめらか)",["本だなの背板から受ける垂直抗力","背板から受ける垂直抗力","垂直抗力"],["たな板から受ける摩擦力","本にはたらく重力","指が本を押す力"],"背板から受ける垂直抗力。たな板はなめらかなので、摩擦力ははたらかない。",0),
+  Q(8,"物体の表面がなめらかでなく、摩擦力が生じるような状態を、「何がある」という?",["摩擦","摩擦がある"],["弾性","重力","磁力"],"「摩擦がある」と表現する。"),
+  Q(8,"垂直抗力や摩擦力は、物体どうしがどんなときにはたらく力?",["ふれ合っているとき","ふれ合う面ではたらく"],["離れているとき","真空中だけ","磁石があるとき"],"垂直抗力や摩擦力は、ふれ合っている物体の間ではたらく。",0),
+
+  /* 9 探Qクラブ:靴の摩擦力 */
+  Q(9,"ミゲルさんたちが立てた仮説1は?",["同じ靴でも、地面や床の種類によって摩擦力の大きさが変化するのではないか"],["靴の裏の接する面積が大きいほど、摩擦力が大きいのではないか","靴をはく人の質量が大きいほど、摩擦力が大きいのではないか","同じ地面でも、靴の色で摩擦力が変わるのではないか"],"仮説1は、地面や床の種類による変化。",0),
+  Q(9,"仮説2は?",["靴の裏の接する面積が大きいほど、摩擦力が大きいのではないか"],["同じ靴でも地面の種類で摩擦力が変化するのではないか","靴をはく人の質量が大きいほど、摩擦力が大きいのではないか","靴のひもの長さで摩擦力が変わるのではないか"],"仮説2は、靴の裏の面積。",0),
+  Q(9,"仮説1を確かめるために、変える条件は?",["地面や床の種類"],["靴の裏の面積","靴の中に入れる水の量","ばねばかりの種類"],"調べたい条件(地面や床の種類)だけを変える。"),
+  Q(9,"仮説1を確かめる実験で、同じにしておく条件は?",["同じ靴と、靴の中の水の量(質量)","同じ靴"],["地面や床の種類","測定する日だけ","ばねばかりを引く向きだけ"],"調べる条件以外はそろえる。",0),
+  Q(9,"仮説3を確かめる実験で、変える条件は?",["靴にかかる質量(靴をはく人の質量)","質量"],["地面の種類","靴の色","ばねばかりの種類"],"仮説3は、靴をはく人の質量が関係するかを調べる。",0),
+  Q(9,"ある条件の影響を調べるとき、条件の変え方として正しいのは?",["調べたい条件だけを変え、ほかの条件は同じにする"],["すべての条件を同時に変える","毎回ちがう靴を使う","条件は変えない"],"1つの条件だけを変えると、その影響がわかる。",0),
+  Q(9,"靴の実験で、ばねばかりの値を読み取るのはどの瞬間?",["靴が動き出す瞬間","靴がすべて動き出す瞬間"],["靴が止まった瞬間","引き始める前","動いている間ずっと"],"靴がすべり出す瞬間の力の大きさを測る。"),
+  Q(9,"靴の実験で、5回測定して平均をとるのはなぜ?",["誤差を小さくするため"],["摩擦力を大きくするため","靴を丈夫にするため","仮説をかえるため"],"くり返し測定して平均をとると、誤差を小さくできる。"),
+  Q(9,"床にものさしを置いたりテープをはったりする理由は?",["靴が動いた瞬間がわかりやすくなるから"],["床を傷つけないため","摩擦力を大きくするため","靴を固定するため"],"目印があると、動いた瞬間がわかりやすい。",0),
+  Q(9,"靴の実験の結果で、摩擦力がもっとも大きかった地面や床は?",["アスファルト"],["グラウンドの土","教室の床","3つとも同じ"],"アスファルトが8.8Nで最大。"),
+  Q(9,"靴の実験の結果で、摩擦力がもっとも小さく、すべりやすかった地面や床は?",["グラウンドの土","土"],["アスファルト","教室の床","3つとも同じ"],"グラウンドの土が4.9Nで最小。"),
+  Q(9,"靴の実験の結果(教室の床6.0N、グラウンドの土4.9N、アスファルト8.8N)から、仮説1は確かめられたといえる?",["確かめられた(地面や床の種類によって、力の大きさがちがった)","確かめられた"],["確かめられなかった","どちらともいえない","仮説3が確かめられた"],"同じ靴でも地面や床の種類で大きさがちがったので、仮説1は確かめられた。",0)
+];
+QS.forEach(function(q,i){q.id=i});
+
+/* ---- 保存 ---- */
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var misses=new Set(load(STORE_KEY)||[]);
+
+/* ---- ヘルパー ---- */
+function secOf(id){return SECTIONS.filter(function(s){return s.id===id})[0]}
+/* 数字の小数点(.)は残す。0.5 と 5 をまちがえないため */
+function norm(s){return String(s).normalize("NFKC").replace(/[\s・･·「」『』()（）\[\]、。,]/g,"").toLowerCase()}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function chip(s){return '<span class="sec-chip" style="--h:'+s.h+'"><b>'+s.id+'</b>'+s.name+'</span>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---- まとめ ---- */
+var PATTERNS=[
+  ["ばねの実験:表 → グラフ → 比例の計算","「35gのおもりでのびは何cm?」「3.2cmのびたとき力は何N?」(4章・3章)"],
+  ["力の矢印の作図","作用点・向き・長さ。1N=1cmや100N=1cmで長さを求める(6章)"],
+  ["つり合いと、つり合う力の大きさ","静止している物体の重力・垂直抗力・摩擦力。「300gだから3N」とまちがえない(7・8章)"],
+  ["質量と重さのちがい","月面で変わるもの・変わらないもの、上皿てんびんとばねばかり(5章)"],
+  ["力の名前と「何が何をどうする力」","弾性力・重力・磁力・電気力など(1・6章)"],
+  ["実験の方法・グラフのかき方・理由の説明","誤差、点の結び方、条件をそろえること(3・9章)"]
+];
+function renderSummary(){
+  var pat='<article class="card"><div class="sec-head"><span class="sec-no" style="--h:225;background:var(--accent)">★</span><div><h3>テストによく出る問題のパターン</h3><p class="ref">公開されている同じ範囲の練習問題から整理したもの</p></div></div>'
+    +'<ol class="pat">'+PATTERNS.map(function(p,i){return '<li><b class="no">'+(i+1)+'</b><span>'+p[0]+'<small>'+p[1]+'</small></span></li>'}).join("")+'</ol>'
+    +'<p class="note">計算問題は「gをNになおす」ことを最初に忘れずに。作図と説明は、「考える問題」で練習しよう。</p></article>';
+  $("#summary-list").innerHTML=pat+SECTIONS.map(function(s){
+    var terms=TERMS[s.id].map(function(p){return '<li><span class="n">'+p[0]+'</span><span class="v">'+p[1]+'</span></li>'}).join("");
+    var pts=POINTS[s.id].map(function(p){return '<li>'+p+'</li>'}).join("");
+    return '<article class="card sec" style="--h:'+s.h+'" id="sec'+s.id+'">'
+      +'<div class="sec-head"><span class="sec-no">'+s.id+'</span><div><h3>'+s.name+'</h3><p class="ref">'+s.ref+'</p></div></div>'
+      +'<h4>重要語句</h4><ul class="terms">'+terms+'</ul>'
+      +'<h4>ポイント</h4><ul class="points">'+pts+'</ul>'
+      +(EXTRA[s.id]||'')
+      +'</article>';
+  }).join("");
+}
+
+/* ---- ドリル ---- */
+var sel=new Set(SECTIONS.map(function(s){return s.id}));
+var mode="choice",onlyMiss=false,run=null;
+
+function pool(){return QS.filter(function(q){return sel.has(q.s)&&(!onlyMiss||misses.has(q.id))})}
+function renderSetup(){
+  $("#pick-sec").innerHTML=SECTIONS.map(function(s){
+    var n=QS.filter(function(q){return q.s===s.id}).length;
+    return '<button type="button" class="pick" style="--h:'+s.h+'" data-s="'+s.id+'" aria-pressed="'+sel.has(s.id)+'">'+s.id+' '+s.name+'<small>'+n+'問</small></button>';
+  }).join("");
+  document.querySelectorAll("[data-mode]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-mode")===mode))});
+  var n=pool().length;
+  $("#poolcount").textContent=n+"問";
+  $("#start").disabled=n===0;
+  var m=QS.filter(function(q){return misses.has(q.id)}).length;
+  $("#miss-row").hidden=m===0;
+  $("#miss-n").textContent=m;
+  $("#only-miss").checked=onlyMiss;
+}
+
+function startRun(list){
+  run={list:shuffle(list),i:0,score:0,wrong:[],answered:false};
+  $("#setup").hidden=true;
+  $("#play").hidden=false;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q=run.list[run.i],s=secOf(q.s);
+  var useType=mode==="type"&&q.t!==0;
+  var pct=Math.round(run.i/run.list.length*100);
+  var body;
+  if(useType){
+    body='<form class="typed" id="tform" autocomplete="off"><input id="ans" type="text" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="ここに答えを書く" aria-label="答え"><button class="btn" type="submit">こたえる</button></form>';
+  }else{
+    var opts=shuffle([q.a[0]].concat(q.c));
+    body='<div class="choices">'+opts.map(function(o,k){return '<button type="button" class="choice" data-v="'+esc(o)+'"><span class="mk">'+"①②③④"[k]+'</span><span>'+esc(o)+'</span></button>'}).join("")+'</div>';
+  }
+  $("#play").innerHTML='<div class="row"><button type="button" class="link" id="back-to-setup">← 中断して設定にもどる</button></div>'
+    +'<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="bar" style="width:'+pct+'%"></div></div>'
+    +'<div class="qmeta">'+chip(s)+'<span class="count">'+(run.i+1)+' / '+run.list.length+'</span></div>'
+    +'<p class="qtext">'+esc(q.q)+'</p>'+body+'<div id="fb" aria-live="polite"></div>';
+  run.answered=false;
+  $("#play").scrollIntoView({block:"start"});
+  if(useType){var inp=$("#ans");if(inp)inp.focus({preventScroll:true})}
+}
+
+function judge(value){
+  var q=run.list[run.i];
+  var ok=q.a.some(function(a){return norm(a)===norm(value)});
+  run.answered=true;
+  if(ok){run.score++;misses.delete(q.id)}else{run.wrong.push({q:q,given:value});misses.add(q.id)}
+  save(STORE_KEY,Array.from(misses));
+  var last=run.i===run.list.length-1;
+  var fb='<div class="fb '+(ok?"ok":"ng")+'"><strong>'+(ok?"せいかい!":"ざんねん")+'</strong>'
+    +(ok?'':'<div>答え: <b>'+esc(q.a[0])+'</b></div>')
+    +'<div class="ex">'+esc(q.e)+'</div></div>'
+    +'<div class="next"><button type="button" class="btn" id="next">'+(last?"けっかを見る":"つぎへ")+'</button></div>';
+  $("#fb").innerHTML=fb;
+  document.querySelectorAll(".choice").forEach(function(b){
+    b.disabled=true;
+    var v=b.getAttribute("data-v");
+    if(v===q.a[0])b.classList.add("right");
+    else if(v===value)b.classList.add("wrongpick");
+  });
+  var inp=$("#ans");if(inp){inp.disabled=true;var sb=document.querySelector("#tform .btn");if(sb)sb.disabled=true}
+  $("#next").focus({preventScroll:true});
+}
+
+function renderResult(){
+  var n=run.list.length,pct=Math.round(run.score/n*100);
+  var msg=pct>=90?"かんぺき! この調子でテストにのぞもう。":pct>=70?"あと少し。まちがえた問題を見直そう。":"くりかえせば必ず伸びるよ。まちがえた問題からやり直そう。";
+  var rev=run.wrong.map(function(w){
+    return '<li><b>'+esc(w.q.q)+'</b><br>答え: <b>'+esc(w.q.a[0])+'</b></li>';
+  }).join("");
+  $("#play").innerHTML='<h2>けっか</h2><p class="score">'+run.score+'<small> / '+n+' 問('+pct+'%)</small></p><p class="sub">'+msg+'</p>'
+    +(rev?'<h3 class="lab">まちがえた問題</h3><ul class="review">'+rev+'</ul>':'')
+    +'<div class="actions">'
+    +(run.wrong.length?'<button type="button" class="btn" id="retry">まちがえた問題だけやり直す</button>':'')
+    +'<button type="button" class="btn ghost" id="again">はじめにもどる</button></div>';
+  $("#play").scrollIntoView({block:"start"});
+}
+
+/* ---- イベント ---- */
+$("#setup").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.hasAttribute("data-s")){
+    var id=+b.getAttribute("data-s");
+    if(sel.has(id)){sel.delete(id)}else{sel.add(id)}
+    renderSetup();
+  }else if(b.hasAttribute("data-mode")){
+    mode=b.getAttribute("data-mode");renderSetup();
+  }else if(b.id==="sel-all"){
+    sel=new Set(SECTIONS.map(function(s){return s.id}));renderSetup();
+  }else if(b.id==="start"){
+    startRun(pool());
+  }
+});
+$("#only-miss").addEventListener("change",function(e){onlyMiss=e.target.checked;renderSetup()});
+
+$("#play").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.classList.contains("choice")&&run&&!run.answered){judge(b.getAttribute("data-v"))}
+  else if(b.id==="next"){
+    if(run.i===run.list.length-1){renderResult()}else{run.i++;renderQuestion()}
+  }else if(b.id==="retry"){
+    startRun(run.wrong.map(function(w){return w.q}));
+  }else if(b.id==="back-to-setup"){
+    run=null;
+    $("#play").hidden=true;$("#setup").hidden=false;renderSetup();
+    $("#setup").scrollIntoView({block:"start"});
+  }else if(b.id==="again"){
+    $("#play").hidden=true;$("#setup").hidden=false;renderSetup();
+    $("#setup").scrollIntoView({block:"start"});
+  }
+});
+$("#play").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!run||run.answered)return;
+  var v=$("#ans").value;
+  if(!v.trim())return;
+  judge(v);
+});
+document.addEventListener("keydown",function(e){
+  if(!run||run.answered||$("#play").hidden)return;
+  if(e.target&&e.target.tagName==="INPUT")return;
+  var k="1234".indexOf(e.key);
+  if(k<0)return;
+  var c=document.querySelectorAll(".choice")[k];
+  if(c)c.click();
+});
+
+/* ---- 考える問題 ---- */
+var THINK=[
+  {tag:"作図",h:225,q:"150gの鉄球にはたらく重力を、力の矢印でかこう。ただし、100gの物体にはたらく重力を1N、1Nを1cm(図の1マス)とする。",
+   fq:function(){return figBall(false)},fa:function(){return figBall(true)},
+   hint:"150gは何N? 作用点は物体のどこ? 重力は何向き?",
+   ex:"150gの重力は1.5N。作用点は球の中心にとり、そこから真下に、1.5cm(1.5マス)の矢印をかく。",
+   kw:["1.5N","作用点は中心","下向き","1.5cm"]},
+  {tag:"作図",h:225,q:"水平な机の上で静止している本(重さ3N)にはたらく、重力と垂直抗力を矢印でかこう。1N=1cm(図の1マス)とする。",
+   fq:function(){return figBook(false)},fa:function(){return figBook(true)},
+   hint:"重力の作用点は本の中心、垂直抗力の作用点は本と机が接する面の中心。2つの力の大きさの関係は?",
+   ex:"重力は、本の中心から真下に3cm。垂直抗力は、本と机の接する面の中心から真上に3cm。2つの力はつり合っているので、大きさが等しい。矢印が重なるので、少しずらしてかく。",
+   kw:["作用点","重力は下向き","垂直抗力は上向き","大きさが等しい","つり合い"]},
+  {tag:"作図",h:225,q:"磁石Bの上に、磁石Aが浮いて静止している。磁石Aにはたらく力を2つ、矢印でかこう。それぞれ「何が何をどうする力」かも説明しよう。",
+   fq:function(){return figMagnet(false)},fa:function(){return figMagnet(true)},
+   hint:"磁石Aは浮いたまま静止している。静止しているなら、力はどうなっている?",
+   ex:"重力:地球が磁石Aを下向きに引く力。磁力:磁石Bが磁石Aを上向きに押す力。磁石Aは静止しているので、2力はつり合っている。矢印の長さは同じにする。",
+   kw:["重力","磁力","つり合い","大きさが等しい","向きが反対"]},
+  {tag:"グラフ",h:35,q:"ばねに20gのおもりを1個ずつふやしてつるし、のびをはかった。表をグラフに表して、力の大きさとばねののびの関係を説明しよう。さらに、70gのおもりをつるしたときののびを求めよう。(100g=1N)\n\n力[N]:0.2/0.4/0.6/0.8/1.0 → のび[cm]:2.1/3.9/6.2/7.9/10.1",
+   fq:function(){return figGraph(false)},fa:function(){return figGraph(true)},
+   hint:"まず点を・でかく。点のならびを見て、直線か曲線か決める。70gは何N? グラフから読み取ろう。",
+   ex:"点を・ではっきりかき、原点を通る直線を、点の上下が同じくらい散らばるように引く(折れ線でつながない)。力の大きさとばねののびは比例し、フックの法則が成り立つ。70gは0.7Nで、グラフから約7cm。",
+   kw:["原点を通る直線","比例","フックの法則","折れ線にしない","0.7N","約7cm"]},
+  {tag:"実験5",h:12,q:"実験5の結果のグラフで、点を折れ線で結ばずに、直線(または曲線)を引くのはなぜか。",
+   hint:"測定値には何がふくまれている?",
+   ex:"測定値には誤差がふくまれていて、点が線上から少しずれるのは自然なことだから。誤差を考えて、点の並びから全体の傾向を表す直線(曲線)を引く。",
+   kw:["誤差","測定値","全体の傾向","直線(曲線)"]},
+  {tag:"ばね",h:35,q:"【考えてみよう】ニュートンばねばかりの目盛りが等間隔なのはなぜか。力の大きさとばねののびの関係から説明しよう。",
+   hint:"力が2倍・3倍になると、ばねののびはどうなる?",
+   ex:"力の大きさとばねののびは比例し(フックの法則)、力が2倍・3倍になるとのびも2倍・3倍になる。そのため、目盛りが等間隔になる。",
+   kw:["比例","フックの法則","2倍・3倍","等間隔"]},
+  {tag:"質量と重さ",h:95,q:"月面で、上皿てんびんではかった600gの分銅の値と、ばねばかりではかった値は、地球上とくらべてそれぞれどうなるか。理由もつけて説明しよう。",
+   hint:"月の重力は地球の約何分の1? てんびんは何をはかっている?",
+   ex:"上皿てんびんでは、質量をはかるので、月面でも600gのまま変わらない(つり合いが重力の大きさに影響されない)。ばねばかりでは重さ(重力の大きさ)をはかるので、月の重力は地球の約6分の1のため、6Nから約1Nになる。",
+   kw:["質量","重さ","変わらない","約6分の1","6Nから1N"]},
+  {tag:"つり合い",h:330,q:"2力がつり合う3つの条件を書き、「一直線上にある」条件が必要なことを、実験6の結果(厚紙を回すとどうなったか)から説明しよう。",
+   hint:"厚紙を少し回して手をはなすと、厚紙はどうなった?",
+   ex:"条件:①2力の大きさが等しい ②2力の向きが反対 ③2力が一直線上にある。2力が動かない厚紙を回すと、2力が一直線上でなくなり、手をはなすと厚紙が動いた。よって、一直線上にあることも必要。",
+   kw:["大きさが等しい","向きが反対","一直線上","厚紙が動いた"]},
+  {tag:"つり合い",h:330,q:"【対話】机の上に置いた本が静止している。重さ(重力)の大きさが2Nのとき、机から本にはたらく力の名前・向き・大きさを答え、その理由を説明しよう。",
+   hint:"本が静止しているとき、本にはたらく力はどうなっている?",
+   ex:"名前は垂直抗力、向きは上向き、大きさは2N。本は静止していて、重力(下向き2N)と垂直抗力がつり合っているので、大きさが等しく、向きが反対になる。",
+   kw:["垂直抗力","上向き","2N","静止","つり合い"]},
+  {tag:"摩擦力",h:270,q:"水平な机の上に置いた300gの筆箱にばねばかりをつけ、水平に引いたら、2.5Nを示しても動かなかった。筆箱にはたらく摩擦力の大きさと向き、その理由を説明しよう。(100g=1N)",
+   hint:"動かないとき、引く力と摩擦力はどんな関係? 300gの重力3Nは関係する?",
+   ex:"摩擦力の大きさは2.5N、向きは引く向きと反対。筆箱は動かず静止しているので、引く力2.5Nと摩擦力がつり合っているから。(重力3Nは摩擦力の大きさとは関係ない。)",
+   kw:["2.5N","反対向き","動かない","つり合い"]},
+  {tag:"摩擦力",h:270,q:"【対話】図75のように、本だなの本を指で押しても動かない。このとき、指に押される力とつり合う力は何か。また、たな板からの摩擦力ははたらくか。",
+   hint:"背板が本を押し返す力は何という力? たな板の表面は?",
+   ex:"本が背板から受ける垂直抗力。たな板の表面はなめらかで、本に摩擦力ははたらかない(本が動こうとする向きは背板側なので、摩擦力に関係しない)。",
+   kw:["背板","垂直抗力","つり合い","なめらか","摩擦力ははたらかない"]},
+  {tag:"靴の摩擦力",h:185,q:"探Qクラブの実験で、「靴の摩擦力は、地面の種類で変わる」という仮説を確かめるとき、どんな条件をそろえ、どんな工夫をすればよいか。結果から何がいえるかも書こう。(結果:教室の床6.0N、土4.9N、アスファルト8.8N)",
+   hint:"変える条件は1つだけ。測定は何回する?",
+   ex:"地面の種類だけを変え、同じ靴・同じ質量(水の量)・同じ引き方でそろえる。靴が動き出す瞬間の力を5回測り、平均をとって誤差を小さくする。結果から、同じ靴でも地面の種類で摩擦力が変わるといえ、アスファルトが最大、土が最小だった。",
+   kw:["地面の種類だけ変える","同じ靴・同じ質量","5回測定して平均","誤差","アスファルトが最大"]}
+];
+function renderThink(){
+  $("#think-list").innerHTML=THINK.map(function(t,i){
+    var kws=t.kw.map(function(k){return '<span class="kw">'+esc(k)+'</span>'}).join("");
+    var qtext=esc(t.q).replace(/\n/g,"<br>");
+    return '<article class="card think">'
+      +'<div class="th-top"><span class="sec-chip" style="--h:'+t.h+'">'+esc(t.tag)+'</span><span class="count">'+(i+1)+' / '+THINK.length+'</span></div>'
+      +'<p class="qtext">'+qtext+'</p>'
+      +(t.fq?fig(t.fq()):'')
+      +'<details class="hint-box"><summary>ヒント</summary><p>'+esc(t.hint)+'</p></details>'
+      +'<label class="lab2" for="tx'+i+'">じぶんの答え</label>'
+      +'<textarea id="tx'+i+'" rows="3" placeholder="ここに書いてみよう(作図は、ノートに書いてみよう)"></textarea>'
+      +'<button type="button" class="btn ghost reveal" data-i="'+i+'" aria-expanded="false">れいを見る</button>'
+      +'<div class="model" id="md'+i+'" hidden><h4>答えのれい</h4><p>'+esc(t.ex)+'</p>'
+      +(t.fa?fig(t.fa()):'')
+      +'<h4 style="margin-top:10px">使いたいことば</h4><div class="kws">'+kws+'</div></div>'
+      +'</article>';
+  }).join("");
+}
+$("#think-list").addEventListener("click",function(e){
+  var b=e.target.closest(".reveal");if(!b)return;
+  var m=$("#md"+b.getAttribute("data-i"));
+  var open=m.hidden;
+  m.hidden=!open;
+  b.setAttribute("aria-expanded",String(open));
+  b.textContent=open?"れいをとじる":"れいを見る";
+});
+
+/* ---- タブ ---- */
+function show(v){
+  $("#view-summary").hidden=v!=="summary";
+  $("#view-drill").hidden=v!=="drill";
+  $("#view-think").hidden=v!=="think";
+  document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-v")===v))});
+}
+document.querySelector(".tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  location.hash=b.getAttribute("data-v");
+  show(b.getAttribute("data-v"));
+});
+function curView(){var h=location.hash;return h==="#drill"?"drill":h==="#think"?"think":"summary"}
+window.addEventListener("hashchange",function(){show(curView())});
+
+renderSummary();
+renderSetup();
+renderThink();
+show(curView());
+})();
+</script>
+</body>
+</html>
