@@ -139,6 +139,28 @@ h1{font-size:30px;font-weight:900;margin-top:2px}
       </div>
     </article>
 
+    <article class="card" style="--h:20">
+      <div class="top">
+        <span class="badge" aria-hidden="true">歴</span>
+        <div>
+          <h2>社会(歴史)</h2>
+          <p class="sub">中間テスト対策 ・ 平安時代と武士のおこり</p>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">10単元</span>
+        <span class="tag">128問</span>
+        <span class="tag">考える問題12問</span>
+      </div>
+      <p class="desc">教科書P48〜63。平安京と摂関政治、国風文化、神話、東北地方と蝦夷、第2章のまとめ、中世のはじめ、武士の登場。</p>
+      <p class="miss" id="miss-r" hidden></p>
+      <div class="actions">
+        <a class="btn ghost" href="R.html">まとめ</a>
+        <a class="btn ghost" href="R.html#think">考える問題</a>
+        <a class="btn primary" href="R.html#drill">ドリル</a>
+      </div>
+    </article>
+
     <div class="card empty">
       <p>ほかの教科のドリルは、<br>できたらここにふえていきます</p>
     </div>
@@ -151,7 +173,7 @@ h1{font-size:30px;font-weight:900;margin-top:2px}
 /* 各ドリルの「にがて問題」の数を表示する。同じ場所で開いたときだけ読める。
    [保存キー, 表示する要素のid] の組を、ドリルをふやすたびに足す。 */
 (function(){
-  [["bj-misses","miss-b"],["sh0-misses","miss-s0"],["sh-misses","miss-s"]].forEach(function(p){
+  [["bj-misses","miss-b"],["sh0-misses","miss-s0"],["sh-misses","miss-s"],["r-misses","miss-r"]].forEach(function(p){
     try{
       var list=JSON.parse(localStorage.getItem(p[0])||"[]");
       var el=document.getElementById(p[1]);
