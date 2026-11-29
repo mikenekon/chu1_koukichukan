@@ -621,7 +621,8 @@ function renderQuestion(){
     var opts=shuffle([q.a[0]].concat(q.c));
     body='<div class="choices">'+opts.map(function(o,k){return '<button type="button" class="choice" data-v="'+esc(o)+'"><span class="mk">'+"①②③④"[k]+'</span><span>'+esc(o)+'</span></button>'}).join("")+'</div>';
   }
-  $("#play").innerHTML='<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="bar" style="width:'+pct+'%"></div></div>'
+  $("#play").innerHTML='<div class="row"><button type="button" class="link" id="back-to-setup">← 中断して設定にもどる</button></div>'
+    +'<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="bar" style="width:'+pct+'%"></div></div>'
     +'<div class="qmeta">'+chip(s)+'<span class="count">'+(run.i+1)+' / '+run.list.length+'</span></div>'
     +'<p class="qtext">'+esc(q.q)+'</p>'+body+'<div id="fb" aria-live="polite"></div>';
   run.answered=false;
@@ -689,6 +690,10 @@ $("#play").addEventListener("click",function(e){
     if(run.i===run.list.length-1){renderResult()}else{run.i++;renderQuestion()}
   }else if(b.id==="retry"){
     startRun(run.wrong.map(function(w){return w.q}));
+  }else if(b.id==="back-to-setup"){
+    run=null;
+    $("#play").hidden=true;$("#setup").hidden=false;renderSetup();
+    $("#setup").scrollIntoView({block:"start"});
   }else if(b.id==="again"){
     $("#play").hidden=true;$("#setup").hidden=false;renderSetup();
     $("#setup").scrollIntoView({block:"start"});
