@@ -184,6 +184,29 @@ h1{font-size:30px;font-weight:900;margin-top:2px}
       </div>
     </article>
 
+    <article class="card" style="--h:150">
+      <div class="top">
+        <span class="badge" aria-hidden="true">化</span>
+        <div>
+          <h2>理科(化学)</h2>
+          <p class="sub">中間テスト対策 ・ 質量・密度・気体</p>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">9単元</span>
+        <span class="tag">158問</span>
+        <span class="tag">考える問題12問</span>
+        <span class="tag">計算つき</span>
+      </div>
+      <p class="desc">教科書P144〜145・P155〜157。質量と重さ、密度の計算とグラフ、アンモニア、気体の性質の一覧表、集め方、発生方法と確かめ方、水素・窒素。</p>
+      <p class="miss" id="miss-c" hidden></p>
+      <div class="actions">
+        <a class="btn ghost" href="c.html">まとめ</a>
+        <a class="btn ghost" href="c.html#think">考える問題</a>
+        <a class="btn primary" href="c.html#drill">ドリル</a>
+      </div>
+    </article>
+
     <div class="card empty">
       <p>ほかの教科のドリルは、<br>できたらここにふえていきます</p>
     </div>
@@ -196,7 +219,7 @@ h1{font-size:30px;font-weight:900;margin-top:2px}
 /* 各ドリルの「にがて問題」の数を表示する。同じ場所で開いたときだけ読める。
    [保存キー, 表示する要素のid] の組を、ドリルをふやすたびに足す。 */
 (function(){
-  [["bj-misses","miss-b"],["sh0-misses","miss-s0"],["sh-misses","miss-s"],["r-misses","miss-r"],["p-misses","miss-p"]].forEach(function(p){
+  [["bj-misses","miss-b"],["sh0-misses","miss-s0"],["sh-misses","miss-s"],["r-misses","miss-r"],["p-misses","miss-p"],["c-misses","miss-c"]].forEach(function(p){
     try{
       var list=JSON.parse(localStorage.getItem(p[0])||"[]");
       var el=document.getElementById(p[1]);

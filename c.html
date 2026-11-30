@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>質量・密度・気体テスト対策ドリル</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column; tabs switch between まとめ・ドリル・考える問題. Same system as P.html. */
+:root{
+  color-scheme:light;
+  --font-display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --font-body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --bg:#f3f5fa; --surface:#ffffff; --fg:#1a2238; --muted:#566180; --line:#d6ddec;
+  --accent:#2c4aa6; --accent-fg:#ffffff; --hl:#e3eaff;
+  --good:#17754d; --good-bg:#e2f4ea; --bad:#b3303a; --bad-bg:#fbe6e8;
+  --chip-bg-l:93%; --chip-fg-l:28%;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10162a; --surface:#182040; --fg:#e8ecf8; --muted:#9aa5c4; --line:#2a3560;
+    --accent:#8aa6ff; --accent-fg:#10162a; --hl:#26345f;
+    --good:#5fd39c; --good-bg:#12382b; --bad:#ff8f98; --bad-bg:#3d1b1f;
+    --chip-bg-l:24%; --chip-fg-l:84%;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10162a; --surface:#182040; --fg:#e8ecf8; --muted:#9aa5c4; --line:#2a3560;
+  --accent:#8aa6ff; --accent-fg:#10162a; --hl:#26345f;
+  --good:#5fd39c; --good-bg:#12382b; --bad:#ff8f98; --bad-bg:#3d1b1f;
+  --chip-bg-l:24%; --chip-fg-l:84%;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--font-body); font-size:16px; line-height:1.7;
+  padding-block:calc(20px + env(safe-area-inset-top, 0px)) calc(56px + env(safe-area-inset-bottom, 0px));
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.35;margin:0;text-wrap:balance}
+p{margin:0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+h1{font-size:28px;font-weight:900;margin-top:2px}
+.hue-strip{height:6px;border-radius:99px;margin:12px 0 16px;
+  background:linear-gradient(90deg,hsl(0 70% 55%),hsl(60 70% 52%),hsl(120 60% 45%),hsl(180 65% 45%),hsl(240 65% 60%),hsl(300 60% 55%),hsl(350 70% 55%))}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;background:var(--line);border-radius:12px}
+.tabs button{font:700 15px var(--font-body);border:0;border-radius:9px;padding:10px 8px;background:transparent;color:var(--muted);cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+main{margin-top:20px}
+.lead{color:var(--muted);font-size:14px;margin-bottom:12px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.back{display:inline-block;margin-bottom:10px;font-size:13px;color:var(--accent);text-decoration:none;font-weight:700}
+
+/* まとめ */
+.sec-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.sec-no{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:hsl(var(--h) 52% 40%);color:#fff;font:900 17px var(--font-display)}
+.sec-head h3{font-size:18px}
+.ref{font-size:12px;color:var(--muted)}
+.sec h4{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:14px 0 6px}
+.terms,.points{list-style:none;margin:0;padding:0}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:6px}
+.terms li{display:flex;flex-direction:column;gap:1px;padding:8px 11px;border-radius:9px;background:hsl(var(--h) 60% var(--chip-bg-l));color:hsl(var(--h) 55% var(--chip-fg-l));min-width:0}
+.terms .n{font-weight:700;overflow-wrap:anywhere}
+.terms .v{font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.points li{position:relative;padding-left:1.1em;margin:4px 0;font-size:15px}
+.points li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:6px;border-radius:50%;background:hsl(var(--h) 52% 45%)}
+.note{margin-top:8px;font-size:13px;color:var(--muted);padding:8px 10px;border-radius:9px;border:1px dashed var(--line)}
+.figure{margin:14px 0 0}
+.figure svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+.figure figcaption,.figcap{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+svg text{fill:var(--fg);font-family:var(--font-body)}
+.tbl-wrap{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--hl);font-family:var(--font-display)}
+.pat{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pat li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.pat b.no{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-fg);font:900 14px var(--font-display);margin-top:1px}
+.pat small{display:block;color:var(--muted);font-size:12px}
+
+/* ドリル */
+h2{font-size:21px}
+.sub{color:var(--muted);font-size:14px;margin:2px 0 4px}
+.lab{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{font:500 14px var(--font-body);padding:8px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:inline-flex;gap:6px;align-items:baseline;min-height:40px}
+.pick small{font-size:11px;opacity:.75}
+.pick[aria-pressed="true"]{background:hsl(var(--h,225) 52% 40%);border-color:transparent;color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.link{background:none;border:0;color:var(--accent);font:700 14px var(--font-body);cursor:pointer;padding:6px 0;text-decoration:underline}
+.pool{font-size:14px;color:var(--muted)}
+.miss{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:15px}
+.miss input{width:20px;height:20px;accent-color:var(--accent)}
+.btn{font:700 16px var(--font-body);background:var(--accent);color:var(--accent-fg);border:0;border-radius:11px;padding:12px 22px;cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{width:100%;margin-top:20px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.progress{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar{height:100%;background:var(--accent);transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 10px}
+.sec-chip{display:inline-flex;gap:6px;align-items:center;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;background:hsl(var(--h) 60% var(--chip-bg-l));color:hsl(var(--h) 55% var(--chip-fg-l))}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.qtext{font:700 18px/1.65 var(--font-display);margin:6px 0 14px;text-wrap:pretty}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;min-height:48px}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice .mk{font-family:var(--font-display);font-weight:900;color:var(--accent);flex:none;width:1.4em}
+.choice:disabled{cursor:default}
+.choice.right{border-color:var(--good);background:var(--good-bg)}
+.choice.wrongpick{border-color:var(--bad);background:var(--bad-bg)}
+.typed{display:flex;gap:8px;flex-wrap:wrap}
+.typed input{flex:1 1 200px;min-width:0;font:500 17px var(--font-body);padding:11px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+.typed input:disabled{opacity:.8}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--good-bg);color:var(--good)}
+.fb.ng{background:var(--bad-bg);color:var(--bad)}
+.fb strong{font-family:var(--font-display);font-size:17px;display:block;margin-bottom:2px}
+.fb .ex{color:var(--fg);margin-top:4px}
+.next{margin-top:14px;display:flex;justify-content:flex-end}
+.score{font:900 44px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.score small{font-size:20px;font-weight:700;color:var(--muted)}
+.review{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.review li{padding:10px 12px;border-radius:10px;background:var(--bad-bg);font-size:14px}
+.review b{color:var(--fg)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.foot{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
+.chain{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column}
+.chain li{position:relative;padding:9px 12px;border-radius:10px;background:var(--hl);font-size:14px;font-weight:500}
+.chain li+li{margin-top:16px}
+.chain li+li::before{content:"↓";position:absolute;top:-18px;left:50%;transform:translateX(-50%);color:var(--muted);font-weight:700}
+.think .th-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.think textarea{display:block;width:100%;font:500 16px/1.6 var(--font-body);padding:10px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);margin:6px 0 12px;resize:vertical}
+.lab2{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:12px}
+.hint-box{font-size:14px;color:var(--muted)}
+.hint-box summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:32px}
+.hint-box p{margin-top:4px}
+.model{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--hl)}
+.model h4{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:0 0 4px}
+.model h4+p{font-size:15px}
+.model .kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.kw{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+@media (prefers-reduced-motion: reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#c0392b"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2c6fd6"/></marker>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#1f8a4c"/></marker>
+    <marker id="ah-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#d98200"/></marker>
+  </defs>
+</svg>
+<div class="wrap">
+  <header>
+    <a class="back" href="index.html">← ドリルの入り口にもどる</a>
+    <p class="eyebrow">1年 理科(化学)・中間テスト対策</p>
+    <h1>質量・密度・気体テスト対策ドリル</h1>
+    <div class="hue-strip" aria-hidden="true"></div>
+    <div class="tabs" role="tablist" aria-label="表示の切りかえ">
+      <button type="button" role="tab" id="tab-summary" aria-controls="view-summary" aria-selected="true" data-v="summary">まとめ</button>
+      <button type="button" role="tab" id="tab-drill" aria-controls="view-drill" aria-selected="false" data-v="drill">ドリル</button>
+      <button type="button" role="tab" id="tab-think" aria-controls="view-think" aria-selected="false" data-v="think">考える問題</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-summary" role="tabpanel" aria-labelledby="tab-summary">
+      <p class="lead">「重さ・体積と物質の区別」(教P144〜145)と「いろいろな気体とその性質」(アンモニア・表3・水素・窒素、教P155〜157)のまとめです。付箋でかくれている部分(密度の表2・質量の測定・てんびん)は入れていません。</p>
+      <p class="note" style="margin:0 0 16px">教科書の本文と図の説明から作っています。先生のプリントとことばや数字がちがうときは、プリントを優先してね。図12・13の数値は写真から読み取っています。</p>
+      <div id="summary-list" class="stack"></div>
+    </section>
+
+    <section id="view-drill" role="tabpanel" aria-labelledby="tab-drill" hidden>
+      <div id="setup" class="card">
+        <h2>ドリルをはじめる</h2>
+        <p class="sub">範囲と答え方をえらんで、スタート。</p>
+        <h3 class="lab">範囲</h3>
+        <div id="pick-sec" class="picks"></div>
+        <div class="row"><button type="button" class="link" id="sel-all">全部えらぶ</button><span id="poolcount" class="pool"></span></div>
+        <h3 class="lab">答え方</h3>
+        <div class="picks">
+          <button type="button" class="pick" style="--h:225" data-mode="choice" aria-pressed="true">えらぶ(4択)</button>
+          <button type="button" class="pick" style="--h:225" data-mode="type" aria-pressed="false">書く(入力)</button>
+        </div>
+        <p class="hint">「書く」でも、長い答えの問題は選択式になります。数字の答えは、単位(N・cm・g)をつけてもつけなくても大丈夫。</p>
+        <label class="miss" id="miss-row" hidden><input type="checkbox" id="only-miss"> にがて問題だけ(<span id="miss-n"></span>問)</label>
+        <button type="button" class="btn big" id="start">スタート</button>
+      </div>
+      <div id="play" class="card" hidden></div>
+    </section>
+
+    <section id="view-think" role="tabpanel" aria-labelledby="tab-think" hidden>
+      <p class="lead">定期テストで差がつく「計算」「グラフ」「理由の説明」の問題です。まず自分のノートに書いてから、「れいを見る」で答え合わせをしよう。使いたいことばが入っていれば、よくできています。</p>
+      <div id="think-list" class="stack"></div>
+    </section>
+  </main>
+  <p class="foot">問題は、教科書P144〜145・P155〜157の内容から作成しています</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var STORE_KEY="c-misses";
+
+var SECTIONS=[
+  {id:1,name:"質量と重さ",ref:"教P144",h:205},
+  {id:2,name:"同じ体積で比べる",ref:"教P144(図12・13)",h:160},
+  {id:3,name:"密度とは",ref:"教P145",h:35},
+  {id:4,name:"密度の計算",ref:"教P145",h:12},
+  {id:5,name:"アンモニア",ref:"教P155",h:330},
+  {id:6,name:"いろいろな気体の性質",ref:"教P156〜157(表3)",h:95},
+  {id:7,name:"気体の集め方",ref:"教P155〜157",h:225},
+  {id:8,name:"気体の発生と確かめ方",ref:"教P155〜157",h:270},
+  {id:9,name:"水素と窒素",ref:"教P156〜157",h:185}
+];
+
+/* ---- 図(SVG) ---- */
+var COL={r:"#c0392b",b:"#2c6fd6",g:"#1f8a4c",o:"#d98200"};
+function open(w,h){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" xmlns="http://www.w3.org/2000/svg">'}
+function label(x,y,t,k,anchor,size){return '<text x="'+x+'" y="'+y+'" font-size="'+(size||13)+'" font-weight="700" text-anchor="'+(anchor||"start")+'"'+(k?' style="fill:'+COL[k]+'"':'')+'>'+t+'</text>'}
+function fig(svg,cap){return '<figure class="figure">'+svg+(cap?'<figcaption>'+cap+'</figcaption>':'')+'</figure>'}
+
+function figMV(ans){
+  var s=open(340,272),k,x0=60,y0=220;
+  for(k=0;k<=3;k++){
+    s+='<line x1="'+(x0+80*k)+'" y1="'+y0+'" x2="'+(x0+80*k)+'" y2="28" style="stroke:var(--line)"/>';
+    s+=label(x0+80*k,238,String(k*10),null,"middle",11);
+  }
+  for(k=0;k<=4;k++){
+    s+='<line x1="'+x0+'" y1="'+(y0-48*k)+'" x2="300" y2="'+(y0-48*k)+'" style="stroke:var(--line)"/>';
+    s+=label(52,y0-48*k+4,String(k*60),null,"end",11);
+  }
+  s+='<line x1="60" y1="220" x2="300" y2="220" style="stroke:var(--fg)" stroke-width="1.5"/><line x1="60" y1="220" x2="60" y2="28" style="stroke:var(--fg)" stroke-width="1.5"/>';
+  s+=label(180,258,"体積[cm³]",null,"middle",12)+label(60,18,"質量[g]",null,"middle",12);
+  if(ans){
+    s+='<line x1="60" y1="220" x2="300" y2="155.2" stroke="'+COL.b+'" stroke-width="2.5"/>'+label(296,148,"物質A","b","end");
+    s+='<line x1="60" y1="220" x2="300" y2="30.4" stroke="'+COL.r+'" stroke-width="2.5"/>'+label(292,24,"物質B","r","end");
+    [[140,198.4],[220,176.8],[300,155.2]].forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+COL.b+'"/>'});
+    [[140,156.8],[220,93.6],[300,30.4]].forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+COL.r+'"/>'});
+    s+='<circle cx="60" cy="220" r="3" style="fill:var(--fg)"/>';
+  }
+  return s+'</svg>';
+}
+function figCollect(){
+  var s=open(360,196);
+  /* 水上置換法 */
+  s+='<rect x="10" y="110" width="100" height="42" style="fill:var(--hl);stroke:var(--fg)" stroke-width="2"/>';
+  s+='<rect x="48" y="48" width="24" height="84" style="fill:var(--hl);stroke:var(--fg)" stroke-width="2"/>';
+  s+='<path d="M4,92 L28,92 L28,140 L60,140 L60,116" style="fill:none" stroke="'+COL.g+'" stroke-width="2.5"/>';
+  s+='<circle cx="60" cy="108" r="3.5" fill="'+COL.g+'"/><circle cx="57" cy="96" r="3" fill="'+COL.g+'"/>';
+  s+=label(60,172,"水上置換法",null,"middle",13)+label(60,188,"水にとけにくい",null,"middle",11);
+  /* 上方置換法 */
+  s+='<rect x="167" y="40" width="26" height="92" style="fill:var(--surface);stroke:var(--fg)" stroke-width="2"/>';
+  s+='<path d="M124,150 L180,150 L180,62" style="fill:none" stroke="'+COL.g+'" stroke-width="2.5"/>';
+  s+='<circle cx="180" cy="62" r="3.5" fill="'+COL.g+'"/><circle cx="174" cy="54" r="3" fill="'+COL.g+'"/><circle cx="186" cy="52" r="3" fill="'+COL.g+'"/>';
+  s+=label(180,172,"上方置換法",null,"middle",13)+label(180,188,"軽い・水にとけやすい",null,"middle",11);
+  /* 下方置換法 */
+  s+='<rect x="287" y="60" width="26" height="92" style="fill:var(--surface);stroke:var(--fg)" stroke-width="2"/>';
+  s+='<path d="M244,36 L300,36 L300,138" style="fill:none" stroke="'+COL.g+'" stroke-width="2.5"/>';
+  s+='<circle cx="300" cy="144" r="3.5" fill="'+COL.g+'"/><circle cx="294" cy="136" r="3" fill="'+COL.g+'"/><circle cx="306" cy="136" r="3" fill="'+COL.g+'"/>';
+  s+=label(300,172,"下方置換法",null,"middle",13)+label(300,188,"重い・水にとけやすい",null,"middle",11);
+  return s+'</svg>';
+}
+function figAir(){
+  var rows=[["水素",0.07],["メタン",0.56],["アンモニア",0.60],["窒素",0.97],["酸素",1.11],["硫化水素",1.19],["塩化水素",1.27],["二酸化炭素",1.53],["塩素",2.49]];
+  var s=open(340,260),x0=92,i,y;
+  rows.forEach(function(r,i){
+    y=14+i*25;
+    s+=label(x0-6,y+14,r[0],null,"end",12);
+    s+='<rect x="'+x0+'" y="'+y+'" width="'+(r[1]*80)+'" height="18" rx="3" fill="'+(r[1]<1?COL.b:COL.o)+'"/>';
+    s+=label(x0+r[1]*80+5,y+14,String(r[1]),null,"start",11);
+  });
+  s+='<line x1="'+(x0+80)+'" y1="6" x2="'+(x0+80)+'" y2="242" stroke="'+COL.r+'" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  s+=label(x0+80,256,"空気 = 1",'r',"middle",12);
+  return s+'</svg>';
+}
+
+/* ---- まとめ ---- */
+var TERMS={
+  1:[["質量","物質そのものの量。単位はg(グラム)・kg(キログラム)。1kg=1000g"],
+     ["重さ(厳密には)","物体にはたらく重力の大きさ。単位はN(ニュートン)"],
+     ["小学校とのちがい","小学校では「重さ」と言っていたが、中学校からは「質量」と「重さ」を区別して使う"],
+     ["質量の特徴","物質そのものの量なので、場所が変わっても変わらない"],
+     ["単位のかえ方","kg→g は×1000、g→kg は÷1000(3.5kg=3500g、250g=0.25kg)"],
+     ["金属の区別①","鉄は磁石につくので、スチール缶とアルミニウム缶は区別できた"],
+     ["金属の区別②","アルミニウムと銅はどちらも磁石につかない → 別の方法が必要(質量・体積に注目)"]],
+  2:[["図12の実験","同じ体積(8.0cm³)の鉄・アルミニウム・銅の質量をはかる"],
+     ["結果(8.0cm³)","鉄63.0g/アルミニウム21.6g/銅71.7g"],
+     ["わかること","体積が同じでも、金属の種類によって質量が異なる"],
+     ["図13の実験","同じ10cm³の水とエタノールの質量を比べる(水は約10.0g、エタノールは約7.89g)"],
+     ["液体も","物質の種類によって、同じ体積での質量が異なる"],
+     ["物質の区別","固体も液体も、同じ体積での質量を比べることで区別できる"],
+     ["問題点","調べる物質どうしが、いつも同じ体積とは限らない → 同じ体積あたりの質量(密度)で比べる"]],
+  3:[["密度","一定体積(例えば1cm³)あたりの物質の質量"],
+     ["密度の単位","グラム毎立方センチメートル(記号 g/cm³)"],
+     ["密度の公式","密度[g/cm³]=物質の質量[g]÷物質の体積[cm³]"],
+     ["質量を求める","質量[g]=密度[g/cm³]×体積[cm³]"],
+     ["体積を求める","体積[cm³]=質量[g]÷密度[g/cm³]"],
+     ["密度の特徴","物質の種類によって値が決まっている → 物質を区別する手段の1つ"],
+     ["同じ物質なら","体積が2倍・3倍になると質量も2倍・3倍(質量は体積に比例)。密度は変わらない"],
+     ["温度と密度","温度によって体積が変化するので、密度も変化する(表の値は20℃のもの)"]],
+  4:[["手順①","求めるものを決める(密度・質量・体積のどれか)"],
+     ["手順②","公式に数字を入れる。単位は g と cm³ にそろえる"],
+     ["手順③","わり算(かけ算)をして、四捨五入の指示に従う。答えに単位をつける"],
+     ["例1(密度)","質量54g・体積20cm³ → 54÷20=2.7g/cm³"],
+     ["例2(質量)","密度2.7g/cm³・体積30cm³ → 2.7×30=81g"],
+     ["例3(体積)","密度2.7g/cm³・質量135g → 135÷2.7=50cm³"],
+     ["同じ物質か?","密度を求めて比べる。同じ値なら、同じ物質と考えられる"],
+     ["グラフ","質量−体積のグラフは原点を通る直線。傾きが大きいほど密度が大きい"]],
+  5:[["発生方法①","アンモニア水を加熱する"],
+     ["発生方法②","塩化アンモニウムと水酸化カルシウムの混合物を加熱する"],
+     ["色・におい","無色。特有の刺激臭があり、有毒"],
+     ["密度","空気より小さい(軽い)。空気の0.60倍"],
+     ["水へのとけ方","非常にとけやすい"],
+     ["水溶液","アルカリ性(アンモニア水)。赤色リトマス紙を青色に、緑色のBTB溶液を青色に変える"],
+     ["集め方","上方置換法"],
+     ["用途","肥料の原料など"],
+     ["試験管の口を少し下げる","発生した水が加熱部分に流れると、試験管が割れることがあるため"],
+     ["たまったことの確認","水で湿らせた赤色リトマス紙が青色に変化する"],
+     ["噴水実験","乾いた丸底フラスコにアンモニアを集め、スポイトの水を入れると、ビーカーの水が勢いよく上がり赤色の噴水になる"],
+     ["フェノールフタレイン溶液","酸性・中性では無色、アルカリ性では赤色"]],
+  6:[["BTB溶液の色","酸性=黄色、中性=緑色、アルカリ性=青色"],
+     ["空気の密度","0.00121g/cm³(20℃)"],
+     ["空気と比べた重さ","空気の質量を1としたときの、同じ体積の気体の質量との比"],
+     ["色・においがある","塩素:黄緑色・刺激臭/アンモニア・塩化水素:刺激臭/硫化水素:卵の腐ったようなにおい"],
+     ["空気より軽い","水素0.07(最も軽い)・メタン0.56・アンモニア0.60・窒素0.97"],
+     ["空気より重い","酸素1.11・硫化水素1.19・塩化水素1.27・二酸化炭素1.53・塩素2.49(最も重い)"],
+     ["水に非常にとけやすい","アンモニア・塩化水素"],
+     ["水にとけやすい","塩素・硫化水素"],
+     ["水に少しとける","二酸化炭素"],
+     ["水にとけにくい","酸素・水素・窒素・メタン"],
+     ["水溶液が酸性","二酸化炭素(炭酸水)・塩化水素(塩酸)"],
+     ["水溶液がアルカリ性","アンモニア"]],
+  7:[["水上置換法","水にとけにくい気体を、水と入れかえて集める(酸素・水素・窒素・メタン)"],
+     ["上方置換法","水にとけやすく空気より軽い気体を集める(アンモニア)。容器の口は下向き"],
+     ["下方置換法","水にとけやすく空気より重い気体を集める(塩化水素・塩素・硫化水素・二酸化炭素)。容器の口は上向き"],
+     ["二酸化炭素","水に少しとけるだけなので、下方置換法でも水上置換法でも集められる"],
+     ["えらび方","①水にとけにくい → 水上置換法 ②とけやすい → 空気より軽ければ上方、重ければ下方"],
+     ["置換","もともとあった空気や水を、集めたい気体と入れかえること"]],
+  8:[["酸素の発生","二酸化マンガン+うすい過酸化水素水(オキシドール)。または過炭酸ナトリウム+湯"],
+     ["二酸化炭素の発生","石灰石+うすい塩酸。または炭酸水素ナトリウム+酢酸"],
+     ["水素の発生","亜鉛や鉄などの金属+うすい塩酸"],
+     ["アンモニアの発生","塩化アンモニウム+水酸化カルシウムを加熱(またはアンモニア水を加熱)"],
+     ["酸素の確かめ方","ものを燃やすはたらきがある(火のついた線香が炎を上げて燃える)"],
+     ["二酸化炭素の確かめ方","石灰水を入れてふると、白くにごる"],
+     ["水素の確かめ方","火を近づけると、音を立てて燃えて水ができる"],
+     ["アンモニアの確かめ方","水で湿らせた赤色リトマス紙が青色に変化する"],
+     ["水素の安全","空気(酸素)との混合気体は爆発する。小さな試験管にとり、発生装置から離れた場所で点火。装置のガラス管の先に直接火を近づけない"],
+     ["1本目の気体","使わない(装置の中の空気が混ざっているため)"]],
+  9:[["水素の性質","無色・無臭、水にとけにくい。物質の中で密度がいちばん小さい(非常に軽い)"],
+     ["水素の用途","ロケットや燃料電池自動車の燃料など"],
+     ["窒素の割合","空気中に体積で約78%(水蒸気を除く)。酸素は約21%、その他は約1%"],
+     ["窒素の性質","無色・無臭、水にとけにくい。ものを燃やすはたらきがない"],
+     ["空気中での燃え方","窒素が多くふくまれているので、酸素中に比べて、ものはおだやかに燃える"],
+     ["変化しにくい","ふつうの温度では、ほかの物質と結びつかず、変化しにくい"],
+     ["高温のとき","酸素と結びついて有毒な二酸化窒素になる"],
+     ["窒素の利用","食品が変質するのを防ぐため、袋・缶・びんにつめられている"]]
+};
+
+var POINTS={
+  1:["質量=物質そのものの量(g・kg)。重さ=重力の大きさ(N)。ちがうものとして区別する。","磁石につく性質だけでは、アルミニウムと銅を区別できない。","kg→gは1000倍、g→kgは1000でわる。"],
+  2:["体積が同じでも、物質の種類がちがうと質量はちがう(図12・13)。","固体も液体も「同じ体積での質量」を比べると区別できる。","体積がちがうときは、1cm³あたりの質量=密度で比べる。"],
+  3:["密度[g/cm³]=質量[g]÷体積[cm³]。式を3つ(密度・質量・体積)とも言えるようにする。","密度は物質の種類によって決まっている → 物質の区別に使える。","同じ物質なら、大きさや形がちがっても密度は同じ。"],
+  4:["単位に注意:密度はg/cm³、質量はg、体積はcm³。","「四捨五入して小数第1位まで」などの指示を見のがさない。","体積が同じなら質量が大きいほうが密度は大きい。質量が同じなら体積が小さいほうが密度は大きい。","グラフでは、傾きが大きい直線ほど密度が大きい。"],
+  5:["噴水の理由①:アンモニアが水に非常によくとけ、フラスコ内の気圧が下がるので、ビーカーの水が吸い上げられる。","噴水の理由②:アンモニアがとけた水はアルカリ性なので、フェノールフタレイン溶液が赤色になる。","アンモニアは「軽い・よくとける」→ 上方置換法。水上置換法では集められない。","試験管の口を下げるのは、水が加熱部分に流れて試験管が割れるのを防ぐため。"],
+  6:["表3は「色・におい」「密度」「水へのとけやすさ」「集め方」「その他の性質」の順に整理して覚える。","有毒:アンモニア・塩化水素・塩素・硫化水素(換気に注意)。","色がついているのは塩素(黄緑色)だけ。刺激臭はアンモニア・塩化水素・塩素。","空気との重さ比べは、密度の値(または空気=1とした値)で判断する。"],
+  7:["とけにくい → 水上置換法。とけやすく軽い → 上方置換法。とけやすく重い → 下方置換法。","アンモニア=上方、塩化水素・塩素・硫化水素=下方、酸素・水素・窒素・メタン=水上。","二酸化炭素は下方置換法(水上置換法でもOK)。"],
+  8:["「薬品の組み合わせ → 気体の名前」を言えるようにする。","確かめ方:酸素=ものを燃やす/二酸化炭素=石灰水が白くにごる/水素=音を立てて燃える/アンモニア=湿らせた赤色リトマス紙が青色。","水素は爆発の危険があるので、点火のしかたの注意も出やすい。"],
+  9:["水素は物質の中でいちばん軽い。燃料として使われる。","空気の約78%は窒素、約21%は酸素。","窒素はものを燃やさず、変化しにくい → 食品の袋に利用。"]
+};
+
+var EXTRA={
+  1:'<div class="tbl-wrap"><table><thead><tr><th></th><th>質量</th><th>重さ</th></tr></thead><tbody>'
+    +'<tr><td>意味</td><td>物質そのものの量</td><td>物体にはたらく重力の大きさ</td></tr>'
+    +'<tr><td>単位</td><td>g・kg</td><td>N</td></tr>'
+    +'<tr><td>磁石につくか</td><td colspan="2">スチール缶○ アルミニウム缶× 銅×</td></tr>'
+    +'</tbody></table></div>',
+  2:'<div class="tbl-wrap"><table><thead><tr><th>金属(8.0cm³)</th><th>質量</th><th>質量÷体積</th></tr></thead><tbody>'
+    +'<tr><td>鉄</td><td>63.0g</td><td>約7.9g/cm³</td></tr>'
+    +'<tr><td>アルミニウム</td><td>21.6g</td><td>2.7g/cm³</td></tr>'
+    +'<tr><td>銅</td><td>71.7g</td><td>約9.0g/cm³</td></tr>'
+    +'</tbody></table></div><p class="note">質量÷体積(密度)の計算練習用です。小数第2位を四捨五入しています。</p>',
+  3:'<div class="tbl-wrap"><table><thead><tr><th>求めたいもの</th><th>式</th></tr></thead><tbody>'
+    +'<tr><td>密度[g/cm³]</td><td>質量[g] ÷ 体積[cm³]</td></tr>'
+    +'<tr><td>質量[g]</td><td>密度[g/cm³] × 体積[cm³]</td></tr>'
+    +'<tr><td>体積[cm³]</td><td>質量[g] ÷ 密度[g/cm³]</td></tr>'
+    +'</tbody></table></div><p class="note">どれか1つを忘れたら、密度=質量÷体積から、かけ算・わり算で組みかえる。</p>',
+  4:fig(figMV(true),"質量−体積のグラフ。Bのほうが傾きが大きい → Bのほうが密度が大きい(A=2.7g/cm³、B=7.9g/cm³)。")
+    +'<ol class="chain"><li>①何を求めるか決める(密度・質量・体積)</li><li>②公式に数字を入れる</li><li>③計算して四捨五入する</li><li>④単位をつける(g/cm³・g・cm³)</li></ol>',
+  5:'<ol class="chain"><li>乾いた丸底フラスコにアンモニアを集める(上方置換法)</li><li>スポイトの水をフラスコに少し入れる</li><li>アンモニアが水に非常によくとけ、フラスコ内の気圧が下がる</li><li>ビーカーの水が吸い上げられて、噴水になる</li><li>アンモニアの水溶液はアルカリ性 → フェノールフタレイン溶液が赤色になる</li></ol>',
+  6:'<div class="tbl-wrap"><table style="min-width:640px"><thead><tr><th>気体</th><th>色・におい</th><th>密度[g/cm³]</th><th>空気と比べた重さ</th><th>水へのとけやすさ</th><th>集め方</th><th>その他</th></tr></thead><tbody>'
+    +'<tr><td>酸素</td><td>無色・無臭</td><td>0.00133</td><td>少し重い(1.11)</td><td>とけにくい</td><td>水上置換法</td><td>ものを燃やすはたらき</td></tr>'
+    +'<tr><td>二酸化炭素</td><td>無色・無臭</td><td>0.00184</td><td>重い(1.53)</td><td>少しとける</td><td>下方置換法(水上置換法)</td><td>石灰水を白くにごらせる・水溶液は酸性</td></tr>'
+    +'<tr><td>アンモニア</td><td>無色・刺激臭</td><td>0.00072</td><td>軽い(0.60)</td><td>非常にとけやすい</td><td>上方置換法</td><td>有毒・水溶液はアルカリ性</td></tr>'
+    +'<tr><td>水素</td><td>無色・無臭</td><td>0.00008</td><td>非常に軽い(0.07)</td><td>とけにくい</td><td>水上置換法</td><td>燃えて水ができる</td></tr>'
+    +'<tr><td>窒素</td><td>無色・無臭</td><td>0.00117</td><td>少し軽い(0.97)</td><td>とけにくい</td><td>水上置換法</td><td>空気の約78%</td></tr>'
+    +'<tr><td>塩化水素</td><td>無色・刺激臭</td><td>0.00153</td><td>重い(1.27)</td><td>非常にとけやすい</td><td>下方置換法</td><td>有毒・水溶液(塩酸)は酸性</td></tr>'
+    +'<tr><td>塩素</td><td>黄緑色・刺激臭</td><td>0.00300</td><td>重い(2.49)</td><td>とけやすい</td><td>下方置換法</td><td>有毒・殺菌作用や漂白作用</td></tr>'
+    +'<tr><td>メタン</td><td>無色・無臭</td><td>0.00067</td><td>軽い(0.56)</td><td>とけにくい</td><td>水上置換法</td><td>天然ガスの主成分</td></tr>'
+    +'<tr><td>硫化水素</td><td>無色・卵の腐ったにおい</td><td>0.00143</td><td>少し重い(1.19)</td><td>とけやすい</td><td>下方置換法</td><td>有毒・火山ガスの成分</td></tr>'
+    +'</tbody></table></div><p class="note">表3(教P156〜157)をまとめたものです。横にスクロールできます。</p>'
+    +fig(figAir(),"空気を1としたときの、同じ体積の気体の重さ。1より小さければ空気より軽い。"),
+  7:fig(figCollect(),"3つの気体の集め方。気体の通り道(緑の管)と集める向きに注意。")
+    +'<ol class="chain"><li>水にとけにくい? → はい:水上置換法</li><li>いいえ(とけやすい)→ 空気より軽い? → はい:上方置換法</li><li>空気より重い → 下方置換法</li></ol>',
+  8:'<div class="tbl-wrap"><table style="min-width:520px"><thead><tr><th>気体</th><th>薬品の組み合わせ</th><th>確かめ方</th></tr></thead><tbody>'
+    +'<tr><td>酸素</td><td>二酸化マンガン+うすい過酸化水素水</td><td>ものを燃やすはたらき</td></tr>'
+    +'<tr><td>二酸化炭素</td><td>石灰石+うすい塩酸</td><td>石灰水が白くにごる</td></tr>'
+    +'<tr><td>水素</td><td>亜鉛(鉄)+うすい塩酸</td><td>火を近づけると音を立てて燃える</td></tr>'
+    +'<tr><td>アンモニア</td><td>塩化アンモニウム+水酸化カルシウム(加熱)</td><td>湿らせた赤色リトマス紙が青色</td></tr>'
+    +'</tbody></table></div>',
+  9:'<div class="tbl-wrap"><table><thead><tr><th>空気の成分(体積)</th><th>窒素</th><th>酸素</th><th>その他</th></tr></thead><tbody>'
+    +'<tr><td>割合(水蒸気を除く)</td><td>約78%</td><td>約21%</td><td>約1%</td></tr></tbody></table></div>'
+};
+
+/* ---- 問題 ---- */
+function Q(s,q,a,c,e,t){return {s:s,q:q,a:[].concat(a),c:c,e:e,t:t}}
+var QS=[
+  /* 1 質量と重さ */
+  Q(1,"小学校では「重さ」と言っていたが、中学校からは「重さ」と何という言葉を区別して使う?",["質量","しつりょう"],["体積","密度","重力"],"中学校からは「質量」と「重さ」を区別して使う。"),
+  Q(1,"物質そのものの量を表すものを何という?",["質量","しつりょう"],["重さ","体積","密度"],"質量は物質そのものの量を表す。"),
+  Q(1,"質量の単位は?",["g(グラム)やkg(キログラム)","gやkg","g","kg","グラム","キログラム"],["N(ニュートン)","cm³","g/cm³"],"質量の単位は、g(グラム)やkg(キログラム)。",0),
+  Q(1,"1kgは何g?",["1000g","1000"],["100g","10g","10000g"],"1kg=1000g。"),
+  Q(1,"3.5kgは何g?",["3500g","3500"],["350g","35g","35000g"],"3.5×1000=3500g。"),
+  Q(1,"2400gは何kg?",["2.4kg","2.4"],["24kg","0.24kg","240kg"],"2400÷1000=2.4kg。"),
+  Q(1,"「重さ」を厳密にいうと、何の大きさのこと?",["物体にはたらく重力の大きさ","重力の大きさ","重力"],["物質そのものの量","物質の体積","物質の温度"],"重さは、物体にはたらく重力の大きさ。",0),
+  Q(1,"スチール缶とアルミニウム缶を区別するときに利用した、鉄の性質は?",["磁石につく","磁石につく性質"],["電気を通さない","水にうく","においがある"],"鉄は磁石につくので、スチール缶は磁石につき、アルミニウム缶はつかない。"),
+  Q(1,"アルミニウムと銅は、磁石につく?",["どちらもつかない"],["どちらもつく","アルミニウムだけつく","銅だけつく"],"どちらも磁石につく性質はない。別の方法で区別する必要がある。",0),
+
+  /* 2 同じ体積で比べる */
+  Q(2,"図12で、同じ体積(8.0cm³)の鉄・アルミニウム・銅のうち、質量がいちばん大きいのは?",["銅","どう"],["鉄","アルミニウム","3つとも同じ"],"銅71.7g>鉄63.0g>アルミニウム21.6g。"),
+  Q(2,"図12で、同じ体積(8.0cm³)のうち、質量がいちばん小さいのは?",["アルミニウム"],["鉄","銅","3つとも同じ"],"アルミニウムが21.6gで最も小さい。"),
+  Q(2,"図12で、8.0cm³の鉄の質量は?",["63.0g","63g","63"],["21.6g","71.7g","8.0g"],"鉄は63.0g。"),
+  Q(2,"図12の結果から、体積が同じでも金属の種類によってちがうとわかるものは?",["質量","質量が異なる"],["体積","色","磁石につく強さ"],"体積が同じでも、金属の種類によって質量が異なる。"),
+  Q(2,"図13で、同じ10cm³の水とエタノールの質量を比べると、質量が大きいのは?",["水"],["エタノール","同じ","比べられない"],"水は約10.0g、エタノールは約7.89g。"),
+  Q(2,"液体も、物質の種類によって、同じ体積での何が異なる?",["質量"],["色","形","温度"],"液体も、同じ体積での質量が物質の種類によって異なる。"),
+  Q(2,"固体も液体も、物質を区別するために調べるとよいものは?",["同じ体積での質量","同じ体積あたりの質量"],["色だけ","形だけ","大きさだけ"],"同じ体積での質量を比べると、物質を区別できる。",0),
+  Q(2,"調べる物質どうしがいつも同じ体積とは限らないとき、何を比べればよい?",["同じ体積あたりの質量","1cm³あたりの質量","密度"],["質量だけ","体積だけ","形"],"1cm³あたりの質量(密度)を比べる。",0),
+  Q(2,"図12で、8.0cm³の銅とアルミニウムの質量の差は?(71.7g−21.6g)",["50.1g","50.1"],["93.3g","5.01g","50.9g"],"71.7−21.6=50.1g。"),
+
+  /* 3 密度とは */
+  Q(3,"一定の体積(例えば1cm³)あたりの物質の質量を何という?",["密度","みつど"],["質量","体積","重さ"],"1cm³あたりの質量を密度という。"),
+  Q(3,"密度の単位として正しいものは?",["g/cm³","グラム毎立方センチメートル"],["g","cm³","N"],"密度の単位は、グラム毎立方センチメートル(g/cm³)。"),
+  Q(3,"密度を求める式は?",["密度=質量÷体積","質量÷体積"],["密度=体積÷質量","密度=質量×体積","密度=質量+体積"],"密度[g/cm³]=質量[g]÷体積[cm³]。",0),
+  Q(3,"密度がわかっているとき、質量を求める式は?",["質量=密度×体積","密度×体積"],["質量=密度÷体積","質量=体積÷密度","質量=密度+体積"],"密度=質量÷体積 を変形して、質量=密度×体積。",0),
+  Q(3,"質量と密度がわかっているとき、体積を求める式は?",["体積=質量÷密度","質量÷密度"],["体積=質量×密度","体積=密度÷質量","体積=質量+密度"],"密度=質量÷体積 を変形して、体積=質量÷密度。",0),
+  Q(3,"密度の値は、物質の種類によってどうなっている?",["決まっている","物質ごとに決まっている","値が決まっている"],["体積によって変わる","質量によって変わる","物質に関係なく同じ"],"物質の種類によって、密度の値が決まっている。",0),
+  Q(3,"物質の密度を調べると、何ができる?",["物質を区別できる","物質の区別"],["物質の温度がわかる","物質の色がわかる","物質を軽くできる"],"密度は物質を区別する手段の1つ。",0),
+  Q(3,"同じ物質で、体積が2倍になると、質量はどうなる?",["2倍になる","2倍"],["半分になる","変わらない","4倍になる"],"質量は体積に比例する。"),
+  Q(3,"同じ物質で、体積が2倍になると、密度はどうなる?",["変わらない"],["2倍になる","半分になる","4倍になる"],"密度は物質の種類で決まるので、変わらない。"),
+  Q(3,"「g/cm³」はどう読む?",["グラム毎立方センチメートル"],["グラム立方センチメートル","グラムセンチメートル","グラムわる体積"],"「毎」は「〜あたり」の意味。",0),
+  Q(3,"温度が変わると、物質の体積が変化する。このとき、密度はどうなる?",["変化する","変わる"],["変わらない","必ず0になる","必ず2倍になる"],"温度によって体積が変化するので、密度も変化する。"),
+  Q(3,"密度が物質を区別する手段になるのは、なぜ?",["密度は物質の種類によって値が決まっているから"],["密度は体積によって決まるから","密度はいつも同じ値だから","密度は色で決まるから"],"物質の種類ごとに値が決まっているので、区別に使える。",0),
+  Q(3,"密度が2.7g/cm³の物質の、1cm³あたりの質量は?",["2.7g","2.7"],["27g","0.27g","1g"],"密度は1cm³あたりの質量なので、2.7g。"),
+
+  /* 4 密度の計算 */
+  Q(4,"質量54g、体積20cm³の物質の密度は?",["2.7g/cm³","2.7"],["0.37g/cm³","74g/cm³","1080g/cm³"],"54÷20=2.7g/cm³。"),
+  Q(4,"質量79g、体積10cm³の物質の密度は?",["7.9g/cm³","7.9"],["0.13g/cm³","89g/cm³","790g/cm³"],"79÷10=7.9g/cm³。"),
+  Q(4,"質量21.6g、体積8.0cm³のアルミニウムの密度は?",["2.7g/cm³","2.7"],["0.37g/cm³","29.6g/cm³","172.8g/cm³"],"21.6÷8.0=2.7g/cm³。"),
+  Q(4,"質量63.0g、体積8.0cm³の鉄の密度は?(小数第2位を四捨五入して小数第1位まで)",["7.9g/cm³","7.9"],["7.8g/cm³","8.0g/cm³","0.1g/cm³"],"63.0÷8.0=7.875 → 7.9g/cm³。"),
+  Q(4,"質量71.7g、体積8.0cm³の銅の密度は?(小数第2位を四捨五入して小数第1位まで)",["9.0g/cm³","9.0","9g/cm³","9"],["8.9g/cm³","8.0g/cm³","0.1g/cm³"],"71.7÷8.0=8.9625 → 9.0g/cm³。"),
+  Q(4,"質量7.89g、体積10cm³のエタノールの密度は?(そのまま計算)",["0.789g/cm³","0.789","0.79g/cm³","0.79"],["7.89g/cm³","78.9g/cm³","0.0789g/cm³"],"7.89÷10=0.789g/cm³。"),
+  Q(4,"質量10.0g、体積10cm³の水の密度は?",["1.0g/cm³","1.0","1g/cm³","1"],["10g/cm³","0.1g/cm³","100g/cm³"],"10.0÷10=1.0g/cm³。"),
+  Q(4,"質量120g、体積150cm³の液体の密度は?",["0.8g/cm³","0.8"],["1.25g/cm³","270g/cm³","18000g/cm³"],"120÷150=0.8g/cm³。"),
+  Q(4,"質量270g、体積100cm³の金属の密度は?",["2.7g/cm³","2.7"],["0.37g/cm³","370g/cm³","27000g/cm³"],"270÷100=2.7g/cm³。"),
+  Q(4,"密度が2.7g/cm³の金属が30cm³あるとき、質量は?",["81g","81"],["11.1g","8.1g","810g"],"2.7×30=81g。"),
+  Q(4,"密度が7.9g/cm³の金属が20cm³あるとき、質量は?",["158g","158"],["2.5g","1580g","15.8g"],"7.9×20=158g。"),
+  Q(4,"密度が0.8g/cm³の液体が50cm³あるとき、質量は?",["40g","40"],["62.5g","400g","4g"],"0.8×50=40g。"),
+  Q(4,"密度が1.0g/cm³の水が250cm³あるとき、質量は?",["250g","250"],["25g","2500g","0.25g"],"1.0×250=250g。"),
+  Q(4,"密度が8.9g/cm³の金属が5.0cm³あるとき、質量は?",["44.5g","44.5"],["0.56g","4.45g","445g"],"8.9×5.0=44.5g。"),
+  Q(4,"密度が2.7g/cm³の金属で、質量が135gのとき、体積は?",["50cm³","50"],["0.02cm³","364.5cm³","5.0cm³"],"135÷2.7=50cm³。"),
+  Q(4,"密度が7.9g/cm³の金属で、質量が158gのとき、体積は?",["20cm³","20"],["1248.2cm³","0.05cm³","2cm³"],"158÷7.9=20cm³。"),
+  Q(4,"密度が0.8g/cm³の液体で、質量が24gのとき、体積は?",["30cm³","30"],["19.2cm³","0.033cm³","3cm³"],"24÷0.8=30cm³。"),
+  Q(4,"密度が5.0g/cm³の物質で、質量が100gのとき、体積は?",["20cm³","20"],["500cm³","0.05cm³","2cm³"],"100÷5.0=20cm³。"),
+  Q(4,"物体A(質量27g、体積10cm³)と物体B(質量79g、体積10cm³)。密度が大きいのは?",["B"],["A","同じ","比べられない"],"A=2.7g/cm³、B=7.9g/cm³なので、Bのほうが大きい。"),
+  Q(4,"物体C(質量54g、体積20cm³)と物体D(質量81g、体積30cm³)について、正しいのは?",["どちらも密度が2.7g/cm³で、同じ物質と考えられる"],["Cのほうが密度が大きい","Dのほうが密度が大きい","ちがう物質である"],"C=54÷20=2.7、D=81÷30=2.7。密度が同じなので同じ物質と考えられる。",0),
+  Q(4,"質量が同じ100gの物質A(密度2.7g/cm³)と物質B(密度7.9g/cm³)。体積が大きいのは?",["A"],["B","同じ","比べられない"],"体積=質量÷密度。密度が小さいAのほうが体積が大きい。"),
+  Q(4,"質量[g]を体積[cm³]でわったときの、答えの単位は?",["g/cm³"],["g","cm³","kg"],"質量÷体積=密度なので、g/cm³。"),
+  Q(4,"同じ物質の「質量と体積」の関係をグラフにしたときの形は?",["原点を通る直線"],["原点を通らない直線","右下がりの直線","水平な直線"],"質量は体積に比例するので、原点を通る直線になる。",0),
+  Q(4,"質量−体積のグラフで、直線の傾きが大きい物質ほど、密度は?",["大きい"],["小さい","同じ","0"],"同じ体積での質量が大きいので、密度が大きい。"),
+
+  /* 5 アンモニア */
+  Q(5,"アンモニアの発生方法として正しいものは?",["塩化アンモニウムと水酸化カルシウムの混合物を加熱する"],["石灰石にうすい塩酸を加える","二酸化マンガンにうすい過酸化水素水を加える","亜鉛にうすい塩酸を加える"],"塩化アンモニウム+水酸化カルシウムの混合物を加熱する。",0),
+  Q(5,"アンモニア水を加熱するとどうなる?",["アンモニアが発生する"],["二酸化炭素が発生する","水素が発生する","何も発生しない"],"アンモニア水を加熱すると、アンモニアが発生する。",0),
+  Q(5,"アンモニアの色とにおいは?",["無色・刺激臭","無色で刺激臭","無色刺激臭"],["無色・無臭","黄緑色・刺激臭","無色・卵の腐ったようなにおい"],"アンモニアは無色で、特有の刺激臭がある。"),
+  Q(5,"アンモニアは、空気と比べて重い?軽い?",["軽い","空気より軽い","軽い(空気より密度が小さい)"],["重い","同じ","比べられない"],"空気の0.60倍で、空気より軽い。"),
+  Q(5,"アンモニアは、水にとけやすい?とけにくい?",["非常にとけやすい","とけやすい"],["とけにくい","少しとける","まったくとけない"],"水に非常によくとける。"),
+  Q(5,"アンモニアの水溶液は、何性?",["アルカリ性","アルカリ"],["酸性","中性","塩酸性"],"アンモニア水はアルカリ性。"),
+  Q(5,"アンモニアのあつかい方で、必要な注意は?",["有毒なので換気に注意する","有毒なので換気する"],["においがないので注意はいらない","火を近づけて確かめる","素手でさわって確かめる"],"アンモニアは有毒な気体なので、換気に注意する。",0),
+  Q(5,"アンモニアは何の原料などに用いられている?",["肥料"],["ロケットの燃料","食品の袋","殺菌剤"],"アンモニアは肥料の原料などに使われる。"),
+  Q(5,"アンモニアを集めるのに適した方法は?",["上方置換法"],["水上置換法","下方置換法","ろ過"],"水に非常にとけやすく空気より軽いので、上方置換法。"),
+  Q(5,"アンモニアを上方置換法で集める理由は?",["水に非常にとけやすく、空気より軽いから"],["水にとけにくく、空気より軽いから","水に非常にとけやすく、空気より重いから","水にとけにくく、空気より重いから"],"水にとけやすいので水上置換法は使えず、空気より軽いので上方置換法を使う。",0),
+  Q(5,"アンモニアを発生させるとき、試験管の口を少し下げて加熱する理由は?",["発生した水が加熱部分に流れて、試験管が割れるのを防ぐため"],["アンモニアを逃がさないため","試験管を冷やすため","水を入れやすくするため"],"発生した水が、試験管の底(加熱部分)に流れると割れることがあるため。",0),
+  Q(5,"アンモニアがたまったかどうかを調べるとき、水で湿らせた赤色リトマス紙は何色に変化する?",["青色","青"],["赤色のまま","白色","黄色"],"アンモニアが湿ったリトマス紙の水にとけ、アルカリ性を示すので青色になる。"),
+  Q(5,"アンモニアを確かめるリトマス紙を、水で湿らせるのはなぜ?",["アンモニアが水にとけてアルカリ性を示すから"],["アンモニアが水にとけて酸性を示すから","リトマス紙をやぶれにくくするため","においを消すため"],"気体がリトマス紙の水にとけてはじめて、アルカリ性を示す。",0),
+  Q(5,"アンモニアの噴水実験で、アンモニアを集める丸底フラスコは、どんな状態にしておく?",["乾いた状態","乾いたもの","乾いている"],["水でぬれた状態","水で満たした状態","中に空気を抜いた状態"],"水がついているとアンモニアがとけてしまうので、乾いたものを使う。"),
+  Q(5,"アンモニアの噴水実験で、フェノールフタレイン溶液を加えた水がフラスコに入ると、何色になる?",["赤色","赤"],["青色","黄色","無色のまま"],"アルカリ性のアンモニア水ができるので、赤色になる。"),
+  Q(5,"フェノールフタレイン溶液は、酸性や中性では何色?",["無色"],["赤色","青色","黄色"],"酸性・中性では無色、アルカリ性では赤色。"),
+  Q(5,"フェノールフタレイン溶液は、アルカリ性では何色?",["赤色","赤"],["無色","青色","黄色"],"アルカリ性で赤色に変化する。"),
+  Q(5,"アンモニアの噴水実験で、ビーカーの水がフラスコの中に勢いよく上がるのはなぜ?",["アンモニアが水に非常によくとけ、フラスコ内の気圧が下がるから"],["アンモニアが水にとけにくいから","アンモニアが空気より重いから","水が加熱されるから"],"アンモニアが水にとけて気圧が下がり、ビーカーの水が吸い上げられる。",0),
+  Q(5,"アンモニアの噴水実験の結果からわかる、アンモニアの性質は?",["水に非常にとけやすく、水溶液はアルカリ性"],["水にとけにくく、水溶液は酸性","水に非常にとけやすく、水溶液は酸性","水にとけにくく、水溶液はアルカリ性"],"水によくとけ、水溶液がアルカリ性なのでフェノールフタレインが赤くなる。",0),
+
+  /* 6 いろいろな気体の性質 */
+  Q(6,"酸素の色とにおいは?",["無色・無臭","無色無臭"],["無色・刺激臭","黄緑色・刺激臭","無色・卵の腐ったようなにおい"],"酸素は無色・無臭。"),
+  Q(6,"表3の気体のうち、色がついているのは?",["塩素"],["酸素","アンモニア","硫化水素"],"塩素だけが黄緑色。"),
+  Q(6,"塩素の色は?",["黄緑色","きみどりいろ"],["無色","赤色","青色"],"塩素は黄緑色で刺激臭がある。"),
+  Q(6,"次のうち、刺激臭がある気体は?",["アンモニア"],["酸素","二酸化炭素","水素"],"刺激臭がある気体は、アンモニア・塩化水素・塩素。"),
+  Q(6,"卵の腐ったようなにおいがする気体は?",["硫化水素"],["アンモニア","塩素","メタン"],"硫化水素は火山ガスの成分の1つで、有毒。"),
+  Q(6,"20℃での空気の密度は?",["0.00121g/cm³","0.00121"],["0.00133g/cm³","0.00184g/cm³","0.00072g/cm³"],"空気の密度は0.00121g/cm³。"),
+  Q(6,"表3の気体のうち、密度がいちばん小さい気体は?",["水素"],["メタン","アンモニア","窒素"],"水素は0.00008g/cm³で、物質の中でいちばん小さい。"),
+  Q(6,"表3の気体のうち、密度がいちばん大きい気体は?",["塩素"],["二酸化炭素","塩化水素","硫化水素"],"塩素は0.00300g/cm³で最も大きい。"),
+  Q(6,"「空気と比べた重さ」とは、何の比?",["空気の質量を1としたときの、同じ体積の気体の質量との比"],["水の質量を1としたときの比","空気の体積を1としたときの比","気体の温度の比"],"空気の質量を1としたときの、同じ体積の気体の質量との比。",0),
+  Q(6,"次の気体のうち、空気より軽いのは?",["水素"],["酸素","二酸化炭素","塩素"],"水素(0.07)は空気より非常に軽い。"),
+  Q(6,"次の気体のうち、空気より重いのは?",["二酸化炭素"],["アンモニア","水素","メタン"],"二酸化炭素は1.53で、空気より重い。"),
+  Q(6,"表3の気体のうち、空気と比べて最も重いのは?",["塩素"],["二酸化炭素","塩化水素","酸素"],"塩素は2.49で最も重い。"),
+  Q(6,"窒素は、空気と比べてどうか?",["少し軽い"],["少し重い","非常に軽い","重い"],"窒素は0.97で、空気よりわずかに軽い。"),
+  Q(6,"酸素は、空気と比べてどうか?",["少し重い"],["少し軽い","非常に軽い","同じ"],"酸素は1.11で、空気より少し重い。"),
+  Q(6,"空気の密度0.00121g/cm³と比べて、アンモニア(0.00072g/cm³)は?",["空気より軽い","軽い","小さい"],["空気より重い","空気と同じ","比べられない"],"アンモニアのほうが密度が小さいので、空気より軽い。",0),
+  Q(6,"水に非常にとけやすい気体は?",["アンモニア","塩化水素"],["酸素","水素","窒素"],"水に非常にとけやすいのは、アンモニアと塩化水素。"),
+  Q(6,"二酸化炭素は、水にどうとける?",["少しとける"],["非常にとけやすい","とけにくい","まったくとけない"],"二酸化炭素は水に少しとける。"),
+  Q(6,"水に「とけにくい」気体の組み合わせは?",["酸素・水素・窒素","酸素、水素、窒素"],["アンモニア・塩化水素・塩素","二酸化炭素・アンモニア・塩素","塩素・硫化水素・メタン"],"酸素・水素・窒素・メタンは水にとけにくい。",0),
+  Q(6,"水溶液が酸性を示す気体の組み合わせは?",["二酸化炭素と塩化水素","二酸化炭素・塩化水素"],["アンモニアと水素","酸素と窒素","アンモニアと塩化水素"],"二酸化炭素の水溶液(炭酸水)と、塩化水素の水溶液(塩酸)は酸性。",0),
+  Q(6,"塩化水素の水溶液を何という?",["塩酸","えんさん"],["炭酸水","アンモニア水","石灰水"],"塩化水素の水溶液が塩酸。胃液にもふくまれる。"),
+  Q(6,"BTB溶液は、酸性のとき何色?",["黄色"],["青色","緑色","赤色"],"酸性=黄色、中性=緑色、アルカリ性=青色。"),
+  Q(6,"BTB溶液は、アルカリ性のとき何色?",["青色"],["黄色","緑色","赤色"],"アルカリ性=青色。"),
+  Q(6,"緑色のBTB溶液を黄色に変える気体は?",["塩化水素","二酸化炭素"],["アンモニア","水素","酸素"],"酸性を示す気体が、BTB溶液を黄色に変える。"),
+  Q(6,"緑色のBTB溶液を青色に変える気体は?",["アンモニア"],["塩化水素","二酸化炭素","塩素"],"アルカリ性を示すアンモニアが、BTB溶液を青色に変える。"),
+  Q(6,"殺菌作用や漂白作用がある気体は?",["塩素"],["塩化水素","メタン","窒素"],"塩素には殺菌作用や漂白作用がある。"),
+  Q(6,"天然ガス(都市ガス)の主成分である気体は?",["メタン"],["水素","アンモニア","窒素"],"メタンは天然ガスの主成分。"),
+  Q(6,"メタンが燃えると、何が発生する?",["二酸化炭素と水","二酸化炭素と水が発生する"],["水素と酸素","アンモニアと水","窒素と二酸化炭素"],"メタンが燃えると、二酸化炭素と水が発生する。",0),
+  Q(6,"次のうち、有毒な気体はどれか?",["アンモニア","塩化水素","塩素","硫化水素"],["酸素","水素","窒素"],"アンモニア・塩化水素・塩素・硫化水素は有毒なので、換気に注意する。"),
+  Q(6,"無色で刺激臭があり、水に非常にとけやすく、空気より軽く、水溶液がアルカリ性の気体は?",["アンモニア"],["塩化水素","塩素","硫化水素"],"アンモニアの性質。"),
+  Q(6,"黄緑色で刺激臭があり、空気より重く、漂白作用がある気体は?",["塩素"],["塩化水素","硫化水素","アンモニア"],"塩素の性質。"),
+  Q(6,"無色で刺激臭があり、水に非常にとけやすく、空気より重く、水溶液が酸性(塩酸)の気体は?",["塩化水素"],["アンモニア","二酸化炭素","硫化水素"],"塩化水素の性質。"),
+
+  /* 7 気体の集め方 */
+  Q(7,"水にとけにくい気体を集める方法は?",["水上置換法"],["上方置換法","下方置換法","ろ過"],"水にとけにくい気体は、水上置換法で集める。"),
+  Q(7,"水に非常にとけやすく、空気より軽い気体を集める方法は?",["上方置換法"],["水上置換法","下方置換法","ろ過"],"とけやすく軽い気体は、上方置換法。"),
+  Q(7,"水にとけやすく、空気より重い気体を集める方法は?",["下方置換法"],["水上置換法","上方置換法","ろ過"],"とけやすく重い気体は、下方置換法。"),
+  Q(7,"酸素を集める方法は?",["水上置換法"],["上方置換法","下方置換法","ろ過"],"酸素は水にとけにくいので、水上置換法。"),
+  Q(7,"水素を集める方法は?",["水上置換法"],["上方置換法","下方置換法","ろ過"],"水素は水にとけにくいので、水上置換法。"),
+  Q(7,"窒素を集める方法は?",["水上置換法"],["上方置換法","下方置換法","ろ過"],"窒素は水にとけにくいので、水上置換法。"),
+  Q(7,"メタンを集める方法は?",["水上置換法"],["上方置換法","下方置換法","ろ過"],"メタンは水にとけにくいので、水上置換法。"),
+  Q(7,"アンモニアを集める方法は?",["上方置換法"],["水上置換法","下方置換法","ろ過"],"水に非常にとけやすく軽いので、上方置換法。"),
+  Q(7,"塩化水素を集める方法は?",["下方置換法"],["水上置換法","上方置換法","ろ過"],"水に非常にとけやすく重いので、下方置換法。"),
+  Q(7,"塩素を集める方法は?",["下方置換法"],["水上置換法","上方置換法","ろ過"],"水にとけやすく重いので、下方置換法。"),
+  Q(7,"硫化水素を集める方法は?",["下方置換法"],["水上置換法","上方置換法","ろ過"],"水にとけやすく重いので、下方置換法。"),
+  Q(7,"二酸化炭素を集める方法は?",["下方置換法","水上置換法"],["上方置換法","ろ過","蒸留"],"二酸化炭素は空気より重いので下方置換法。水に少しとけるだけなので水上置換法でも集められる。"),
+  Q(7,"水を満たした容器を水そうの中に逆さに立て、気体と水を入れかえて集める方法は?",["水上置換法"],["上方置換法","下方置換法","蒸留"],"水と気体を入れかえるので、水上置換法。"),
+  Q(7,"上方置換法で気体を集めるとき、集める容器の口はどちら向き?",["下向き","下"],["上向き","横向き","どちらでもよい"],"軽い気体は上にたまるので、容器の口を下向きにする。"),
+  Q(7,"下方置換法で気体を集めるとき、集める容器の口はどちら向き?",["上向き","上"],["下向き","横向き","どちらでもよい"],"重い気体は下にたまるので、容器の口を上向きにする。"),
+  Q(7,"アンモニアを水上置換法で集められないのは、なぜ?",["水に非常にとけやすいから","水にとけやすいから"],["水にとけにくいから","空気より重いから","色がないから"],"アンモニアは水に非常にとけやすいので、水上置換法は使えない。",0),
+  Q(7,"二酸化炭素を水上置換法でも集められるのは、二酸化炭素が水にどうだから?",["少しとけるだけだから","少ししかとけないから"],["非常にとけやすいから","まったくとけないから","空気より軽いから"],"二酸化炭素は水に少しとけるだけで、集められる。",0),
+
+  /* 8 気体の発生と確かめ方 */
+  Q(8,"酸素の発生方法として正しいものは?",["二酸化マンガンにうすい過酸化水素水(オキシドール)を加える","二酸化マンガンにうすい過酸化水素水を加える"],["石灰石にうすい塩酸を加える","亜鉛にうすい塩酸を加える","塩化アンモニウムと水酸化カルシウムを加熱する"],"二酸化マンガン+うすい過酸化水素水で酸素が発生する。",0),
+  Q(8,"酸素の別の発生方法は?",["過炭酸ナトリウムに湯を加える"],["石灰石に湯を加える","亜鉛に湯を加える","塩化アンモニウムに湯を加える"],"過炭酸ナトリウム(酸素系漂白剤)に湯を加えても酸素が発生する。",0),
+  Q(8,"二酸化マンガンにうすい過酸化水素水を加えると、発生する気体は?",["酸素"],["二酸化炭素","水素","アンモニア"],"酸素が発生する。"),
+  Q(8,"石灰石にうすい塩酸を加えると、発生する気体は?",["二酸化炭素"],["酸素","水素","アンモニア"],"二酸化炭素が発生する。"),
+  Q(8,"炭酸水素ナトリウムに酢酸を加えると、発生する気体は?",["二酸化炭素"],["酸素","水素","アンモニア"],"二酸化炭素が発生する。"),
+  Q(8,"亜鉛にうすい塩酸を加えると、発生する気体は?",["水素"],["酸素","二酸化炭素","アンモニア"],"水素が発生する。"),
+  Q(8,"うすい塩酸を加えると水素が発生する物質は?",["亜鉛","鉄","亜鉛や鉄"],["石灰石","二酸化マンガン","塩化アンモニウム"],"亜鉛や鉄などの金属にうすい塩酸を加えると、水素が発生する。"),
+  Q(8,"塩化アンモニウムと水酸化カルシウムの混合物を加熱すると、発生する気体は?",["アンモニア"],["酸素","二酸化炭素","水素"],"アンモニアが発生する。"),
+  Q(8,"ものを燃やすはたらきがある気体は?",["酸素"],["二酸化炭素","水素","窒素"],"酸素にはものを燃やすはたらきがある。"),
+  Q(8,"酸素かどうかを確かめる方法は?",["火のついた線香を入れ、炎を上げて燃えるかを見る","火のついた線香を入れると炎を上げて燃える"],["石灰水を入れてふる","湿らせた赤色リトマス紙を近づける","BTB溶液に通す"],"酸素にはものを燃やすはたらきがあるので、火のついた線香が炎を上げて燃える。",0),
+  Q(8,"二酸化炭素を石灰水に入れてふると、どうなる?",["白くにごる"],["赤くなる","青くなる","変化しない"],"石灰水が白くにごるのは、二酸化炭素の特徴。"),
+  Q(8,"二酸化炭素の確かめに使う液体は?",["石灰水"],["塩酸","アンモニア水","過酸化水素水"],"石灰水を白くにごらせる。"),
+  Q(8,"二酸化炭素の水溶液(炭酸水)は、何性?",["酸性"],["アルカリ性","中性","塩基性"],"二酸化炭素の水溶液は酸性。"),
+  Q(8,"水素に火を近づけると、どうなる?",["音を立てて燃えて水ができる","音を立てて燃える"],["火が消える","変化しない","白くにごる"],"水素は、音を立てて燃えて水ができる。",0),
+  Q(8,"水素が燃えると、何ができる?",["水"],["二酸化炭素","アンモニア","酸素"],"水素が燃えると水ができる。"),
+  Q(8,"水素と酸素(空気)が混ざった気体に火を近づけると、どうなる?",["爆発する","爆発的に反応する"],["火が消える","変化しない","白くにごる"],"混合気体に火を近づけると爆発するので、注意が必要。"),
+  Q(8,"水素を発生させる装置のガラス管の先に、直接火を近づけてよい?",["いけない","近づけてはいけない"],["よい","少しならよい","風があればよい"],"爆発の危険があるので、絶対に直接火を近づけてはいけない。"),
+  Q(8,"水素の性質を調べるとき、1本目の気体を使わないのは、なぜ?",["装置の中の空気が混ざっているから"],["水素は1本目が有毒だから","1本目は温度が低いから","1本目は水にとけているから"],"はじめに出る気体には、装置内の空気が混ざっている。",0),
+  Q(8,"水素に火をつけて調べるときの正しい方法は?",["小さな試験管にとり、発生装置から離れた場所で点火する"],["大きな集気びんにとり、装置のそばで点火する","ガラス管の先に火を近づける","密閉した容器に入れて点火する"],"小さな試験管にとり、発生装置から離れた場所で点火する。",0),
+  Q(8,"水素の入った試験管へのマッチの火の近づけ方は?",["横から近づける"],["真上から近づける","試験管の底に近づける","近づけない"],"図25のように、マッチの火は横から近づける。",0),
+  Q(8,"石灰水を白くにごらせる気体は?",["二酸化炭素"],["酸素","水素","アンモニア"],"石灰水を白くにごらせるのは二酸化炭素。"),
+
+  /* 9 水素と窒素 */
+  Q(9,"水素は、物質の中で密度がどうなっている?",["いちばん小さい","最も小さい"],["いちばん大きい","空気と同じ","水と同じ"],"水素は物質の中で密度がいちばん小さい。"),
+  Q(9,"水素の用途は?",["ロケットや燃料電池自動車の燃料","燃料"],["肥料の原料","食品の袋につめる","殺菌・漂白"],"水素は、ロケットや燃料電池自動車の燃料などに用いられる。"),
+  Q(9,"水素は、水にとけやすい?とけにくい?",["とけにくい"],["非常にとけやすい","とけやすい","少しとける"],"水素は水にとけにくい。"),
+  Q(9,"水素の色とにおいは?",["無色・無臭","無色無臭"],["無色・刺激臭","黄緑色・刺激臭","無色・卵の腐ったようなにおい"],"水素は無色・無臭。"),
+  Q(9,"空気中に体積で約何%ふくまれている気体が窒素?(水蒸気を除く)",["約78%","78%","78"],["約21%","約1%","約50%"],"窒素は、空気中に体積で約78%ふくまれる。"),
+  Q(9,"空気中にもっとも多くふくまれる気体は?",["窒素"],["酸素","二酸化炭素","水素"],"窒素が約78%で最も多い。"),
+  Q(9,"空気中の酸素の割合は、体積で約何%?",["約21%","21%","21"],["約78%","約1%","約50%"],"酸素は約21%。"),
+  Q(9,"窒素の色とにおいは?",["無色・無臭","無色無臭"],["無色・刺激臭","黄緑色・刺激臭","無色・卵の腐ったようなにおい"],"窒素は無色・無臭。"),
+  Q(9,"窒素は、水にとけやすい?とけにくい?",["とけにくい"],["非常にとけやすい","とけやすい","少しとける"],"窒素は水にとけにくい。"),
+  Q(9,"窒素には、ものを燃やすはたらきがある?",["ない","ない(ものを燃やすはたらきがない)"],["ある","酸素と同じだけある","燃やすはたらきが強い"],"窒素にはものを燃やすはたらきがない。"),
+  Q(9,"空気中では、酸素中に比べて、ものがおだやかに燃えるのはなぜ?",["空気には、ものを燃やすはたらきのない窒素が多くふくまれているから"],["空気には酸素がまったくないから","空気には水素が多くふくまれているから","空気は水にとけやすいから"],"窒素にはものを燃やすはたらきがなく、空気中に多くふくまれているから。",0),
+  Q(9,"窒素は、ふつうの温度で、ほかの物質とどうなる?",["結びつかず、変化しにくい","結びつかない","変化しにくい"],["すぐ結びついて燃える","水と結びついて酸性になる","金属と結びついて水素になる"],"ふつうの温度では、ほかの物質と結びつかず変化しにくい。"),
+  Q(9,"食品の袋や缶に窒素がつめられているのは、なぜ?",["食品が変質するのを防ぐため","食品の品質が劣化するのを防ぐため"],["食品を温めるため","食品を重くするため","食品をにおいで守るため"],"窒素は変化しにくいので、酸素による食品の変質を防げる。",0),
+  Q(9,"窒素が高温で酸素と結びついてできる、有毒な気体は?",["二酸化窒素"],["二酸化炭素","アンモニア","塩化水素"],"高温では酸素と結びついて、有毒な二酸化窒素になる。"),
+  Q(9,"食品の袋や缶の中に、酸素が存在しないことを確かめる方法は?",["火のついた線香を入れて、火がすぐ消えることを確かめる","火のついた線香を入れて火が消える"],["石灰水を入れる","BTB溶液を入れる","においをかぐ"],"酸素があれば線香が燃える。すぐ火が消えるなら酸素がないと考えられる。",0)
+];
+QS.forEach(function(q,i){q.id=i});
+
+/* ---- 保存 ---- */
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var misses=new Set(load(STORE_KEY)||[]);
+
+/* ---- ヘルパー ---- */
+function secOf(id){return SECTIONS.filter(function(s){return s.id===id})[0]}
+function norm(s){return String(s).normalize("NFKC").replace(/[\s・･·「」『』()（）\[\]、。,]/g,"").toLowerCase()}
+/* 数字+単位の答えは、単位ありなしどちらでもOK。単位がちがうときは不正解 */
+function numParts(s){
+  var m=norm(s).replace(/^約/,"").match(/^(\d+(?:\.\d+)?)(g\/cm3|gcm3|g\/ml|cm3|kg|g|cm|ml|n|%)?$/);
+  return m?{n:parseFloat(m[1]),u:m[2]||""}:null;
+}
+function same(a,v){
+  if(norm(a)===norm(v))return true;
+  var x=numParts(a),y=numParts(v);
+  return !!(x&&y&&x.n===y.n&&(y.u===""||y.u===x.u));
+}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function chip(s){return '<span class="sec-chip" style="--h:'+s.h+'"><b>'+s.id+'</b>'+s.name+'</span>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---- まとめ ---- */
+var PATTERNS=[
+  ["密度の計算","質量÷体積、密度×体積、質量÷密度。単位(g/cm³)と四捨五入、物質の特定・同じ物質かの判断(3・4章)"],
+  ["質量−体積のグラフ","原点を通る直線、傾きが大きいほど密度が大きい(4章)"],
+  ["気体の名前と性質の組み合わせ","色・におい・密度・水へのとけやすさ・水溶液の性質から気体を当てる(6章)"],
+  ["気体の発生方法","薬品の組み合わせ → 気体の名前(8章)"],
+  ["気体の集め方とその理由","とけやすさ・空気との重さで選ぶ(7章)"],
+  ["確かめ方","石灰水・線香・火を近づける・湿らせた赤色リトマス紙(8章)"],
+  ["アンモニアの実験","噴水実験の理由、試験管の口を下げる理由、フェノールフタレイン(5章)"]
+];
+function renderSummary(){
+  var pat='<article class="card"><div class="sec-head"><span class="sec-no" style="--h:225;background:var(--accent)">★</span><div><h3>テストによく出る問題のパターン</h3><p class="ref">川崎市の学習診断テストの作問方針や、他の自治体の同じ範囲の公開問題から整理したもの</p></div></div>'
+    +'<ol class="pat">'+PATTERNS.map(function(p,i){return '<li><b class="no">'+(i+1)+'</b><span>'+p[0]+'<small>'+p[1]+'</small></span></li>'}).join("")+'</ol>'
+    +'<p class="note">計算問題は「式 → 数字を入れる → 単位をつける」の順で。理由の説明は、「考える問題」で練習しよう。</p></article>';
+  $("#summary-list").innerHTML=pat+SECTIONS.map(function(s){
+    var terms=TERMS[s.id].map(function(p){return '<li><span class="n">'+p[0]+'</span><span class="v">'+p[1]+'</span></li>'}).join("");
+    var pts=POINTS[s.id].map(function(p){return '<li>'+p+'</li>'}).join("");
+    return '<article class="card sec" style="--h:'+s.h+'" id="sec'+s.id+'">'
+      +'<div class="sec-head"><span class="sec-no">'+s.id+'</span><div><h3>'+s.name+'</h3><p class="ref">'+s.ref+'</p></div></div>'
+      +'<h4>重要語句</h4><ul class="terms">'+terms+'</ul>'
+      +'<h4>ポイント</h4><ul class="points">'+pts+'</ul>'
+      +(EXTRA[s.id]||'')
+      +'</article>';
+  }).join("");
+}
+
+/* ---- ドリル ---- */
+var sel=new Set(SECTIONS.map(function(s){return s.id}));
+var mode="choice",onlyMiss=false,run=null;
+
+function pool(){return QS.filter(function(q){return sel.has(q.s)&&(!onlyMiss||misses.has(q.id))})}
+function renderSetup(){
+  $("#pick-sec").innerHTML=SECTIONS.map(function(s){
+    var n=QS.filter(function(q){return q.s===s.id}).length;
+    return '<button type="button" class="pick" style="--h:'+s.h+'" data-s="'+s.id+'" aria-pressed="'+sel.has(s.id)+'">'+s.id+' '+s.name+'<small>'+n+'問</small></button>';
+  }).join("");
+  document.querySelectorAll("[data-mode]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-mode")===mode))});
+  var n=pool().length;
+  $("#poolcount").textContent=n+"問";
+  $("#start").disabled=n===0;
+  var m=QS.filter(function(q){return misses.has(q.id)}).length;
+  $("#miss-row").hidden=m===0;
+  $("#miss-n").textContent=m;
+  $("#only-miss").checked=onlyMiss;
+}
+
+function startRun(list){
+  run={list:shuffle(list),i:0,score:0,wrong:[],answered:false};
+  $("#setup").hidden=true;
+  $("#play").hidden=false;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q=run.list[run.i],s=secOf(q.s);
+  var useType=mode==="type"&&q.t!==0;
+  var pct=Math.round(run.i/run.list.length*100);
+  var body;
+  if(useType){
+    body='<form class="typed" id="tform" autocomplete="off"><input id="ans" type="text" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="ここに答えを書く" aria-label="答え"><button class="btn" type="submit">こたえる</button></form>';
+  }else{
+    var opts=shuffle([q.a[0]].concat(q.c));
+    body='<div class="choices">'+opts.map(function(o,k){return '<button type="button" class="choice" data-v="'+esc(o)+'"><span class="mk">'+"①②③④"[k]+'</span><span>'+esc(o)+'</span></button>'}).join("")+'</div>';
+  }
+  $("#play").innerHTML='<div class="row"><button type="button" class="link" id="back-to-setup">← 中断して設定にもどる</button></div>'
+    +'<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="bar" style="width:'+pct+'%"></div></div>'
+    +'<div class="qmeta">'+chip(s)+'<span class="count">'+(run.i+1)+' / '+run.list.length+'</span></div>'
+    +'<p class="qtext">'+esc(q.q)+'</p>'+body+'<div id="fb" aria-live="polite"></div>';
+  run.answered=false;
+  $("#play").scrollIntoView({block:"start"});
+  if(useType){var inp=$("#ans");if(inp)inp.focus({preventScroll:true})}
+}
+
+function judge(value){
+  var q=run.list[run.i];
+  var ok=q.a.some(function(a){return same(a,value)});
+  run.answered=true;
+  if(ok){run.score++;misses.delete(q.id)}else{run.wrong.push({q:q,given:value});misses.add(q.id)}
+  save(STORE_KEY,Array.from(misses));
+  var last=run.i===run.list.length-1;
+  var fb='<div class="fb '+(ok?"ok":"ng")+'"><strong>'+(ok?"せいかい!":"ざんねん")+'</strong>'
+    +(ok?'':'<div>答え: <b>'+esc(q.a[0])+'</b></div>')
+    +'<div class="ex">'+esc(q.e)+'</div></div>'
+    +'<div class="next"><button type="button" class="btn" id="next">'+(last?"けっかを見る":"つぎへ")+'</button></div>';
+  $("#fb").innerHTML=fb;
+  document.querySelectorAll(".choice").forEach(function(b){
+    b.disabled=true;
+    var v=b.getAttribute("data-v");
+    if(v===q.a[0])b.classList.add("right");
+    else if(v===value)b.classList.add("wrongpick");
+  });
+  var inp=$("#ans");if(inp){inp.disabled=true;var sb=document.querySelector("#tform .btn");if(sb)sb.disabled=true}
+  $("#next").focus({preventScroll:true});
+}
+
+function renderResult(){
+  var n=run.list.length,pct=Math.round(run.score/n*100);
+  var msg=pct>=90?"かんぺき! この調子でテストにのぞもう。":pct>=70?"あと少し。まちがえた問題を見直そう。":"くりかえせば必ず伸びるよ。まちがえた問題からやり直そう。";
+  var rev=run.wrong.map(function(w){
+    return '<li><b>'+esc(w.q.q)+'</b><br>答え: <b>'+esc(w.q.a[0])+'</b></li>';
+  }).join("");
+  $("#play").innerHTML='<h2>けっか</h2><p class="score">'+run.score+'<small> / '+n+' 問('+pct+'%)</small></p><p class="sub">'+msg+'</p>'
+    +(rev?'<h3 class="lab">まちがえた問題</h3><ul class="review">'+rev+'</ul>':'')
+    +'<div class="actions">'
+    +(run.wrong.length?'<button type="button" class="btn" id="retry">まちがえた問題だけやり直す</button>':'')
+    +'<button type="button" class="btn ghost" id="again">はじめにもどる</button></div>';
+  $("#play").scrollIntoView({block:"start"});
+}
+
+/* ---- イベント ---- */
+$("#setup").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.hasAttribute("data-s")){
+    var id=+b.getAttribute("data-s");
+    if(sel.has(id)){sel.delete(id)}else{sel.add(id)}
+    renderSetup();
+  }else if(b.hasAttribute("data-mode")){
+    mode=b.getAttribute("data-mode");renderSetup();
+  }else if(b.id==="sel-all"){
+    sel=new Set(SECTIONS.map(function(s){return s.id}));renderSetup();
+  }else if(b.id==="start"){
+    startRun(pool());
+  }
+});
+$("#only-miss").addEventListener("change",function(e){onlyMiss=e.target.checked;renderSetup()});
+
+$("#play").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.classList.contains("choice")&&run&&!run.answered){judge(b.getAttribute("data-v"))}
+  else if(b.id==="next"){
+    if(run.i===run.list.length-1){renderResult()}else{run.i++;renderQuestion()}
+  }else if(b.id==="retry"){
+    startRun(run.wrong.map(function(w){return w.q}));
+  }else if(b.id==="back-to-setup"){
+    run=null;
+    $("#play").hidden=true;$("#setup").hidden=false;renderSetup();
+    $("#setup").scrollIntoView({block:"start"});
+  }else if(b.id==="again"){
+    $("#play").hidden=true;$("#setup").hidden=false;renderSetup();
+    $("#setup").scrollIntoView({block:"start"});
+  }
+});
+$("#play").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!run||run.answered)return;
+  var v=$("#ans").value;
+  if(!v.trim())return;
+  judge(v);
+});
+document.addEventListener("keydown",function(e){
+  if(!run||run.answered||$("#play").hidden)return;
+  if(e.target&&e.target.tagName==="INPUT")return;
+  var k="1234".indexOf(e.key);
+  if(k<0)return;
+  var c=document.querySelectorAll(".choice")[k];
+  if(c)c.click();
+});
+
+/* ---- 考える問題 ---- */
+var THINK=[
+  {tag:"密度の計算",h:12,q:"3つの金属片A〜Cの質量と体積をはかった。A:質量54g・体積20cm³、B:質量79g・体積10cm³、C:質量27g・体積10cm³。①それぞれの密度を求めよう。②同じ物質でできていると考えられるのはどれとどれか。理由もつけて答えよう。",
+   hint:"密度=質量÷体積。値が同じなら、同じ物質と考えられる。",
+   ex:"①A:54÷20=2.7g/cm³、B:79÷10=7.9g/cm³、C:27÷10=2.7g/cm³。②AとC。密度の値が同じ(2.7g/cm³)で、密度は物質の種類によって決まっているから。(大きさがちがっても、同じ物質でありうる。)",
+   kw:["質量÷体積","A=2.7","B=7.9","C=2.7","AとC","密度が同じ"]},
+  {tag:"グラフ",h:35,q:"物質Aと物質Bについて、体積をかえて質量をはかった。A:体積10・20・30cm³のとき質量27・54・81g。B:体積10・20・30cm³のとき質量79・158・237g。①グラフにかこう。②グラフの形から、質量と体積の関係をいおう。③密度が大きいのはどちらか。グラフのどこからわかるか。",
+   fq:function(){return figMV(false)},fa:function(){return figMV(true)},
+   hint:"点を・ではっきりかいて、原点を通る直線を引く。同じ体積(10cm³)のときの質量を比べよう。",
+   ex:"①点を・でかき、原点を通る直線を引く。②原点を通る直線なので、質量は体積に比例する。③Bのほうが密度が大きい(A=2.7g/cm³、B=7.9g/cm³)。同じ体積での質量が大きく、グラフの傾きが大きいから。",
+   kw:["原点を通る直線","比例","B","傾きが大きい","同じ体積で質量が大きい"]},
+  {tag:"密度の計算",h:12,q:"ある金属は、体積50cm³で質量が135gだった。①この金属の密度は何g/cm³か。②同じ金属が30cm³あると、質量は何gか。③同じ金属で質量が27gのとき、体積は何cm³か。",
+   hint:"①質量÷体積 ②密度×体積 ③質量÷密度",
+   ex:"①135÷50=2.7g/cm³。②2.7×30=81g。③27÷2.7=10cm³。",
+   kw:["135÷50=2.7","2.7×30=81g","27÷2.7=10cm³","単位をつける"]},
+  {tag:"質量と重さ",h:205,q:"小学校では「重さ」と言っていたものを、中学校からは「質量」と「重さ」に区別する。「質量」とはどのようなものか、単位もつけて説明しよう。",
+   hint:"質量は「物質そのものの量」。単位は?",
+   ex:"質量は、物質そのものの量を表す。単位はg(グラム)やkg(キログラム)。(重さは、物体にはたらく重力の大きさのことで、区別して使う。)",
+   kw:["物質そのものの量","g・kg","重さは重力の大きさ"]},
+  {tag:"金属の区別",h:160,q:"アルミニウムと銅は、どちらも磁石につく性質がない。では、2つの金属はどのようにして区別できるか。方法とそのわけを書こう。",
+   hint:"体積が同じとき、質量はどうなっていた?(図12) 体積がちがうときは?",
+   ex:"同じ体積の質量を比べる。体積が同じでも、金属の種類によって質量がちがうから区別できる。体積がちがうときは、質量÷体積で密度を求めて比べる。密度は物質の種類によって決まっているので、区別する手段になる。",
+   kw:["同じ体積","質量を比べる","密度","物質の種類によって決まっている"]},
+  {tag:"アンモニア",h:330,q:"アンモニアを満たした乾いた丸底フラスコに、スポイトで水を入れると、ビーカーの水が噴水のようにフラスコに入った。フェノールフタレイン溶液を加えた水は、赤色になった。①水が勢いよく入ったのはなぜか。②赤色になったのはなぜか。",
+   hint:"アンモニアは水にどうとける? フェノールフタレイン溶液は、アルカリ性でどうなる?",
+   ex:"①アンモニアが水に非常によくとけ、フラスコ内の気圧が下がるので、ビーカーの水が吸い上げられるから。②アンモニアがとけた水溶液はアルカリ性で、フェノールフタレイン溶液はアルカリ性で赤色になるから。",
+   kw:["水に非常によくとける","気圧が下がる","水溶液はアルカリ性","アルカリ性で赤色"]},
+  {tag:"アンモニア",h:330,q:"塩化アンモニウムと水酸化カルシウムの混合物を加熱してアンモニアを発生させるとき、試験管の口を少し下げるのはなぜか。また、アンモニアがたまったことは、どのように確かめるか。",
+   hint:"加熱すると、水もできる。その水が加熱部分に流れたら?",
+   ex:"発生した水が試験管の底(加熱している部分)に流れると、試験管が割れることがあるため。水で湿らせた赤色リトマス紙を試験管の口に近づけ、青色に変われば、アンモニアがたまったとわかる。",
+   kw:["水が流れる","試験管が割れる","湿らせた赤色リトマス紙","青色に変化"]},
+  {tag:"集め方",h:225,q:"アンモニア・二酸化炭素・水素を集めるのに適した方法を、それぞれ理由もつけて書こう。",
+   fq:function(){return figCollect()},
+   hint:"水にとけやすい? 空気より軽い? 重い?",
+   ex:"アンモニア:水に非常にとけやすく空気より軽いので、上方置換法。二酸化炭素:空気より重いので、下方置換法(水に少しとけるだけなので水上置換法でもよい)。水素:水にとけにくいので、水上置換法。",
+   kw:["アンモニア=上方置換法","二酸化炭素=下方置換法","水素=水上置換法","水にとけやすい","空気より軽い・重い"]},
+  {tag:"気体の見分け",h:270,q:"酸素・二酸化炭素・水素が、それぞれ別の試験管に入っている。どんな方法で見分けられるか。それぞれ、方法と結果を書こう。",
+   hint:"石灰水、火のついた線香、火(マッチ)を使う。",
+   ex:"二酸化炭素:石灰水を入れてふると、白くにごる。酸素:火のついた線香を入れると、炎を上げて燃える。水素:火を近づけると、音を立てて燃える。",
+   kw:["石灰水が白くにごる=二酸化炭素","線香が炎を上げて燃える=酸素","音を立てて燃える=水素"]},
+  {tag:"気体の特定",h:95,q:"気体Xは、無色で刺激臭がある。密度は0.00072g/cm³(空気は0.00121g/cm³)で、水に非常にとけやすく、水溶液はアルカリ性だった。①気体Xは何か。②集め方は何がよいか。理由もつけて答えよう。",
+   fa:function(){return figAir()},
+   hint:"密度を空気と比べよう。アルカリ性の気体といえば?",
+   ex:"①アンモニア。②上方置換法。密度が空気より小さい(軽い)ので上にたまりやすく、水に非常にとけやすいので水上置換法は使えないから。",
+   kw:["アンモニア","空気より軽い","水に非常にとけやすい","上方置換法"]},
+  {tag:"水素の安全",h:270,q:"水素の性質を調べるために、水素を試験管に集めて火を近づける。①火を近づけるとどうなるか。②実験のときの注意を2つ書こう。",
+   hint:"水素と空気(酸素)が混ざると?",
+   ex:"①音を立てて燃えて、水ができる。②水素と空気の混合気体は爆発するので、小さな試験管にとり、発生装置から離れた場所で点火する。1本目の気体は装置内の空気が混ざっているので使わない。発生装置のガラス管の先に直接火を近づけない。",
+   kw:["音を立てて燃える","水ができる","爆発する","小さな試験管","1本目は使わない"]},
+  {tag:"窒素",h:185,q:"空気中では、酸素中に比べて、ものがおだやかに燃える。それはなぜか。また、食品の袋に窒素がつめられている理由を書こう。",
+   hint:"空気中の約78%をしめる窒素の性質を考えよう。",
+   ex:"空気には、ものを燃やすはたらきのない窒素が約78%も多くふくまれているから。窒素はふつうの温度でほかの物質と結びつかず変化しにくいので、食品が酸素によって変質するのを防げる。",
+   kw:["窒素は燃やすはたらきがない","約78%","変化しにくい","食品の変質を防ぐ"]}
+];
+function renderThink(){
+  $("#think-list").innerHTML=THINK.map(function(t,i){
+    var kws=t.kw.map(function(k){return '<span class="kw">'+esc(k)+'</span>'}).join("");
+    return '<article class="card think">'
+      +'<div class="th-top"><span class="sec-chip" style="--h:'+t.h+'">'+esc(t.tag)+'</span><span class="count">'+(i+1)+' / '+THINK.length+'</span></div>'
+      +'<p class="qtext">'+esc(t.q)+'</p>'
+      +(t.fq?fig(t.fq()):'')
+      +'<details class="hint-box"><summary>ヒント</summary><p>'+esc(t.hint)+'</p></details>'
+      +'<label class="lab2" for="tx'+i+'">じぶんの答え</label>'
+      +'<textarea id="tx'+i+'" rows="3" placeholder="ここに書いてみよう(グラフは、ノートに書いてみよう)"></textarea>'
+      +'<button type="button" class="btn ghost reveal" data-i="'+i+'" aria-expanded="false">れいを見る</button>'
+      +'<div class="model" id="md'+i+'" hidden><h4>答えのれい</h4><p>'+esc(t.ex)+'</p>'
+      +(t.fa?fig(t.fa()):'')
+      +'<h4 style="margin-top:10px">使いたいことば</h4><div class="kws">'+kws+'</div></div>'
+      +'</article>';
+  }).join("");
+}
+$("#think-list").addEventListener("click",function(e){
+  var b=e.target.closest(".reveal");if(!b)return;
+  var m=$("#md"+b.getAttribute("data-i"));
+  var open=m.hidden;
+  m.hidden=!open;
+  b.setAttribute("aria-expanded",String(open));
+  b.textContent=open?"れいをとじる":"れいを見る";
+});
+
+/* ---- タブ ---- */
+function show(v){
+  $("#view-summary").hidden=v!=="summary";
+  $("#view-drill").hidden=v!=="drill";
+  $("#view-think").hidden=v!=="think";
+  document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-v")===v))});
+}
+document.querySelector(".tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  location.hash=b.getAttribute("data-v");
+  show(b.getAttribute("data-v"));
+});
+function curView(){var h=location.hash;return h==="#drill"?"drill":h==="#think"?"think":"summary"}
+window.addEventListener("hashchange",function(){show(curView())});
+
+renderSummary();
+renderSetup();
+renderThink();
+show(curView());
+})();
+</script>
+</body>
+</html>
